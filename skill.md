@@ -88,4 +88,5 @@ LiveHQ does not check an app from outside the server.
 Free: 1 server, 3 apps, 3 databases, 10 GB of bandwidth a month, no custom domains, no
 backups. Pro, $15 a month: 3 servers, 30 apps, 30 databases, 5 custom domains, 2 TB,
 backups. Teams, $49 a month: 10 servers, 100 apps, 100 databases, 10 custom domains, 5 TB,
-5 members with roles. Details: https://livehq.mintlify.app/account/plans.md
+5 members with roles. Teams is coming soon and cannot be bought yet, so never tell a person
+to move to it. Details: https://livehq.mintlify.app/account/plans.md

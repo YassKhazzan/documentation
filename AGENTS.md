@@ -86,6 +86,10 @@ first step without scrolling far.
   the console restricts it.
 - Plans are **Free**, **Pro** ($15 a month) and **Teams** ($49 a month). Say "Pro and
   Teams" when a feature needs a paid plan and link to [Plans](/account/plans).
+- Teams is coming soon and not on sale (since 27 November 2026). Where a page names Teams as
+  the way to something (inviting people, roles, more than Pro's limits), say it is coming
+  soon; never write a step that buys it, and give no date. Remove this rule and those
+  sentences when it goes on sale.
 - Sizes are written as the console writes them (`512 MiB`, `2 GiB`); bandwidth and backup
   storage are decimal (`10 GB`, `2 TB`).
 - Example names: workspace `Acme Studio`, server `prod-eu-1`, app `storefront`, database

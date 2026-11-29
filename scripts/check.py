@@ -408,6 +408,10 @@ def check_page(name: str, path: Path, pages: dict[str, Path], redirects: set[str
     # Leftovers and things that must never be published.
     for number, line in enumerate(text.split("\n"), start=1):
         found = PLACEHOLDERS.search(line)
+        # "Coming soon" is the console's own label for the Teams plan while it is not on
+        # sale (since 27 November 2026): allowed on a line that names Teams.
+        if found and "Teams" in line:
+            found = PLACEHOLDERS.search(re.sub("coming soon", "", line, flags=re.IGNORECASE))
         if found:
             error(f"{where}:{number}", f'placeholder text "{found.group(0)}"')
         for pattern in SECRETS:
