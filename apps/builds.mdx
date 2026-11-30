@@ -5,6 +5,10 @@ description: "How a repository becomes a running app on your server, what LiveHQ
 
 Every deployment turns your repository into an image (a packaged copy of the app) and starts it. Most projects need no settings. This page explains what LiveHQ decides and what you can change under **Build and health settings** on the Deploy page.
 
+<Frame caption="Build and health settings, opened on the Deploy page.">
+  <img src="/images/console/apps/build-settings.webp" alt="The Build and health settings section of the Deploy page, opened and outlined. It holds Project directory set to a dot, Build method set to Automatic, Dockerfile otherwise Railpack, Dockerfile path set to Dockerfile, App port left at Automatic, Health check path set to a slash, and Startup allowance (seconds) set to 120." />
+</Frame>
+
 ## Where the build runs
 
 On your own server, the one the app runs on. LiveHQ has no build machines of its own. That means:

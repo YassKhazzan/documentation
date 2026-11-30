@@ -16,7 +16,7 @@ The console shows every size and connection limit on this page in the **Size** a
 | **CPU** | 0.25, 0.5 (default), 1, 2, 4, 8 CPU | 0.5, 1 (default), 2, 4 CPU |
 | **Max connections** | 100 by default, from 20 to 2,000 | 1,000 by default, from 100 to 10,000 |
 
-A database created before sizes existed runs at the default size until you change it. Its **Size** card says "Today's default size."
+A database at the default size keeps it until you change it, and that includes a database created before sizes existed. Its **Size** card then says "Today's default size."
 
 ## What each limit does
 
@@ -44,14 +44,30 @@ Every connection counts toward this limit: apps, Studio, backups and the public 
 <Steps>
   <Step title="Open the Size card">
     Open the database, then **Settings**. The **Size** card shows the current memory, CPU and max connections.
+
+    <Frame caption="Settings, with Change size outlined in the Size card.">
+      <img src="/images/console/databases/settings-size.webp" alt="The Settings tab of shop-db. The Size card says The most memory and CPU PostgreSQL may use, and how many connections it accepts, and shows Memory 512 MB, CPU 0.5 CPU and Max connections 100, with the line Today's default size. The Change size button is outlined. Below is the Database settings card with Display name and Storage budget (GB)." />
+    </Frame>
   </Step>
   <Step title="Choose the new size">
     Press **Change size**. The dialog shows what the server has: its CPU cores and its free memory, counting what this database uses now. Pick the new values. The dialog lists each change, for example "Memory 512 MB → 1 GB".
+
+    <Frame caption="Change PostgreSQL's size, with 1 GB chosen and outlined.">
+      <img src="/images/console/databases/change-size-dialog.webp" alt="The Change PostgreSQL's size dialog. It reads prod-eu-1 has 2 CPU cores and 2.8 GB of memory free for shop-db, including the 512 MB it uses now. The Memory card, current 512 MB, has 1 GB chosen and outlined. The CPU card, current 0.5 CPU, has 4 CPU and 8 CPU greyed out. The Max connections card shows 100, with Up to about 200 suits 1 GB of memory." />
+    </Frame>
   </Step>
   <Step title="Restart with it">
     Press **Restart with the new size**. The dialog follows the change until it reads "PostgreSQL restarted with its new size and accepts connections again."
+
+    <Frame caption="The bottom of the dialog, with Restart with the new size outlined.">
+      <img src="/images/console/databases/change-size-restart.webp" alt="The bottom of the Change PostgreSQL's size dialog: the change list Memory 512 MB to 1 GB, the note Saving restarts PostgreSQL on its data for a few seconds, and the Restart with the new size button, outlined, beside Cancel." />
+    </Frame>
   </Step>
 </Steps>
+
+<Frame caption="What you'll see when the change is done.">
+  <img src="/images/console/databases/change-size-done.webp" alt="The Change PostgreSQL's size dialog after the change: Memory 512 MB to 1 GB, and a green line, outlined, reading PostgreSQL restarted with its new size and accepts connections again. A Close button is at the bottom right." />
+</Frame>
 
 <Warning>
 Changing any of the three values restarts the database on its data. It is unreachable for a few seconds. Apps are disconnected and reconnect on their own, if they retry. No data is lost, and connection URLs, users and passwords stay the same.
@@ -76,6 +92,10 @@ For an app hosted elsewhere, set **Per IP address** to its pool size times its p
 ### When connections were refused
 
 A refusal on the public URL is never silent. If your server refused public connections, the card shows **Your server refused connections** with the count and the limit that refused them. Press **Raise limits** to change the per-address or the connections-at-once limit. The server's own limit protects it across all its databases and cannot be changed.
+
+<Frame caption="Connection limits after refused connections, with Raise limits outlined.">
+  <img src="/images/console/databases/connection-limits-refused.webp" alt="The Connection limits card on the Connections tab of shop-db. A yellow box reads Your server refused connections, Reported 6m ago: 37 connections from one IP address over the per-address limit, and its Raise limits button is outlined. Below, Connections at once 100 and Per IP address 20, both default." />
+</Frame>
 
 ## If something goes wrong
 

@@ -68,6 +68,7 @@
                 "group": "From zero, step by step",
                 "expanded": true,
                 "pages": [
+                  "start/before-you-start",
                   "start/rent-a-server",
                   "start/open-your-server",
                   "start/install-livehq",

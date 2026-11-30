@@ -11,6 +11,10 @@ When an app cannot reach its database, the cause is usually one of four things: 
 <Steps>
   <Step title="Is the database Ready?">
     Open **Databases** and look at the database's status. Anything other than **Ready** explains the failure. See [Stop, start and delete](/databases/stop-and-delete).
+
+    <Frame caption="The Databases page: each card shows its status at the top right.">
+      <img src="/images/console/databases/list.webp" alt="The Databases page of the workspace Acme Studio, with Databases in the sidebar outlined. The cards shop-db, PostgreSQL 17.6 on prod-eu-1, and cache, Redis 8.10.3 on prod-eu-1, both read Ready at the top right." />
+    </Frame>
   </Step>
   <Step title="Which URL does the app have?">
     A host that ends in `.internal` is the **Private URL**. It works only from apps on LiveHQ. A host that ends in `db.livehq.dev` is the **Public URL**. It works from anywhere, but only while external access is on. See [Get a connection URL](/databases/connection-urls).
@@ -51,6 +55,18 @@ When an app cannot reach its database, the cause is usually one of four things: 
 | Some connections work and others are refused under load | The public URL's limits were reached: 100 at once and 20 from one IP address by default. | Open **Connections**. The **Connection limits** card shows **Your server refused connections** and which limit. Press **Raise limits**. |
 | It worked, then stopped after you changed networks | Your IP address changed and is no longer allowed. The public address is also IPv4 only. | Update the allowed IP addresses, and connect over IPv4. |
 
+What you'll see on the **Connections** tab when the server could not set the public address up:
+
+<Frame caption="A public URL that reads Not connecting, with the reason under it.">
+  <img src="/images/console/databases/public-url-not-connecting.webp" alt="The Public URL card of shop-db, outlined. The pill at the top right reads Not connecting in red, and a red box reads Port 5432 is already used by another program on your server. Choose another port in the access settings." />
+</Frame>
+
+What you'll see when the public URL's limits refused connections:
+
+<Frame caption="Your server refused connections, with Raise limits outlined.">
+  <img src="/images/console/databases/connection-limits-refused.webp" alt="The Connection limits card on the Connections tab of shop-db. A yellow box reads Your server refused connections, Reported 6m ago: 37 connections from one IP address over the per-address limit, and its Raise limits button is outlined. Below, Connections at once 100 and Per IP address 20." />
+</Frame>
+
 ## Redis only
 
 | What you see | What it means | What to do |
@@ -63,6 +79,10 @@ When an app cannot reach its database, the cause is usually one of four things: 
 ## Still stuck
 
 Open the database's **Overview** and look at **Recent operations**: a failed operation keeps the server's reason, and **Copy diagnostics** copies it. Send that, the database's name and the error from your app's logs to [support](/help/support). Leave out the connection URL and any password.
+
+<Frame caption="A failed operation in Recent operations: Retry setup (1) and Copy diagnostics (2).">
+  <img src="/images/console/databases/overview-failed.webp" alt="The Overview tab of shop-db after a failed start. The Lifecycle card shows Observed state Failed, and ring 1 outlines its Retry setup button. Under Recent operations, the operation Start reads Failed with the server's reason in a red box, and ring 2 outlines Copy diagnostics under it." />
+</Frame>
 
 ## Related
 

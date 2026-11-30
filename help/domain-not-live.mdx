@@ -7,6 +7,10 @@ You added a custom domain and it does not reach **Connected**, or you cannot add
 
 The card shows a status, three steps (**DNS record**, **Certificate**, **Live**), the record to create, and any error in red. Find your status below.
 
+<Frame caption="What you'll see while LiveHQ waits for the DNS record.">
+  <img src="/images/console/apps/domains-waiting-dns.webp" alt="The card for www.example.com with the status Waiting for DNS. Its steps read DNS record Waiting, Certificate Pending, Live Not yet. The outlined table gives the record to create: type CNAME, name www.example.com and a target, each name and target with a copy button." />
+</Frame>
+
 ## How long to wait
 
 | After | Normal wait |
@@ -63,6 +67,10 @@ A domain that is never verified is removed 7 days after you added it or last pre
 
 The record is verified and the HTTPS certificate is being made. The **Certificate** step shows where it is: "Waiting for validation", "Being issued", "Being deployed", then "Issued". This normally takes a few minutes.
 
+<Frame caption="Issuing certificate, with Retry certificate validation outlined.">
+  <img src="/images/console/apps/domains-issuing-certificate.webp" alt="The card for www.example.com with the status Issuing certificate. The DNS record step is ticked and reads Verified; the Certificate step reads Waiting for validation; Live reads Not yet. At the bottom of the card, beside Last checked, the Retry certificate validation link is outlined." />
+</Frame>
+
 - **Leave the DNS record alone.** Changing or deleting it now can make the validation fail.
 - **Stuck on "Waiting for validation" for more than 15 minutes?** Press **Retry certificate validation** at the bottom of the card, once. It asks for a new validation at most once every 15 minutes; pressed sooner, it only checks the status.
 - **Do not remove and add the domain again** to speed things up. That starts a new certificate request from the beginning.
@@ -71,7 +79,13 @@ The record is verified and the HTTPS certificate is being made. The **Certificat
 
 ## Needs attention
 
-The provider that verifies the domain and issues its certificate reported a problem, and its message is shown in red on the card. Read it first. Common causes:
+The provider that verifies the domain and issues its certificate reported a problem, and its message is shown in red on the card. Read it first.
+
+<Frame caption="What you'll see: Needs attention, with the provider's message outlined.">
+  <img src="/images/console/apps/domains-needs-attention.webp" alt="The card for www.example.com with the red status Needs attention. DNS record reads Verified and Certificate Waiting for validation. Below the record table, an outlined red message gives an example of a provider's message about a certificate validation that timed out." />
+</Frame>
+
+Common causes:
 
 | The message is about | What to do |
 | --- | --- |
@@ -101,7 +115,7 @@ The domain itself is done. Look elsewhere:
 
 | What you see | What it means | What to do |
 | --- | --- | --- |
-| "Custom domains are part of Pro." | The workspace is on Free. | See [Plans](/account/plans). |
+| "Custom domains are part of Pro." | The workspace is on Free. Owners and admins see **See plans** beside it. | See [Plans](/account/plans). |
 | A dialog saying all the custom domains on your plan are in use | Pro includes 5 and Teams 10. A domain being removed still counts until it is gone. | Remove one you no longer use, or the owner adds one for \$3 a month. |
 | "Publish your first release before connecting a custom domain." | The app has never been deployed. | [Deploy the app](/apps/deploy) first. |
 | "This domain is already connected somewhere else." | Another workspace already uses this domain. | Remove it there first. If you do not know that workspace, write to [support](/help/support). |

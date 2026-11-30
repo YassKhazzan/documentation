@@ -19,6 +19,10 @@ Open the app, then **Settings & access**. For a background service the tab is na
 
 "Stop, restart or roll back this app. Releases, variables and data are kept."
 
+<Frame caption="The App controls card on the Settings & access tab.">
+  <img src="/images/console/apps/settings-app-controls.webp" alt="The Settings and access tab of the app storefront. The App controls card reads Stop, restart or roll back this app. Releases, variables and data are kept. Its three tiles are outlined: Stop app, Stop serving until you start it again; Restart, Restart the container with the same release; Roll back, Return to deployment 5b8d2f61. Below it the Who can open this app? card begins." />
+</Frame>
+
 | Tile | What it does | What visitors notice |
 | --- | --- | --- |
 | **Stop app** | Stops the app until you start it again. It stays stopped after a server restart. | A page that says "This app is stopped". |
@@ -52,6 +56,10 @@ Choose a path that answers quickly and does not need a sign-in. `/` is the defau
 <Steps>
   <Step title="Press Change the health check path">
     The deploy form opens for this app.
+
+    <Frame caption="The Health check card, with Change the health check path outlined.">
+      <img src="/images/console/apps/settings-health-check.webp" alt="The Health check card of the Settings and access tab: How LiveHQ knows this app is still answering. It shows GET / and the rule LiveHQ checks GET / every 5 seconds (3 s timeout); after 3 failures in a row it restarts the app. Restarts pause after 5 in 10 minutes. The Change the health check path link is outlined. The General card follows." />
+    </Frame>
   </Step>
   <Step title="Open Build and health settings">
     Set **Health check path** to a page that returns 200.
@@ -82,12 +90,20 @@ Deleting an app cannot be undone. Its addresses stop working, and its deployment
 <Steps>
   <Step title="Press Delete application…">
     A dialog named after the app opens, such as "Delete storefront?".
+
+    <Frame caption="The General card and the Danger zone, with Delete application… outlined.">
+      <img src="/images/console/apps/settings-danger-zone.webp" alt="The lower part of the Settings and access tab. The General card shows Display name storefront with Save name, and the facts App ID app_storefront with Copy, Server prod-eu-1 and Created Oct 21. The Danger zone card reads These actions cannot be undone, and its Delete application button is outlined." />
+    </Frame>
   </Step>
   <Step title="Type the app's name">
     The button stays off until the name matches exactly.
   </Step>
   <Step title="Press Delete storefront">
     The app leaves the console at once and you return to **Applications**.
+
+    <Frame caption="The Delete storefront? dialog with the name typed, and Delete storefront outlined.">
+      <img src="/images/console/apps/settings-delete-dialog.webp" alt="A dialog titled Delete storefront? It reads: This removes the application and its addresses, then everything it left on prod-eu-1: containers, images, build files and saved settings. Independent PostgreSQL databases stay available. The field Type storefront to confirm holds storefront, and the Delete storefront button is outlined beside Cancel." />
+    </Frame>
   </Step>
 </Steps>
 

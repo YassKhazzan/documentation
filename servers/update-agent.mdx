@@ -24,9 +24,17 @@ The **Automatic updates** schedule on the same tab is for stable releases: a ser
   </Step>
   <Step title="Press Update agent">
     The button reads **Agent up to date** when there is nothing to install.
+
+    <Frame caption="The Updates tab with a newer release to install. Update agent is outlined.">
+      <img src="/images/console/servers/updates-available.webp" alt="The Updates tab of prod-eu-1. The Agent version card reads Installed 0.3.1. Latest preview 0.3.2. Its Update agent button is outlined, beside Show update command. Below are the Stable releases card, whose updater reads Waiting for release with the note No stable release is published yet, the Automatic updates card with Daily from 03:00 for 1 hour, UTC, and Security advisories." />
+    </Frame>
   </Step>
   <Step title="Follow the progress">
     Four steps light up in turn: **Requested**, **Preparing**, **Installing**, **Confirming**. You can leave the page: the update continues on the server.
+
+    <Frame caption="An update at its third step, Installing.">
+      <img src="/images/console/servers/updates-in-progress.webp" alt="The Agent version card during an update. Requested and Preparing are ticked and Installing is the current step, before Confirming. The text reads Installing the update. Replacing the agent and checking that your apps stay healthy. Apps keep running. You can leave this page. The update continues on the server. The button reads Installing and is busy." />
+    </Frame>
   </Step>
 </Steps>
 
@@ -58,6 +66,10 @@ If the new agent fails its checks, the console says "Rolling back the update": t
 | "The request did not reach the server" | The server did not pick the request up | Check that the server is **Connected**, then request it again |
 | "Update needs attention" | The server could not switch to this release | Read the reason under it. If it stays, use the update command below or write to [support](/help/support) |
 
+<Frame caption="What you'll see when an update has waited for more than 10 minutes. Request update again is outlined.">
+  <img src="/images/console/servers/updates-waiting.webp" alt="The Agent version card with Requested ticked and Preparing current. The text reads Update waiting. Waiting for the current deployment, backup, restore or Studio session to finish. It continues automatically. The line below says Requested 12m ago. The outlined button at the top reads Request update again." />
+</Frame>
+
 The console remembers a request in the browser you used. Another browser shows the progress only once the server reports it.
 
 ## When the install command must be run again
@@ -76,11 +88,19 @@ To run it:
 1. On the **Agent version** card, press **Show update command**, then **Copy**.
 2. Open an SSH session on the server and paste the command.
 
+<Frame caption="The update command, with its Copy button outlined.">
+  <img src="/images/console/servers/updates-command.webp" alt="The Agent version card after Show update command was pressed. The text reads Available preview: 0.3.2. The installer keeps this server's enrollment and checks backend compatibility before replacing its agent. Below it is the full install command, ending with --name prod-eu-1, and its outlined Copy button." />
+</Frame>
+
 It is the same command as on **Connect a server**, with this server's name filled in. The installer keeps the server's connection to your workspace, asks for no enrollment code, and does not restart your apps. If the server is in the middle of a deployment, a database operation or an update, it stops and asks you to retry afterwards.
 
 ## The schedule and the other cards
 
 On the **Automatic updates** card, press **Edit schedule**. Choose **Use the maintenance window** or **Paused**, a **Timezone**, a **Start time** and a **Window length** of 1 to 6 hours, then press **Save update policy**. The same window sets the time of day for [security updates and planned restarts](/servers/system-updates).
+
+<Frame caption="The Agent updates dialog. Save update policy is outlined.">
+  <img src="/images/console/servers/updates-schedule.webp" alt="The Agent updates dialog with the fields Automatic installation set to Use the maintenance window, Timezone UTC, Start time 03:00 and Window length 1 hour. The Save update policy button is outlined, beside Cancel." />
+</Frame>
 
 **Security advisories** lists published notices about the agent's own components. It is not a scan of your server or your apps.
 

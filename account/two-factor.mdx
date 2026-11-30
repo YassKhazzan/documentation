@@ -3,7 +3,7 @@ title: "Turn on two-factor sign-in"
 description: "Add an authenticator app or a passkey to your LiveHQ account, save your recovery codes, and learn which actions ask you to confirm again."
 ---
 
-Two-factor sign-in adds a second step after your password: a 6-digit code from an app on your phone, or a passkey. Your LiveHQ account can deploy code to your servers, so a stolen password should not be enough to get in.
+Two-factor sign-in adds a second step after Google or GitHub: a 6-digit code from an app on your phone, or a passkey. Your LiveHQ account can deploy code to your servers, so someone who gets into your Google or GitHub account should not be able to get in with it alone.
 
 Everything on this page is in the console under **Settings**, in the section **Sign-in security**. It is available on every plan.
 
@@ -20,15 +20,27 @@ Everything on this page is in the console under **Settings**, in the section **S
   </Step>
   <Step title="Start the setup">
     Beside **Authenticator app**, press **Set up**. A QR code appears.
+
+    <Frame caption="Settings, Sign-in security: two-factor sign-in is off, and Set up is outlined.">
+      <img src="/images/console/account/security-set-up.webp" alt="The Sign-in security section of Settings. The first line, with a warning icon, reads Two-factor sign-in is off. Anyone with your Google account can sign in. Below, the Authenticator app row has a Set up button, outlined, and the Passkeys row follows." />
+    </Frame>
   </Step>
   <Step title="Add LiveHQ to your app">
     Scan the QR code with your authenticator app. If you cannot scan it, type the key shown after "Can't scan? Enter this key instead", or press **Copy key**.
   </Step>
   <Step title="Confirm with a code">
     Type the 6-digit code your app shows into **Code** and press **Turn on**. You have 10 minutes, in the browser where you started the setup.
+
+    <Frame caption="The setup: 1, the QR code to scan (an example here); 2, Turn on after typing the code.">
+      <img src="/images/console/account/security-qr.webp" alt="The authenticator app setup under Sign-in security. On the left, a QR code marked EXAMPLE, outlined with the number 1. On the right, three steps: scan this code, the key to type instead with a Copy key button, and enter the 6-digit code. The Code field holds 123 456, and the Turn on button is outlined with the number 2, next to Cancel." />
+    </Frame>
   </Step>
   <Step title="Save your recovery codes">
     A box titled **Save your recovery codes now** shows 10 codes. This is the only time they are shown. Press **Copy all** or **Download** (the file is `livehq-recovery-codes.txt`), store them somewhere safe that is not your phone, then press **I saved them**.
+
+    <Frame caption="Save your recovery codes now, with I saved them outlined. These codes are examples.">
+      <img src="/images/console/account/security-recovery-codes.webp" alt="The box Save your recovery codes now, which says each code signs you in once if you lose your phone and passkeys and that this is the only time they are shown. It lists ten example codes, then the buttons Copy all, Download and I saved them, which is outlined." />
+    </Frame>
   </Step>
 </Steps>
 
@@ -42,14 +54,22 @@ Everything on this page is in the console under **Settings**, in the section **S
 
 Under **Passkeys**, the name field is filled in with your device ("Mac", "iPhone", "Windows"). Change it if you like, press **Add a passkey** and follow your browser's prompt.
 
-- A passkey works as the second step, and it works alone: **Sign in with a passkey** on the sign-in page needs no password.
+<Frame caption="Two-factor sign-in on, with one passkey and Add a passkey outlined.">
+  <img src="/images/console/account/security-passkeys.webp" alt="Sign-in security with two-factor sign-in on: the first line reads Two-factor sign-in is on. Signing in needs your Google account and your phone or a passkey. The Authenticator app row says On, with Remove. The Passkeys row lists Mac, added Nov 18 and used Nov 29, with Remove, and on the right a name field holding Mac and the Add a passkey button, outlined." />
+</Frame>
+
+- A passkey works as the second step and to confirm risky actions. You still sign in with Google or GitHub first.
 - If the passkey is your first method, you get recovery codes at the same moment.
 - You can keep up to 10 passkeys. To remove one, press **Remove** beside it, then **Remove** again.
 - A browser that cannot use passkeys shows "This browser can't use passkeys."
 
 ## Sign in with two-factor on
 
-After your password, the sign-in page asks "Enter the 6-digit code from your authenticator app." Type it and press **Continue**. The same page offers **Use a passkey instead**, **Use a recovery code** and **Start over**.
+After Google or GitHub confirms who you are, the sign-in page reads "One more step." and asks "Enter the 6-digit code from your authenticator app." Type it and press **Continue**. The same page offers **Use a passkey instead**, **Use a recovery code** and **Start over**.
+
+<Frame caption="The second step of signing in: 1, the code; 2, Continue.">
+  <img src="/images/console/account/signin-second-factor.webp" alt="The LiveHQ sign-in card titled One more step. It says Google confirmed who you are and asks for the 6-digit code from your authenticator app. The Code field, holding 123 456, is outlined with the number 1, and the Continue button with the number 2. Below are Use a passkey instead, Use a recovery code and Start over." />
+</Frame>
 
 ## Recovery codes
 
@@ -61,15 +81,31 @@ Each of the 10 codes signs you in once. The **Recovery codes** row counts them: 
 
 In the **Other sessions** row, **Sign out other sessions** ends every other browser and device signed in to your account and says how many. LiveHQ does the same by itself when you add your first method, remove a method or make new codes.
 
+<Frame caption="The last rows of Sign-in security: 1, Make new codes; 2, Sign out other sessions.">
+  <img src="/images/console/account/security-recovery-row.webp" alt="The lower rows of Sign-in security. The Recovery codes row reads 10 of 10 left, with the Make new codes button outlined with the number 1. The Other sessions row says it signs out every other browser and device, with the Sign out other sessions button outlined with the number 2. The Require it for everyone row is below." />
+</Frame>
+
 ## Require it for a whole workspace
 
 An **Owner** or **Admin** can press **Require two-factor** in the row **Require it for everyone**. Your own account must have it on first. **Stop requiring** undoes it. Other roles see "Required" or "Optional".
 
-A member without two-factor sign-in then sees only one screen, **Set up two-factor sign-in**: "Your workspace requires a second step when you sign in, so a stolen password alone can't reach your servers." They add a method there, or press **Sign out**. Once a method is added the console opens normally. While the rule is on, a member cannot remove their last method.
+<Frame caption="Require it for everyone, with Require two-factor outlined.">
+  <img src="/images/console/account/security-require.webp" alt="The Require it for everyone row at the bottom of Sign-in security. It reads Members of Acme Studio can sign in without a second factor, and the Require two-factor button is outlined." />
+</Frame>
+
+A member without two-factor sign-in then sees only one screen, **Set up two-factor sign-in**: "Your workspace requires a second step when you sign in, so someone who gets into your Google or GitHub account can't reach your servers with it alone." They add a method there, or press **Sign out**. Once a method is added the console opens normally. While the rule is on, a member cannot remove their last method.
+
+<Frame caption="What a member without two-factor sign-in sees while the workspace requires it.">
+  <img src="/images/console/account/security-required-screen.webp" alt="A full page titled Set up two-factor sign-in. It says your workspace requires a second step when you sign in and names the signed-in address, owner@example.com. Below are the same rows as in Sign-in security: Two-factor sign-in is off, Authenticator app with Set up, Passkeys with Add a passkey, Google, GitHub and Other sessions, then Sign out." />
+</Frame>
 
 ## Actions that ask you to confirm again
 
 With two-factor sign-in on, risky actions open a dialog titled **Confirm it's you**. Enter a code from your app or a recovery code and press **Confirm**, or press **Use a passkey**. You are not asked again for 15 minutes. Signing in with your second step counts too, so nothing asks during the first 15 minutes after you sign in.
+
+<Frame caption="The Confirm it's you dialog, with a code typed and Confirm outlined.">
+  <img src="/images/console/account/security-step-up.webp" alt="The dialog titled Confirm it's you over Settings. It says this action changes how your servers or data can be reached and that you won't be asked again for 15 minutes. The field Code from your app, or a recovery code holds 123 456. The buttons are Confirm, outlined, Use a passkey and Cancel." />
+</Frame>
 
 | Area | Actions that ask |
 | --- | --- |
@@ -84,7 +120,7 @@ Without two-factor sign-in these actions do not ask, with two exceptions that ne
 
 ## If you lose your phone
 
-1. Sign in with your password, press **Use a recovery code** and type one of your codes. A passkey works too.
+1. Sign in with Google or GitHub, press **Use a recovery code** and type one of your codes. A passkey works too.
 2. In **Sign-in security**, press **Remove** beside **Authenticator app**, then **Remove** again. If the console asks you to confirm, a recovery code works there as well.
 3. Press **Set up** and add the app on your new phone.
 
@@ -94,36 +130,43 @@ If the authenticator app was your only method, removing it turns two-factor sign
 With no authenticator app, no recovery code and no passkey, you cannot sign in. The console has no form that resets the second step, and no automatic recovery by email. Write to `support@livehq.dev` from the account's email address: recovery is not self-service, so expect it to take time. Your servers, apps and databases keep running meanwhile. Keep your recovery codes somewhere safe, and add a passkey as a second way in.
 </Warning>
 
-## If you forget your password
+## If you lose your Google or GitHub account
 
-The console has no "forgot password" link and no page to change a password. If you forget yours:
+LiveHQ has no passwords, so the provider is your way in.
 
-- **You added a passkey:** press **Sign in with a passkey** on the sign-in page. It needs no password.
-- **You connected Google or GitHub:** press **Continue with Google** or **Continue with GitHub**. See [Sign in with Google or GitHub](/account/sign-in-providers).
-- **Neither:** you cannot sign in, and you cannot reset the password yourself. Write to `support@livehq.dev` from the account's email address.
+- **You connected both:** sign in with the other one. See [Sign in with Google or GitHub](/account/sign-in-providers).
+- **You connected one:** recover it at Google or GitHub first. If you cannot, write to `support@livehq.dev` from the account's email address: recovery is not self-service.
 
-Add a passkey while you can still sign in, so a forgotten password does not lock you out.
+Connect the second provider while you can still sign in, so one lost account does not lock you out.
 
 ## If something goes wrong
 
 | What you see | What it means | What to do |
 | --- | --- | --- |
 | "For your security, sign in again, then add your sign-in method within 15 minutes." | You signed in more than 15 minutes ago | Press **Sign in again**, then add the method |
-| "That code isn't right. Check your phone's clock, then try the newest code." | The code is old, or the phone's clock is off | Set the phone's time to automatic and use the next code |
+| "That code isn't right. Check your phone's clock, then try the newest code." (shown below) | The code is old, or the phone's clock is off | Set the phone's time to automatic and use the next code |
 | "That setup expired. Start setting up your authenticator app again." | More than 10 minutes passed, or you confirmed in another browser | Press **Set up** again and scan the new QR code |
 | "An authenticator app is already set up. Remove it first to use another one." | One app per account | Remove it, then set up the new one |
 | "Too many wrong codes. Try again in 15 minutes." | 10 wrong codes in a row | Wait, then use a fresh code |
 | "The passkey request was cancelled or timed out." | The browser prompt was closed | Press the button again |
 | "None of your passkeys works on this address. Use your authenticator app instead." | Passkeys belong to the console address they were made on | Type a code, or add a passkey on this address |
-| "This passkey is the only way you sign in. Add another way to sign in first." | Your account has no password and no connected Google or GitHub account | Add another passkey or [connect a provider](/account/sign-in-providers) first |
+| "This passkey is the only way you sign in. Add another way to sign in first." | Your account has no connected Google or GitHub account | [Connect a provider](/account/sign-in-providers) first |
+
+<Frame caption="What you'll see when the code is refused: a red notice above the setup.">
+  <img src="/images/console/account/security-code-wrong.webp" alt="Sign-in security during the authenticator setup, with a red notice, outlined, that reads That code isn't right. Check your phone's clock, then try the newest code. The QR code and the Code field are still shown below it." />
+</Frame>
+
+On a phone, the rows of **Sign-in security** stack, with each button under its text.
+
+<Frame caption="Sign-in security on a phone.">
+  <img className="phone-shot" src="/images/console/account/security-phone.webp" alt="Sign-in security on a phone with two-factor sign-in on. The rows stack one under the other, each button under its text: the status line Two-factor sign-in is on, Authenticator app with Remove, Passkeys with the Mac passkey, a name field and Add a passkey, then Google with Disconnect." />
+</Frame>
 
 ## Limits
 
 - 10 recovery codes, each used once. 10 passkeys per account. One authenticator app.
 - 10 wrong codes lock the second step for 15 minutes.
-- Wrong passwords are counted per email address: after 20 from one IP address in 15 minutes, password sign-in for that email address closes to that IP address until the 15 minutes end; after 100 from everyone together, it closes for everyone. Passkey sign-in is not closed.
-- The console has no "forgot password" and no password change today: see [If you forget your password](#if-you-forget-your-password).
-- After your password, you have 5 minutes and 5 tries to pass the second step. After that the page says "This sign-in step expired. Start again."
+- After Google or GitHub, you have 5 minutes and 5 tries to pass the second step. After that the page says "This sign-in step expired. Start again."
 
 ## Related
 

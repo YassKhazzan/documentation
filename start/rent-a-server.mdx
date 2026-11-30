@@ -1,20 +1,46 @@
 ---
 title: "Step 1: Rent a server"
 sidebarTitle: "1. Rent a server"
-description: "Choose a hosting company, order a Linux server with the right settings, and find its IP address and password. For people who have never rented a server."
+description: "Create your LiveHQ account, choose a hosting company, order a Linux server with the right settings, and find its IP address and password."
 ---
 
 This is the first of four steps that take you from nothing to an app online. You need a computer (a phone alone is not enough for steps 2 and 3) and a payment card for the server. The four steps take about half an hour of your attention. Some hosting companies hand over a server in a minute; others take hours or a day, so you may have to stop here and come back.
 
-<Tip>
-The LiveHQ console has this same path as a guide that writes each line for you. [Create a free account](https://console.livehq.dev/signup): a new account opens on the guide. If you already have an account, sign in and press **Guide me, step by step** on Home. These pages follow the guide and add detail.
-</Tip>
+A server is a computer in a data centre that never switches off. You rent it from a hosting company, in your name, and LiveHQ runs your apps on it. New to all this? Read [Before you start](/start/before-you-start) first: what LiveHQ does, what the hosting company does, and what you need.
 
-## What a server is
+## Create your LiveHQ account first
 
-A server is a computer in a data centre that never switches off and is always on the internet. You rent one by the month from a hosting company. Your apps run on it, so they stay online when your own computer is closed.
+The LiveHQ console has this same path as a guide that writes each line for you, with your own server's address in it. These pages follow the guide and add detail, with a picture of each screen.
 
-LiveHQ does everything on that server for you. The server stays yours: it is rented in your name, at the company you choose, and LiveHQ can be disconnected at any time.
+<Steps>
+  <Step title="Sign up with Google or GitHub">
+    Open [console.livehq.dev/signup](https://console.livehq.dev/signup) and press **Continue with Google** or **Continue with GitHub**. LiveHQ has no password of its own: you sign in with that account from then on.
+
+    <Frame caption="The sign-up page, with the two ways to create an account outlined.">
+      <img src="/images/console/start/signup.webp" alt="The LiveHQ sign-up page. On the right, a card titled Make room for your ideas says Create your account and your first workspace with Google or GitHub. The two buttons Continue with Google and Continue with GitHub are outlined. Below them: Already have an account? Sign in." />
+    </Frame>
+  </Step>
+  <Step title="Name your workspace">
+    Google or GitHub asks you to confirm, then sends you back to LiveHQ, on a card titled **Create your workspace.** A workspace is the place in LiveHQ that holds your servers and apps. Type a name under **Workspace name**, such as your own name or your project's, and press **Create workspace**. The console cannot rename a workspace later (support can), so pick a name you will keep.
+
+    <Frame caption="Back from Google: name your workspace, then press Create workspace.">
+      <img src="/images/console/start/signup-create-workspace.webp" alt="The card titled Create your workspace. It says Google confirmed your address. Name your workspace to finish, and shows the address owner@example.com with the Google mark. The Workspace name field, filled with Acme Studio, is marked 1, and the Create workspace button is marked 2." />
+    </Frame>
+  </Step>
+  <Step title="Start the guide">
+    A new account opens on the guide's first page, **Let's put your first app online.** Press **Start: I don't have a server yet**. If you already have a server, press **I already have a server** and go to [Step 2](/start/open-your-server).
+
+    <Frame caption="The guide's welcome page, with Start: I don't have a server yet outlined.">
+      <img src="/images/console/start/guide-welcome.webp" alt="The console's setup guide, titled Let's put your first app online. Four boxes name the steps: Rent a server, Open it, Install LiveHQ, Put an app online. Below, what you need: a computer, a payment card for the server, about half an hour. The button Start: I don't have a server yet is outlined, beside I already have a server." />
+    </Frame>
+
+    If you signed up earlier, or closed the guide, open Home and press **Guide me, step by step**. The guide keeps your place on this device.
+
+    <Frame caption="Home in a new workspace: Guide me, step by step opens the guide.">
+      <img src="/images/console/start/home-new-workspace.webp" alt="The console's Home page for a new workspace, Acme Studio, with no server yet. It says Connect a Linux server and LiveHQ turns it into your own cloud. A Getting started card, 0 of 4, is titled Connect a server, and its Guide me, step by step button is outlined, beside I've done this before. In the sidebar, under Servers, is Set up your first server." />
+    </Frame>
+  </Step>
+</Steps>
 
 ## What it costs
 
@@ -25,11 +51,17 @@ LiveHQ does everything on that server for you. The server stays yours: it is ren
 **You pay until you delete it.** Switching a server off does not stop the bill, and a plan renews until you cancel it. To stop paying, delete or cancel the server at the hosting company.
 </Warning>
 
-## Steps
+## Rent the server
 
 <Steps>
   <Step title="Choose a hosting company">
     They all rent the same kind of server. Pick one you know, or the first one in the table if you have no preference. LiveHQ runs on all of them and earns nothing from your choice.
+
+    In the console's guide the same companies are buttons under **Choose a hosting company**. Press the one you picked, or **Another company** at the end of the list.
+
+    <Frame caption="Step 1 of the guide: each hosting company is a button. DigitalOcean, marked Easiest start, is outlined.">
+      <img src="/images/console/start/guide-rent-companies.webp" alt="The guide's page Rent a server., step 1 of 4. Under Choose a hosting company, a list of buttons, each with a company's name, a line about it and its price: DigitalOcean, marked Easiest start, 24 dollars a month, which is outlined; Hetzner, from 16.99 euros a month; OVHcloud, about 5.35 dollars a month; and Contabo, about 6.60 dollars a month. More companies follow below them." />
+    </Frame>
 
     | Company | Plan to take | Price | You sign in as |
     | --- | --- | --- | --- |
@@ -55,16 +87,24 @@ LiveHQ does everything on that server for you. The server stays yours: it is ren
     - **Akamai** asks for a payment card and a phone number when you sign up.
   </Step>
   <Step title="Create the server">
-    Create an account at the company and start a new server. They may call it a VPS, a Droplet, an instance or a cloud server. Their form asks these things. Choose:
+    Create an account at the company and start a new server. They may call it a VPS, a Droplet, an instance or a cloud server.
+
+    Once you have pressed a company in the guide, it shows a button that opens that company's site in a new tab, and lists the exact choices to make on its order form, with their own labels. Keep the guide open beside the company's page.
+
+    <Frame caption="The guide after choosing DigitalOcean: the button that opens its site, then each choice on its form.">
+      <img src="/images/console/start/guide-rent-create.webp" alt="The guide's part 2, Create your server at DigitalOcean. A note says DigitalOcean asks for a payment card when you create the account. The button Open DigitalOcean in a new tab is outlined. Below, seven numbered choices: Choose Region, Choose an image (Ubuntu 24.04 LTS x64), Choose configuration type, Choose a Droplet Plan (Basic, Regular, 4 GiB / 2 vCPUs), Additional Storage and Enable Backups, Choose Authentication Method (Password), and Press Create Droplet. Then the suggested size and price." />
+    </Frame>
+
+    Whatever the company, their form asks these things. Choose:
 
     | Their form asks for | Choose |
     | --- | --- |
     | System (image) | **Ubuntu 24.04**. Ubuntu 22.04 and 26.04, and Debian 12 and 13, also work. |
-    | Size | 2 vCPU and 4 GB of memory is a comfortable start. You can take a bigger one later. |
+    | Size | 2 vCPU (processor cores) and 4 GB of memory is a comfortable start. You can take a bigger one later. |
     | Location | The one closest to the people who will use your app. |
     | Term | 1 month to try it, where the form asks. A longer term is charged in one go. |
     | Sign-in | A **password**, if the form has a box for one. Type a long one and keep it somewhere safe: step 2 asks for it. |
-    | SSH keys | Leave them empty. A password is fine for a first server. |
+    | SSH keys | Leave them empty. An SSH key is another way to sign in to the server; a password is fine for a first server. |
     | Extras | None. Skip paid backups, control panels and add-ons. |
   </Step>
   <Step title="Find the server's password">
@@ -83,6 +123,12 @@ LiveHQ does everything on that server for you. The server stays yours: it is ren
     When the server is ready, the company shows its **IP address**: four numbers separated by dots, like `203.0.113.10`. It may be named IPv4 or Public IP. Copy it. You need it in the next step.
 
     Also note the **sign-in name**. It is `root` almost everywhere; OVHcloud uses `ubuntu`.
+
+    In the guide, paste the address under **Your server's IP address**. It says "That looks right." and which sign-in name you will use. Then press **Continue**. The address stays in your browser: the guide uses it only to write the next step's line for you.
+
+    <Frame caption="Part 3 of the guide: the address typed in (yours will differ), then Continue.">
+      <img src="/images/console/start/guide-rent-address.webp" alt="The guide's part 3, Tell us where your server is, marked done. It explains that the IP address is four numbers separated by dots and that DigitalOcean shows it beside the Droplet. The field Your server's IP address holds 203.0.113.10 and is marked 1. Under it, in green: That looks right. You'll sign in to it as root, the server's main account. The Continue button at the bottom right is marked 2." />
+    </Frame>
   </Step>
 </Steps>
 
@@ -101,7 +147,10 @@ LiveHQ does everything on that server for you. The server stays yours: it is ren
     Yes, if it rents a whole virtual server with its own public IPv4 address and one of the systems above. This path signs in with a password. A company that only accepts SSH keys also works with LiveHQ, but you need to know how to open the server with your key.
   </Accordion>
   <Accordion title="The server is not ready yet">
-    You can stop here and come back when the company's email arrives.
+    You can stop here and come back when the company's email arrives. The guide keeps your place on this device: open the console, then Home, then **Guide me, step by step**, and press **Continue where you left off**.
+  </Accordion>
+  <Accordion title="The guide says “That is an example address”">
+    The address typed is one of the addresses kept for examples, such as `203.0.113.10` on these pages. Type the address your hosting company shows for your server.
   </Accordion>
   <Accordion title="Do I need to buy a domain name?">
     No. Every app gets a LiveHQ address such as `storefront.livehq.app`, with HTTPS. You can add [your own domain](/apps/custom-domains) later, on Pro and Teams.

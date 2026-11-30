@@ -17,9 +17,17 @@ An app on `prod-eu-1` can use a database on `prod-eu-2`. LiveHQ links the two se
 <Steps>
   <Step title="Open the database's connections">
     Open the database, then **Connections**. In the **Apps** card, press **Connect an app**.
+
+    <Frame caption="The Connections tab of a database, with Connect an app outlined.">
+      <img src="/images/console/databases/connections-apps.webp" alt="The Connections tab of the database shop-db on prod-eu-1. The Apps card lists storefront, with DATABASE_URL, the user app_storefront_4f2a9c and the path Same server. The Connect an app button at the top right of the card is outlined." />
+    </Frame>
   </Step>
   <Step title="Pick the app">
     The list shows every app in the workspace with its server's name. Pick the app. An app on the database's own server reads "same server".
+
+    <Frame caption="Connect an app, with docs-site on prod-eu-2 picked and outlined.">
+      <img src="/images/console/network/connect-dialog-other-server.webp" alt="The Connect an app dialog of the Redis database cache on prod-eu-1. The apps: api, prod-eu-1 · same server; docs-site, prod-eu-2, picked and outlined; storefront, Connected, greyed out. Below, Variable name REDIS_URL, User app_docs_site_b4d8a1 and Sealed for prod-eu-2, then Cancel and Connect and deploy." />
+    </Frame>
   </Step>
   <Step title="Check the variable name">
     Keep `DATABASE_URL` (`REDIS_URL` for Redis) unless your code reads the connection URL from another variable.
@@ -47,6 +55,10 @@ If the path reads **Private network · through LiveHQ (slower)**, the connection
   </Step>
   <Step title="Check again">
     Press **Check again**. The console says "Both servers try their direct path again now. This takes about ten seconds." and then reloads the path.
+
+    <Frame caption="A path through LiveHQ, with its hint and Check again outlined.">
+      <img src="/images/console/network/path-relayed.webp" alt="The Apps card on the Connections tab of the database shop-db on prod-eu-1. storefront reads Same server. docs-site, on prod-eu-2, reads Private network · through LiveHQ (slower), with the hint prod-eu-2 (203.0.113.24) and prod-eu-1 (203.0.113.10) can't reach each other directly, so their encrypted traffic goes through LiveHQ. Open UDP port 51820 between them for a direct path. Its Check again button is outlined, beside Disconnect." />
+    </Frame>
   </Step>
 </Steps>
 

@@ -51,6 +51,10 @@ When the control plane returns, everything goes back to normal by itself.
 
 Open the server, then **Health**. On the **Overview** tab, the **Status** card has a row named **Outage protection**.
 
+<Frame caption="The Status card on Overview, with Outage protection outlined.">
+  <img src="/images/console/servers/outage-protection.webp" alt="The Status card of prod-eu-1. Agent, OriginLink and Clock read Connected or Healthy, Workloads reads 4 of 4 healthy. The outlined Outage protection row reads On, All 2 public apps, until Thu 08:00 AM, and If LiveHQ's control plane is down, public apps keep serving for up to 3 days. Private apps need LiveHQ to check visitors and pause." />
+</Frame>
+
 | The row shows | What the console says |
 | --- | --- |
 | **On** · "All 4 public apps · until Thu 14:02" | "If LiveHQ's control plane is down, public apps keep serving for up to 3 days. Private apps need LiveHQ to check visitors and pause." |
@@ -63,6 +67,10 @@ Open the server, then **Health**. On the **Overview** tab, the **Status** card h
 | **Update this server's agent** | "This server's agent is older than outage protection. Update it so its public apps keep serving during LiveHQ outages." |
 
 The time after "until" is when the earliest permit runs out if nothing renews it.
+
+<Frame caption="A server that is still getting its first permits reads Starting.">
+  <img src="/images/console/servers/outage-protection-starting.webp" alt="The Status card of prod-eu-1 with the outlined Outage protection row reading Starting, and the sentence Getting this server's first permits, within the hour. Until then, public apps pause during a LiveHQ outage." />
+</Frame>
 
 ### The note on an app's Overview
 

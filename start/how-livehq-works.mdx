@@ -29,7 +29,7 @@ flowchart LR
 Your server opens that tunnel itself, outward, when it starts. Nothing has to connect inward, so the server needs no open web ports and its IP address does not appear in your app's DNS.
 
 <Frame caption="A server's Canvas draws this path: the edge, the tunnel, and each app and database on the server.">
-  <img src="/images/console/server-canvas.webp" alt="The Canvas of the example server prod-eu-1. On the left a box named LiveHQ edge, joined by a line labelled Encrypted tunnel to a frame for the server. Inside the frame are four apps, each marked Live with its livehq.app address, and one PostgreSQL database." />
+  <img src="/images/console/start/server-canvas.webp" alt="The Canvas of the example server prod-eu-1. On the left a box named LiveHQ edge, joined by a line labelled Encrypted tunnel to a frame for the server. Inside the frame, under Applications, the apps storefront and api, each marked Live with its livehq.app address; under Databases, shop-db (PostgreSQL 17.6) and cache (Redis 8.10.3), both Running. At the top right, a button reads Add to prod-eu-1." />
 </Frame>
 
 ## How a deployment happens

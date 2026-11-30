@@ -22,6 +22,10 @@ LiveHQ cannot serve a bare domain: `example.com` with nothing in front. Use a na
 <Steps>
   <Step title="Add the domain in the console">
     Open the app, then **Domains**. In the **Custom domains** card, type the name under **Add a domain**, for example `www.example.com`, without `https://` and without a path. Press **Add domain**.
+
+    <Frame caption="Domains, Custom domains: the Add a domain field (1) and Add domain (2).">
+      <img src="/images/console/apps/domains-add.webp" alt="The Domains tab of the app storefront. In the Custom domains card, which shows 0 domains and No custom domains, the Add a domain field holds www.example.com and is outlined with the badge 1. The Add domain button beside it is outlined with the badge 2." />
+    </Frame>
   </Step>
   <Step title="Copy the DNS record">
     A card for the domain appears with the status **Waiting for DNS** and one record to create:
@@ -31,6 +35,14 @@ LiveHQ cannot serve a bare domain: `example.com` with nothing in front. Use a na
     | `CNAME` | `www.example.com` | The value in the **Target** column. Copy it with the button beside it. |
 
     Always take the target from the console, not from this page.
+
+    <Frame caption="A new domain waiting for DNS, with the record to create outlined.">
+      <img src="/images/console/apps/domains-waiting-dns.webp" alt="The card for www.example.com with the status Waiting for DNS. Its three steps read DNS record Waiting, Certificate Pending and Live Not yet. Below, the line Add this record at your DNS provider, then select Check status. The outlined table has the columns Type, Name and Target, with CNAME, www.example.com with a Copy name button, and an example target with a Copy target button. Under it: If your provider adds the domain to the name itself, enter only www." />
+    </Frame>
+
+    <Frame caption="On a phone, the record's type, name and target stack, one per line.">
+      <img className="phone-shot" src="/images/console/apps/domains-phone-waiting.webp" alt="The same domain card on a phone. The three steps are stacked. In the outlined record, the column headings are not shown: the first line is CNAME, the second the name www.example.com with Copy name, the third the target with Copy target." />
+    </Frame>
   </Step>
   <Step title="Create the record at your domain company">
     In your domain company's DNS settings, add a record of type `CNAME` with that name and that target.
@@ -41,6 +53,10 @@ LiveHQ cannot serve a bare domain: `example.com` with nothing in front. Use a na
   </Step>
   <Step title="Wait for Connected">
     The card follows three steps: **DNS record**, **Certificate**, **Live**. LiveHQ checks a new domain about every half minute during its first hour, so it normally goes to **Connected** by itself a few minutes after your DNS record is visible. **Check status** asks at once.
+
+    <Frame caption="A connected domain, with its Connected status outlined.">
+      <img src="/images/console/apps/domains-connected.webp" alt="The card for www.example.com with the status Connected outlined. All three steps are ticked: DNS record Verified, Certificate Issued, Live Serving traffic. The card also shows Copy URL, Check status, a bin button and Last checked 6m ago." />
+    </Frame>
   </Step>
 </Steps>
 
@@ -76,6 +92,10 @@ What to do:
 1. When you type a bare domain, the console says so and offers **Add the www domain**. Press it: LiveHQ adds `www.example.com`.
 2. At your domain company, forward `example.com` to `https://www.example.com`. The setting is usually called forwarding, URL redirect or redirect rule. Choose a permanent (301) redirect if asked.
 
+<Frame caption="A bare domain typed in Add a domain, with Add the www domain outlined.">
+  <img src="/images/console/apps/domains-bare.webp" alt="The Custom domains card with example.com typed in the Add a domain field. The button beside it now reads Add anyway. Below, a note says example.com is a bare domain: a custom domain is connected with a CNAME record, and DNS providers don't allow one on a bare domain, so use www.example.com and forward example.com to it. The Add the www domain button in the note is outlined." />
+</Frame>
+
 **Add anyway** adds the bare name as typed. It can only work where your DNS company offers `ALIAS`, `ANAME` or CNAME flattening for a bare domain, and LiveHQ has not confirmed that it goes live even then. Prefer the `www` name.
 
 ## Remove a domain
@@ -83,11 +103,19 @@ What to do:
 1. On the domain's card, press the bin.
 2. Type the domain to confirm and press **Remove domain**.
 
+<Frame caption="Removing a domain: the name typed to confirm, and Remove domain outlined.">
+  <img src="/images/console/apps/domains-remove.webp" alt="The card for www.example.com, Connected. Below its steps, a red box says This removes www.example.com from this app. Your LiveHQ address and the app stay available. Type the hostname to confirm. The field holds www.example.com, beside Cancel and the outlined Remove domain button." />
+</Frame>
+
 The domain stops opening your app. The LiveHQ address and the app stay available. Afterwards, delete the `CNAME` record at your domain company.
 
 ## If something goes wrong
 
 The full list is on [A custom domain does not go live](/help/domain-not-live). The most common cases:
+
+<Frame caption="What you'll see on Free: Custom domains are part of Pro.">
+  <img src="/images/console/apps/domains-pro-only.webp" alt="The Domains tab in a workspace on the Free plan. In the Custom domains card, an outlined notice reads Custom domains are part of Pro. Pro includes 5, and more are 3 dollars a month each. On Free, apps use their livehq.app address. A See plans button sits at its right." />
+</Frame>
 
 | What you see | What it means | What to do |
 | --- | --- | --- |

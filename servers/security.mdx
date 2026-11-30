@@ -8,8 +8,8 @@ A new server answers the whole internet on every port that something listens on,
 
 Open the server, then **Health**, then **Security**.
 
-<Frame caption="The Security tab of a server with every protection on.">
-  <img src="/images/console/server-security.webp" alt="The Security tab of the example server prod-eu-1. The headline reads prod-eu-1 is locked down, with the sentence From the internet, nothing on this server answers, a meter showing 4 of 4 protections on and a Check now button. Four rows follow: Private SSH is On, Password logins is Off, Closed to the internet reads Locked, SSH only through LiveHQ, and System updates reads Restart planned." />
+<Frame caption="The Security tab of a newly connected server. Check now is outlined.">
+  <img src="/images/console/servers/security-checklist.webp" alt="The Security tab of the example server prod-eu-1. The headline reads 3 steps to lock down prod-eu-1, with the sentence Only SSH answers from the internet. Checked from outside 3h ago, and a meter showing 1 of 4 protections on. The Check now button at the top right is outlined. Four rows follow: Private SSH reads Off and is marked Next step with a Turn on button, Password logins reads Allowed with Turn off passwords, Closed to the internet reads Open with Lock this server, and System updates reads Automatic with Details." />
 </Frame>
 
 ## The top of the tab
@@ -37,12 +37,24 @@ A row can also read **Needs an agent update** or **Needs the installer**. That p
 
 Each change shows one progress line on its row, which ends only when the server itself reports the new state.
 
+<Frame caption="The goal: every protection on.">
+  <img src="/images/console/servers/security-locked-down.webp" alt="The Security tab of prod-eu-1 with the headline prod-eu-1 is locked down, the sentence From the internet, nothing on this server answers, and 4 of 4 protections on. Private SSH reads On, Password logins reads Off, Closed to the internet reads Locked, SSH only through LiveHQ, with the unlock command for a lock-out, and System updates reads Automatic." />
+</Frame>
+
+<Frame caption="On a phone, each row's button sits under its text.">
+  <img className="phone-shot" src="/images/console/servers/phone-security.webp" alt="The Security tab on a phone. The headline 3 steps to lock down prod-eu-1 is followed by the Check now button. Each row, Private SSH, Password logins and Closed to the internet, shows its status, its sentence and then its button: Turn on, Turn off passwords and Lock this server." />
+</Frame>
+
 ## What answers from the internet
 
 Lower on the tab, this card gives the detail behind the headline.
 
 - **From outside.** LiveHQ tries to connect to the server's public address on the ports the server says it listens on, plus about 60 common ones, 128 at most. The card names each port that answered, or says "Nothing answered."
 - **Listening on this server.** What the server itself reports: one line per program and port, such as `TCP 22 · sshd, SSH · all addresses, IPv4 and IPv6`.
+
+<Frame caption="What answers from the internet, above the Operating system card.">
+  <img src="/images/console/servers/security-exposure.webp" alt="The card What answers from the internet: LiveHQ connected to 203.0.113.10 from outside 3h ago, trying 1000 ports. Under From outside, Port 22, SSH. Under Listening on this server, TCP 22, sshd, SSH, all IPv4 addresses. Below it the Operating system card shows Ubuntu 24.04.3 LTS with Security updates Up to date, Reboot Not needed, Security support Until May 31, 2029, Kernel 6.8.0-88-generic, System's automatic updates Handled by LiveHQ and SSH login Passwords allowed, root included, and a Restart server button." />
+</Frame>
 
 The check gives one of these verdicts:
 

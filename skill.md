@@ -59,7 +59,7 @@ https://livehq.mintlify.app/help/troubleshooting.md.
 
 ## The order of a first setup
 
-1. Create an account at https://console.livehq.dev/signup.
+1. Create an account at https://console.livehq.dev/signup with Google or GitHub (LiveHQ has no passwords).
 2. Rent a server: Ubuntu 22.04, 24.04 or 26.04, or Debian 12 or 13; 2 vCPU and 4 GB of
    memory is a comfortable start.
 3. Open the server with SSH.

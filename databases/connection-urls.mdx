@@ -34,10 +34,18 @@ The private host works only inside LiveHQ: at once from an app on the database's
     Open the database, then **Connections**.
   </Step>
   <Step title="Choose the user">
-    If the database has named users, **Connect as** appears above the **Private URL** card and applies to both URLs. Otherwise both URLs are for the default user, `livehq`.
+    If the database has named users, **Connect as** (1 in the picture) appears above the **Private URL** card and applies to both URLs. Otherwise both URLs are for the default user, `livehq`.
+
+    <Frame caption="Connect as (1) and Show private URL (2) on the Connections tab.">
+      <img src="/images/console/databases/private-url.webp" alt="The Connections tab of shop-db. Ring 1 outlines the Connect as list, set to livehq (default user). Below it, the Private URL card, marked Recommended, says it is for apps on prod-eu-1 and apps on other servers you connect above; ring 2 outlines its Show private URL button. Further down, the Public URL card reads Accepting connections, and the Access card reads Only 198.51.100.7/32 can connect, over TLS." />
+    </Frame>
   </Step>
   <Step title="Show and copy it">
-    Press **Show private URL**, then **Copy URL**, then **Hide**.
+    Press **Show private URL** (2), then **Copy URL**, then **Hide**.
+
+    <Frame caption="The private URL shown, with Copy URL outlined.">
+      <img src="/images/console/databases/private-url-shown.webp" alt="The Private URL card showing Keep it secret: the URL contains the password, and the URL postgresql://livehq:example-password-not-real@pg-0a1b2c3d4e5f.internal:5432/app?sslmode=disable. The Copy URL button is outlined, with Hide beside it. A note says an app on prod-eu-1 can use it as DATABASE_URL after a redeploy, and that an app on another server must be connected with Connect an app." />
+    </Frame>
   </Step>
   <Step title="Give it to the app">
     For an app on the database's own server, save it in the app's variables as `DATABASE_URL` (PostgreSQL) or `REDIS_URL` (Redis) and redeploy. See [Variables](/apps/variables). An app on another server must be connected with **Connect an app** first: a URL pasted by hand does not work there.
@@ -52,8 +60,12 @@ The private host works only inside LiveHQ: at once from an app on the database's
 
 The note reads one of:
 
-- "This turns external access back on for 203.0.113.10/32." You saved IP rules earlier, and they come back.
+- "This turns external access back on for 198.51.100.7/32." You saved IP rules earlier, and they come back.
 - "This turns on encrypted connections from any IP address. Only clients with the password can sign in, and you can limit access to specific IPs below." No IP rules are saved, so any IPv4 address may try.
+
+<Frame caption="External access off: Show public URL and the note under it.">
+  <img src="/images/console/databases/public-url-off.webp" alt="The Public URL card of shop-db with external access off. The Show public URL button is outlined, and the note under it reads This turns on encrypted connections from any IP address. Only clients with the password can sign in, and you can limit access to specific IPs below. The Access card below reads External access is off, with a Limit to specific IPs button." />
+</Frame>
 
 <Steps>
   <Step title="Show it">
@@ -64,6 +76,10 @@ The note reads one of:
   </Step>
   <Step title="Copy it">
     Press **Copy URL**. If your tool wants the parts one by one, open **Host, port and user for GUI clients** (Redis: **Host, port, user and redis-cli**).
+
+    <Frame caption="Accepting connections (1) and Copy URL (2) in the Public URL card.">
+      <img src="/images/console/databases/public-url-shown.webp" alt="The Public URL card of shop-db. Ring 1 outlines the pill Accepting connections at the top right. The card shows the URL postgresql://livehq:example-password-not-real@db-0a1b2c3d4e5f.db.livehq.dev:5432/app?sslmode=verify-full, and ring 2 outlines Copy URL, beside Hide and Host, port and user for GUI clients. Below, the Access card reads Only 198.51.100.7/32 can connect, over TLS, and the Connection limits card shows Connections at once 100 and Per IP address 20." />
+    </Frame>
   </Step>
 </Steps>
 
@@ -86,16 +102,20 @@ The certificate is a public one from Let's Encrypt, and the client must verify i
     In the **Access** card, press **Limit to specific IPs** (or **Change allowed IPs**).
   </Step>
   <Step title="Choose who can connect">
-    Under **Who can connect?** choose **Only specific IP addresses** and list them under **Allowed client IPs (CIDR, one per line)**, for example `203.0.113.10/32` (`/32` means that one address). Each line is an IPv4 address or range, and a database takes up to 32 of them. For an app hosted elsewhere, allow the address it connects from.
+    Under **Who can connect?** choose **Only specific IP addresses** and list them under **Allowed client IPs (CIDR, one per line)**, for example `198.51.100.7/32` (`/32` means that one address). Each line is an IPv4 address or range, and a database takes up to 32 of them. For an app hosted elsewhere, allow the address it connects from.
 
     Or choose **Anyone with the password** and tick the confirmation.
   </Step>
   <Step title="Save">
     Press **Save access rules** (**Turn on external access** if it was off).
+
+    <Frame caption="The Access form, with Save access rules outlined.">
+      <img src="/images/console/databases/access-form.webp" alt="The Access card of shop-db in edit mode. Who can connect? is set to Only specific IP addresses, and Allowed client IPs (CIDR, one per line) holds 198.51.100.7/32. Below are Advanced network settings, a note that your VPS provider's firewall must also allow this port, and the Save access rules button, outlined, beside Cancel." />
+    </Frame>
   </Step>
 </Steps>
 
-The card then reads "Only 203.0.113.10/32 can connect, over TLS." or "Anyone with the password can connect, over TLS."
+The card then reads "Only 198.51.100.7/32 can connect, over TLS." or "Anyone with the password can connect, over TLS."
 
 ### Change the address or the port
 
@@ -120,6 +140,12 @@ Press **Turn off** in the **Access** card and confirm. Everything that uses the 
 | "Your server hasn’t reported on this address for a few minutes. Check that it’s online." | The server is offline. | See [A server is offline](/help/server-offline). |
 | "External connections aren’t working yet. Your server retries automatically." | The server reported a problem it has no more precise words for. | Wait a few minutes. If it stays, [get help](/help/support). |
 | "Your server’s public address wasn’t detected. Enter it in Advanced network settings below." | LiveHQ could not tell which public IPv4 address the server has. | Type it under **Server public IPv4 address**. |
+
+What you'll see when the public URL is not working: the pill reads **Not connecting**, and the sentence under it is one of the rows above.
+
+<Frame caption="A public URL that is not connecting, with the reason under the title.">
+  <img src="/images/console/databases/public-url-not-connecting.webp" alt="The Public URL card of shop-db, outlined. The pill at the top right reads Not connecting in red, and a red box reads Port 5432 is already used by another program on your server. Choose another port in the access settings. The Show public URL button is below." />
+</Frame>
 
 ## Limits
 

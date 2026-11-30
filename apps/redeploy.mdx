@@ -19,6 +19,12 @@ A redeploy replaces an app's running release with a new one. The old release kee
 
 <Steps>
   <Step title="Open the app and press Redeploy">
+    **Redeploy** is at the top of the app's page, beside **Open app**.
+
+    <Frame caption="The app's page, with Redeploy outlined.">
+      <img src="/images/console/apps/redeploy-button.webp" alt="The page of the app storefront, opened over its server, on the Overview tab. The header shows storefront.livehq.app, the status Live and the buttons Add a server, Redeploy and Open app. Redeploy is outlined. Below, a banner reads Your app is live." />
+    </Frame>
+
     The form is titled with the app's name, such as **Redeploy storefront**. It is filled in with the settings of the last deployment. The app's name, server, address and access cannot be changed here.
   </Step>
   <Step title="Change what you need">
@@ -26,6 +32,10 @@ A redeploy replaces an app's running release with a new one. The old release kee
   </Step>
   <Step title="Press Deploy new release">
     LiveHQ asks GitHub for the branch's newest commit at that moment and deploys it.
+
+    <Frame caption="The Redeploy storefront form, with Deploy new release outlined.">
+      <img src="/images/console/apps/redeploy-form.webp" alt="The Redeploy storefront form. The Source card shows the repository storefront from acme, branch main, the App name storefront greyed out and the address storefront.livehq.app, with Deploy when I push on. The Server card shows prod-eu-1 chosen. In the summary on the right, Variables reads 5 saved and Access reads Unchanged, and the Deploy new release button is outlined." />
+    </Frame>
   </Step>
 </Steps>
 
@@ -42,10 +52,28 @@ The build output then says: "This source was built on this server with the same 
 
 For a variable or a limit:
 
-1. Change it. On the **Variables** tab, add or replace a variable: a banner reads **Saved changes aren't live yet**. On the **Resources** tab, pick a new memory or CPU limit under **Limits**.
-2. Press **Review and redeploy**.
-3. In **Apply and redeploy**, check the list of changes and press **Apply and redeploy**. The dialog says: "LiveHQ deploys the current release's exact source revision with these settings."
-4. A notice reads **Redeploy queued**. Press **Follow it** to watch.
+<Steps>
+  <Step title="Change it">
+    On the **Variables** tab, add or replace a variable: a banner reads **Saved changes aren't live yet**. On the **Resources** tab, pick a new memory or CPU limit under **Limits**: a bar reads **Unsaved changes**.
+  </Step>
+  <Step title="Press Review and redeploy">
+    The button is on that banner or bar.
+  </Step>
+  <Step title="Press Apply and redeploy">
+    In **Apply and redeploy**, check the list of changes and press **Apply and redeploy**. The dialog says: "LiveHQ deploys the current release's exact source revision with these settings."
+
+    <Frame caption="The Apply and redeploy dialog, with its Apply and redeploy button outlined.">
+      <img src="/images/console/apps/resources-apply-dialog.webp" alt="The Apply and redeploy dialog over the Resources tab. It reads: LiveHQ deploys the current release's exact source revision with these settings. The running release keeps serving until the new one passes its health checks. The list of changes reads Memory 512 MiB to 1 GiB. A closed Release options row reads 120s startup allowance, automatic rollback off. The Apply and redeploy button is outlined beside Cancel." />
+    </Frame>
+  </Step>
+  <Step title="Follow it">
+    A notice reads **Redeploy queued**. Press **Follow it** to watch.
+
+    <Frame caption="The Redeploy queued notice, with Follow it outlined.">
+      <img src="/images/console/apps/redeploy-queued.webp" alt="The Limits card of the Resources tab with a green notice: Redeploy queued. Deployment d3f81c2a starts with these settings. The running release keeps serving until it passes its checks. The Follow it link is outlined beside a close button." />
+    </Frame>
+  </Step>
+</Steps>
 
 Under **Release options** in that dialog you can change the startup allowance and allow an automatic rollback: see [Roll back](/apps/rollback).
 
@@ -56,6 +84,10 @@ These always build: a new commit, a changed **Build** or **Build & runtime** var
 ## Deploy on push
 
 The switch is in three places: the **Deploy on push** card at the top of the app's **Deployments** tab, the **Push deployments** row on **Overview**, and **Deploy when I push** on the Deploy page.
+
+<Frame caption="The Deploy on push card at the top of the Deployments tab.">
+  <img src="/images/console/apps/redeploy-push-card.webp" alt="The Deployments tab of storefront. The Deploy on push card at the top is outlined: Every push to main on acme/storefront deploys automatically, with its switch on. Below it are the Roll back card and the History list." />
+</Frame>
 
 | Switch | What the card says |
 | --- | --- |

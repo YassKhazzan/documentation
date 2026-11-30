@@ -15,6 +15,14 @@ Two things can differ, so look at both:
 <Steps>
   <Step title="Read the banner on the app's Overview">
     The heading and the sentence under it name the problem. Find yours in [the table below](#what-the-banner-tells-you). The small line under it helps too: `Agent: unknown` means LiveHQ has no current report from the server; `Agent: healthy` means the app itself is fine.
+
+    <Frame caption="What you'll see: Unavailable, with the banner outlined.">
+      <img src="/images/console/apps/status-unavailable.webp" alt="The Overview of the app storefront with a yellow Unavailable pill under its name. The outlined banner reads Your app needs attention., then A release is retained. Check the server connection before redeploying., then Desired: running · Agent: unknown. The Usage tiles below show dashes: no recent reading from the server." />
+    </Frame>
+
+    <Frame caption="The same app when only its connection to LiveHQ's edge is down.">
+      <img src="/images/console/apps/status-connection.webp" alt="The Overview of storefront with the Unavailable pill. The outlined banner reads Your app is running, but its connection needs attention., then The app is healthy on your server, but its public connection is unavailable. Check managed networking on the server page., then Desired: running · Agent: healthy." />
+    </Frame>
   </Step>
   <Step title="Check the server">
     Open the server, then **Health**. The **Status** card answers four questions.
@@ -31,6 +39,10 @@ Two things can differ, so look at both:
   </Step>
   <Step title="Check restarts and logs">
     The **Restarts** row on **Overview** says how often LiveHQ restarted the app in the last 24 hours and why. "Your app keeps stopping." means LiveHQ paused the restarts after 5 in 10 minutes. Press **View logs**, fix the cause and redeploy, or press **Restart** under **Settings & access**. See [Why LiveHQ restarted an app](/apps/restarts) and [Out of memory](/help/out-of-memory).
+
+    <Frame caption="What you'll see: Your app keeps stopping.">
+      <img src="/images/console/apps/status-keeps-stopping.webp" alt="The Overview of storefront with the Unavailable pill. The outlined red banner reads Your app keeps stopping., then Exited with code 1. LiveHQ paused restarts after 5 attempts in 10 minutes., then Desired: running · Agent: crash_loop, a View logs button and the line Fix the error and redeploy, or restart it from Settings & access. Below, the Restarts row reads Restarted 5 times in the last 24 hours, it exited." />
+    </Frame>
   </Step>
   <Step title="Check access">
     A new app is Private: under **Who can open this app?** it is set to **Only me**, and visitors get a sign-in page. A password-protected app asks for the password. Both are working as set. Open **Settings & access** to change it. See [Choose who can open an app](/apps/access).
@@ -62,6 +74,10 @@ Two things can differ, so look at both:
 ## What a visitor sees
 
 When LiveHQ's edge cannot serve an app, it shows the visitor a short page instead. Each page carries a **Reference** code; keep it if you write to support.
+
+<Frame caption="What a visitor sees when the app's server is not connected to LiveHQ.">
+  <img src="/images/console/apps/status-visitor-offline.webp" alt="A LiveHQ page in a browser, not the console. A card headed 503 · Service Unavailable reads This app is offline, then The server that runs this app isn't connected to LiveHQ right now. This page tries again automatically. At the bottom, Reference followed by an example code. The footer reads Served by LiveHQ." />
+</Frame>
 
 | The page says | What it means | What to do |
 | --- | --- | --- |

@@ -44,6 +44,10 @@ To opt out, delete `/var/lib/livehq-swap/swapfile` on the server. LiveHQ does no
 
 Open the server, then **Health**, then **Capacity**. The **Memory** card shows:
 
+<Frame caption="The Memory card of a 2 GB server, whose limits add up to more than its memory. Build resources is outlined.">
+  <img src="/images/console/servers/capacity-memory.webp" alt="The Memory card on the Capacity tab of prod-eu-1, a server with 1.92 GiB of memory. Free right now shows In use now 1.19 GiB and Spare now 745 MiB. Memory limits shows Apps and databases 2.25 GiB and LiveHQ services in use 180 MiB, and Above the server's memory 518 MiB. Three notes follow: nothing waits for memory on this server, limits may add up to more than its memory, and Swap for builds: 2.00 GiB (1.90 GiB free). The line under them reads Builds: spare resources. One build runs at a time. The Build resources button at the top right is outlined." />
+</Frame>
+
 | Part | Meaning |
 | --- | --- |
 | **Free right now** | The server's memory split into **In use now** and **Spare now**, as measured a moment ago |
@@ -56,6 +60,10 @@ The Deploy page shows the same two bars for the server you pick, under "Starts w
 ## Change the build maximum
 
 Owners and admins can press **Build resources** on the **Memory** card.
+
+<Frame caption="The Build resources dialog, scrolled to its end. 1 is Use spare resources, 2 saves.">
+  <img src="/images/console/servers/build-resources-dialog.webp" alt="The Build resources dialog. It repeats the two memory bars and the notes from the Memory card, then shows the ticked checkbox Use spare resources, marked 1, with the sentence that builds use the memory that is idle and share spare CPU at lower priority, within the supported maximum of 16 cores and 64 GiB. The Save build budget button is marked 2, beside Cancel." />
+</Frame>
 
 - **Use spare resources** lets a build use the memory that is idle and share spare CPU at a lower priority than your apps, up to 16 cores and 64 GiB. New servers start this way.
 - Without it, set **Build memory maximum (MiB)**, from 512 to 65536, and **Build CPU maximum (cores)**, from 0.1 to 16. Press **Save build budget**.

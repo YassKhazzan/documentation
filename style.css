@@ -31,3 +31,13 @@ h3.font-semibold {
   font-size: 1.375rem;
   line-height: 1.25;
 }
+
+/* Phone-width console screenshots (780 px files) are shown at a phone's size, centred,
+   instead of filling the column. */
+img.phone-shot {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin-left: auto;
+  margin-right: auto;
+}

@@ -40,7 +40,11 @@ It works, but it is slower. The traffic takes a longer road, and LiveHQ limits e
 
 To get a direct path, follow the hint the console prints under the path. It names both servers, their public addresses and the port:
 
-> prod-eu-1 (203.0.113.10) and prod-eu-2 (203.0.113.20) can't reach each other directly, so their encrypted traffic goes through LiveHQ. Open UDP port 51820 between them for a direct path.
+> prod-eu-2 (203.0.113.24) and prod-eu-1 (203.0.113.10) can't reach each other directly, so their encrypted traffic goes through LiveHQ. Open UDP port 51820 between them for a direct path.
+
+<Frame caption="A path through LiveHQ in the Apps card, with Check again outlined.">
+  <img src="/images/console/network/path-relayed.webp" alt="The Apps card on the Connections tab of the database shop-db on prod-eu-1. storefront reads Same server. docs-site, on prod-eu-2, reads Private network · through LiveHQ (slower), with the hint prod-eu-2 (203.0.113.24) and prod-eu-1 (203.0.113.10) can't reach each other directly, so their encrypted traffic goes through LiveHQ. Open UDP port 51820 between them for a direct path. Its Check again button is outlined, beside Disconnect." />
+</Frame>
 
 On each server, allow incoming UDP on that port from the other server's public address. Do it in your hosting company's firewall and in any firewall on the server itself. Then press **Check again** next to the path, in the **Apps** card on the database's **Connections** tab. The port is 51820 unless something else on the server uses it (then it is the next free one, up to 51829); the hint always names the right one.
 

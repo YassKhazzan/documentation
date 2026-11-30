@@ -12,15 +12,27 @@ Any member of the workspace can read logs, viewers included.
 <Steps>
   <Step title="Open the app, then Logs">
     The console asks your server for the latest lines at once. You see "Asking your server for the latest lines…" and, a moment later, the lines with **Received** and the time.
+
+    <Frame caption="On a phone, the app's tabs scroll sideways: swipe them to reach Logs.">
+      <img className="phone-shot" src="/images/console/apps/logs-phone-tabs.webp" alt="The app storefront on a phone. Under the buttons Add a server, Redeploy and Open app, the tab bar has been swiped to show Firewall, Logs, Run and Settings & access; the Logs tab is outlined. Below, the Logs card with Run a command, Auto-refresh and Refresh, then Filter lines and the level choices." />
+    </Frame>
   </Step>
   <Step title="Narrow down what you see">
     Type in **Filter lines** to keep only the lines that contain your text. The match is highlighted and upper or lower case does not matter. Choose **All**, **Warnings** or **Errors** to filter by level; each shows its count.
+
+    <Frame caption="The Logs tab: Filter lines (1) and the level choices (2).">
+      <img src="/images/console/apps/logs-filter.webp" alt="The Logs tab of the app storefront. The Filter lines box holds checkout and is outlined with the badge 1. The level choices All 4, Warnings 1 and Errors 0 are outlined with the badge 2. Below, four log lines remain, each starting with its time, with checkout highlighted; the warning line about a slow query is tinted." />
+    </Frame>
   </Step>
   <Step title="Get fresh lines">
     Press **Refresh**, or turn on **Auto-refresh**: the console then asks again 15 seconds after each answer, for as long as the tab stays open.
   </Step>
   <Step title="Take the lines with you">
     **Copy** puts all the lines on your clipboard. **Download** saves them as a file named after the app and the time, such as `storefront-2026-11-25-10-27-38.log`. Both give every line received, not only the filtered ones.
+
+    <Frame caption="Refresh (1), with Auto-refresh beside it, and Copy and Download (2).">
+      <img src="/images/console/apps/logs-refresh-and-copy.webp" alt="The Logs tab of storefront with 24 lines. At the top of the card, the Refresh button is outlined with the badge 1; the Auto-refresh switch, off, sits just left of it. Under the level choices All 24, Warnings 3 and Errors 1, the line Received Just now with Copy and Download is outlined with the badge 2." />
+    </Frame>
   </Step>
 </Steps>
 

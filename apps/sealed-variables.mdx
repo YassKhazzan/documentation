@@ -33,6 +33,10 @@ The console calls these values **sealed**.
 
 Under the Variables table, the **Sealed for** list names every server the values are encrypted for, and says: "Each value is encrypted in your browser once for every server listed. LiveHQ stores them but cannot read them."
 
+<Frame caption="The Sealed for list under the Variables table.">
+  <img src="/images/console/apps/sealed-for.webp" alt="The Variables tab of storefront with five variables whose values are hidden. Under the table the Sealed for list is outlined: prod-eu-1, runs here; prod-eu-2, prepared, 2 values to enter when you add it; then Prepare servers, and the line Each value is encrypted in your browser once for every server listed. LiveHQ stores them but cannot read them." />
+</Frame>
+
 ## When the console asks you to trust a key
 
 Your browser remembers the key of each server it has encrypted for.
@@ -42,6 +46,10 @@ Your browser remembers the key of each server it has encrypted for.
 - **A key that changes** for a server your browser already knows blocks the save: "This server's encryption key changed … Saving is blocked to protect your values, because a server never changes its key." A server keeps one key for its whole life, so treat this as a warning sign. Check the server, and write to [support](/help/support) if you did not expect it.
 
 Each browser remembers keys separately, so a second computer or a private window may ask again.
+
+<Frame caption="Encrypt for a new server?, with Trust and encrypt outlined.">
+  <img src="/images/console/apps/sealed-trust-dialog.webp" alt="A dialog titled Encrypt for a new server? over the Variables tab. It reads: This browser hasn't encrypted values for this server before. Continue only if it's yours: an app you run there, or a server you prepared. Below, prod-eu-2 is listed as Prepared with the start of its key. The Trust and encrypt button is outlined beside Cancel." />
+</Frame>
 
 ## An app on several servers
 

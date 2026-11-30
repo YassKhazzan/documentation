@@ -19,6 +19,10 @@ A service is one long-running process. When it exits, even without an error, Liv
 <Steps>
   <Step title="Start a new service">
     Press **New**, then **Background service**, and pick the repository. You can also press ⌘K (Ctrl+K on Windows and Linux) and choose **Deploy a background service**.
+
+    <Frame caption="The New menu, with Background service outlined.">
+      <img src="/images/console/apps/service-new-menu.webp" alt="The menu that New opens, titled What would you like to create?. Its choices are GitHub repository, Background service, Load balance an app, PostgreSQL database, Redis database and Connect a server. Background service, Runs on your server with no public address: workers, bots, consumers., is outlined." />
+    </Frame>
   </Step>
   <Step title="Check the source">
     Under **Source**, **Background service** is selected instead of **Web app**. The choice is locked once the service is created, like its name. Set **Branch, tag or commit** and the **App name**. Leave **Deploy when I push** on to redeploy on every push to the branch.
@@ -28,6 +32,10 @@ A service is one long-running process. When it exits, even without an error, Liv
   </Step>
   <Step title="Set Run and health">
     Step 5, **Run and health**, decides how a new release takes over and how LiveHQ knows it is healthy. The defaults suit most workers. Each setting is explained below.
+
+    <Frame caption="The Deploy form for a background service, at step 5, Run and health.">
+      <img src="/images/console/apps/service-run-and-health.webp" alt="The Deploy form for a new background service named mailer, from acme/mailer. The outlined card Run and health shows Replacement with Stop first (Default, selected) and Overlap, an empty Health command field marked Optional, Health check timing, Deploy after with Soak time, and Stop grace, open files, processes. The summary at the right lists Kind Background service, Server prod-eu-1 and Replacement Stop first, above the Deploy service button." />
+    </Frame>
   </Step>
   <Step title="Deploy">
     Press **Deploy service**.
@@ -63,6 +71,10 @@ The health command runs inside your container, so the program it calls must exis
 
 ## What the console shows
 
+<Frame caption="A background service's page, reading Running.">
+  <img src="/images/console/apps/service-running.webp" alt="The page of the background service mailer. Under its name it reads Background service · no public address, with a green Running pill. The tabs are Overview, Deployments, Variables, Resources, Logs, Run and Settings. The outlined banner reads Running., then Health command passed 12 s ago." />
+</Frame>
+
 The service's page reads "Background service · no public address". Its tabs are **Overview**, **Deployments**, **Variables**, **Resources**, **Logs**, **Run** (see [Run a command](/apps/run-commands)) and **Settings**.
 
 A service is never **Live**, because nothing serves visitors. During a deployment the last step reads **Taking over** (stop first) or **Switching over** (overlap), and the deployment ends at **Running**.
@@ -86,6 +98,10 @@ A service is never **Live**, because nothing serves visitors. During a deploymen
 
 Open the service, then **Settings**. In the **Service** card, change what you need and press **Save settings**.
 
+<Frame caption="The Service card with an unsaved change, and Save settings outlined.">
+  <img src="/images/console/apps/service-settings.webp" alt="The Settings tab of the service mailer. The Service controls card offers Stop service, Restart and Roll back. Below, in the Service card, Replacement has been changed to Overlap, and a bar reads Unsaved changes, They apply at the next deploy, or now with Apply now., with Discard and the outlined Save settings button. Apply now at the top of the card says Save your changes first." />
+</Frame>
+
 Saved settings apply at the next deployment. To use them now, press **Apply now**: LiveHQ deploys the running release again, at the same commit, with the new settings. The same tab has **Service controls** to stop, restart or roll back the service.
 
 ## Limits
@@ -97,6 +113,10 @@ Saved settings apply at the next deployment. To use them now, press **Apply now*
 - **Several servers:** a service can run one copy on each of several servers, with no load balancing. See [Run an app on several servers](/apps/several-servers).
 
 ## If something goes wrong
+
+<Frame caption="What you'll see when a service keeps stopping.">
+  <img src="/images/console/apps/service-keeps-stopping.webp" alt="The Overview of the service mailer with a red Keeps stopping pill. The outlined banner reads Keeps stopping: it exited 5 times in 10 minutes., then LiveHQ stopped restarting it. Fix the error and redeploy, or restart it. Under Last lines, the service's last log lines end with an error that a variable is empty and Exiting with code 1. Below are the Restart and View logs buttons." />
+</Frame>
 
 | What you see | What it means | What to do |
 | --- | --- | --- |

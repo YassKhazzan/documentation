@@ -21,7 +21,7 @@ Most of the installer's own errors start with `LiveHQ setup:`.
 | `That doesn't look like an enrollment code. Copy it from the console's Connect a server page.` | What was pasted is not a code: four groups of four letters and digits | Use the console's copy button, then paste. Nothing shows as you paste |
 | `Enrollment did not finish. Rerun this installer to resume the same enrollment; nothing you typed is saved.` | The last line after any failure of this step, a refused code included. The reason is on the line above it | Fix that reason, then paste the install command again |
 | Nothing appears when you paste the code | Normal. The terminal hides it | Press Enter |
-| The terminal asks for a password before anything else | It is the server's own `sudo` password, asked because you are not `root` | Type the password you signed in to the server with. It is not your LiveHQ password |
+| The terminal asks for a password before anything else | It is the server's own `sudo` password, asked because you are not `root` | Type the password you signed in to the server with. LiveHQ itself has no passwords |
 
 ## The command ran on the wrong computer
 
@@ -70,9 +70,17 @@ On a server you rented only for LiveHQ, the quickest fix for all of these is to 
 | `This server belongs to a different workspace. Its enrollment was preserved.` | The server was connected from another workspace, and the installer will not move it | Use the command from that workspace. To use the server in a new workspace, rebuild it at your hosting company, which erases it, then install again |
 | `This server already has different enrollment details. Its identity was preserved.` | The server is already connected under another name | Use the server's existing name in the console, or copy the command from its **Updates** tab |
 
+<Frame caption="What you'll see on Connect a server when the plan has no free place.">
+  <img src="/images/console/servers/connect-plan-full.webp" alt="The Connect a server page after Create enrollment code was pressed in a Free workspace that already has prod-eu-1. A red message under the button reads: The Free plan includes 1 server, and it is in use. Remove a server you no longer use, or upgrade to Pro: 3 servers included, up to 10." />
+</Frame>
+
 ## The installer finished but the console keeps waiting
 
 The terminal ended with `LiveHQ is installed and running.` and the console still says **Waiting for your server**.
+
+<Frame caption="What you'll see while the console waits: step 03 reads Waiting for your server.">
+  <img src="/images/console/servers/connect-waiting.webp" alt="The Connect a server page with the install command for prod-eu-1 and the enrollment code K7QM-2XRP-9VTD-H4NC. Step 03, Your next deployment starts here, reads Waiting for your server. This page confirms a fresh agent and OriginLink connection automatically." />
+</Frame>
 
 1. Check the name. The console page recognises the server by the name that was on the page when you copied the command. Keep that name on the page.
 2. Wait a minute or two. The agent and the tunnel connect one after the other.

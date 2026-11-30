@@ -13,6 +13,10 @@ The status card shows three numbers for the last 24 hours: **Requests · 24 h**,
 
 **Traffic** covers the range you pick: **1h**, **6h** or **24h**.
 
+<Frame caption="Traffic over the last 24 hours, with the range choice outlined.">
+  <img src="/images/console/firewall/traffic.webp" alt="The Traffic section with the choice 1h, 6h, 24h outlined and 24h chosen. Four tiles: Requests 806K with 16.1K from verified bots, Blocked 22.6K at 2.8% of traffic with 765 rate limited, Challenged 1.8K with 80% solved, and Logged 1.4K. Below, a bar chart every 15 minutes with one spike of blocked requests, and the legend Allowed, Challenged, Rate limited, Blocked." />
+</Frame>
+
 | Tile | What it counts |
 | --- | --- |
 | **Requests** | Every request to the app, with how many came from verified bots |
@@ -28,6 +32,10 @@ When nothing was refused, the section says "Your firewall is on. Nothing was blo
 
 **Top matched** lists who and what the firewall blocked, challenged or logged most in the chosen range, up to 10 rows. **Group by** switches between:
 
+<Frame caption="Top matched, with the Group by choice outlined.">
+  <img src="/images/console/firewall/top-matched.webp" alt="Top matched with the choice IPs, Countries, Paths, Agents, Causes outlined and IPs chosen. Eight addresses with flags, counts and bars, the first 198.51.100.23 with 7.6K, and 198.51.100.7 marked Blocked. Each row ends with a menu button." />
+</Frame>
+
 | Group | The menu on a row offers |
 | --- | --- |
 | **IPs** | **Block for 1 hour**, **Block for 24 hours**, **Block always**, **Trust this IP** |
@@ -42,14 +50,24 @@ A cause is the rule or protection that acted: one of your rules by name, or **Bl
 
 **Recent events** lists refused, challenged and logged requests as they happen. Requests that were allowed are counted in **Traffic** and are not listed here.
 
-<Frame caption="Top matched, and Recent events with one event opened.">
-  <img src="/images/console/firewall-events.webp" alt="Top matched grouped by IPs with five addresses and their counts, and Recent events with filters All, Blocked, Rate limited, Challenged, Redirected and Logged, and one blocked request opened to show what matched." />
+<Frame caption="Recent events: 1 the Show filter, 2 the cause filter.">
+  <img src="/images/console/firewall/recent-events.webp" alt="Recent events. Marked 1, the filter All, Blocked, Rate limited, Challenged, Redirected, Logged; marked 2, the list Every cause. Below, rows with the columns Time, Result, Request, Visitor, Cause and Status, such as a blocked GET /search with the cause Attack signatures, SQL injection, a rate limited POST /login with the cause Protect sign-in, and a GET /api/products marked Would block by Watch scripted clients." />
 </Frame>
 
 - **Show** filters by result: **All**, **Blocked**, **Rate limited**, **Challenged**, **Redirected**, **Logged**. The list beside it filters by cause, starting at **Every cause**.
 - Each row gives **Time**, **Result**, **Request**, **Visitor**, **Cause** and **Status**.
 - Press a row to open it: the full address, the visitor's IP and country, the **User agent**, the **Cause**, and **What matched**, for example "SQL injection · union-select".
 - An opened event has two quick actions: **Block IP for 24 hours** and **Trust IP**. See [Block and trust IP addresses](/apps/firewall/ip-lists).
+
+<Frame caption="An opened event with its two quick actions.">
+  <img src="/images/console/firewall/event-opened.webp" alt="Recent events with the newest event opened: Time, Address storefront.livehq.app/search, Visitor 192.0.2.150 in Vietnam, User agent curl/8.4.0, Cause Attack signatures, What matched SQL injection, union-select. Marked 1, Block IP for 24 hours; marked 2, Trust IP." />
+</Frame>
+
+On a phone, each event is a card with its result, request, visitor and cause. Press a card to open it.
+
+<Frame caption="Recent events on a phone, with the first event opened.">
+  <img className="phone-shot" src="/images/console/firewall/phone-recent-events.webp" alt="Recent events on a phone: the first card, Blocked, GET /search from 192.0.2.150, opened to show the time, address, visitor, user agent, cause and what matched, with the buttons Block IP for 24 hours and Trust IP one under the other. The next cards show a rate limited GET /account and a blocked GET /sitemap.xml." />
+</Frame>
 - **Older →** and **← Newer** move through pages of 20. The first page refreshes by itself.
 
 A rule in **Log only** shows what it would have done: **Would block**, **Would limit**, **Would challenge** or **Would redirect**. The opened event adds "(log only: the request went through)".
@@ -71,9 +89,17 @@ Every publish is kept as a version, the newest 25. **History** lists them with w
 <Steps>
   <Step title="Choose a version">
     In **History**, press **Restore** on the version you want back.
+
+    <Frame caption="History, with Restore outlined on version 4.">
+      <img src="/images/console/firewall/history.webp" alt="The History section with six versions, newest first. v6, Blocked 198.51.100.7, by owner@example.com 4 h ago, carries the badge Live. The others each have a Restore button; the one on v4, Added rule Watch scripted clients, Blocked 2 IPs, Trusted 203.0.113.0/24, by sam@example.com, is outlined." />
+    </Frame>
   </Step>
   <Step title="Confirm">
     The dialog **Restore version 4?** explains that its settings are published again as a new version. Press **Restore and publish**.
+
+    <Frame caption="The confirmation, with Restore and publish outlined.">
+      <img src="/images/console/firewall/restore-dialog.webp" alt="The dialog Restore version 4? It says Version 4's settings are published again as a new version, replacing version 6, and that nothing older is lost. The buttons are Cancel and Restore and publish, which is outlined." />
+    </Frame>
   </Step>
 </Steps>
 
@@ -83,13 +109,25 @@ A restore publishes at once and nothing older is lost. Your unpublished changes 
 
 The section **Export, import and copy** moves a whole firewall around.
 
+<Frame caption="Export, import and copy, with its three buttons outlined.">
+  <img src="/images/console/firewall/transfer.webp" alt="The section Export, import and copy with the buttons Export JSON, Import JSON and Copy from another app outlined, above the History section." />
+</Frame>
+
 | Button | What it does |
 | --- | --- |
 | **Export JSON** | Downloads this firewall, with your unpublished changes if you have any, as a JSON file |
 | **Import JSON** | Loads a file of at most 1 MB into your draft |
 | **Copy from another app** | Loads another app's published rules, protections and IP lists into your draft. Pick the app, then press **Show changes**. |
 
+<Frame caption="Copy from another app: pick the app, then press Show changes.">
+  <img src="/images/console/firewall/copy-dialog.webp" alt="The dialog Copy another app's firewall. It says its published rules, protections and IP lists become this app's draft and that nothing applies until you publish. The App list is set to api. The buttons are Cancel and Show changes, which is outlined." />
+</Frame>
+
 Imports and copies only change your draft. A dialog lists every change first; press **Replace draft** to accept, then **Review and publish** as usual. Attack mode stays as it is. If the incoming rules use a shared list this workspace does not have, the dialog says so: pick one of your own lists in those rules before publishing.
+
+<Frame caption="The list of changes a copy makes, with Replace draft outlined.">
+  <img src="/images/console/firewall/copy-review.webp" alt="The dialog Copy api's firewall? It says Your draft becomes the firewall from api (version 3) and that 7 changes wait for you to publish, such as Sets the flood guard to Standard, Starts blocking fake bots, and Adds the rule Let webhooks in. The buttons are Cancel and Replace draft, which is outlined." />
+</Frame>
 
 ## Emails
 
@@ -102,6 +140,10 @@ Each kind is sent at most once every 6 hours per app. The email names the top ca
 
 To stop them for an app, turn off **Email alerts** under **Protections**, then publish. See also [Emails LiveHQ sends](/help/emails).
 
+<Frame caption="Protections, with the Email alerts switch outlined.">
+  <img src="/images/console/firewall/email-alerts.webp" alt="The part Attack mode and the browser check of the Protections section: Automatic attack mode, A solved browser check lasts, and Email alerts, which explains when the workspace's owners and admins get an email, with its switch on and outlined." />
+</Frame>
+
 ## If something goes wrong
 
 | What you see | What it means | What to do |
@@ -112,6 +154,10 @@ To stop them for an app, turn off **Email alerts** under **Protections**, then p
 | The cause filter lists "Deleted rule" followed by an id | The rule that acted has been removed since. | Nothing. |
 | **Restore** answers that the version cannot be published | It holds something today's checks refuse, or a deleted shared list. | Edit the current firewall by hand. |
 | "This file is larger than 1 MB, too large for a firewall." | The import file is not a firewall export. | Export again from the source app. |
+
+<Frame caption="What you'll see when nothing was refused, challenged or logged.">
+  <img src="/images/console/firewall/events-empty.webp" alt="Recent events on an app whose firewall is not published yet: the filters, and in the list the outlined message No refused, challenged or logged requests in the last 24 hours. Below, Rules shows No rules yet." />
+</Frame>
 
 ## Related
 

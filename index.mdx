@@ -6,17 +6,17 @@ description: "LiveHQ turns a Linux server you rent into your own cloud. Start he
 
 LiveHQ runs your apps and databases on a server that you rent in your own name. You paste one line into the server once. After that you do everything in the LiveHQ console, in your browser: deploy from GitHub, add a database, use your own domain, read logs.
 
-Your server opens no web ports. Visitors reach your apps through LiveHQ's edge, which hands each request to your server over an encrypted connection that the server itself opened.
+Your server does not let visitors in directly: it opens no web ports. Visitors reach your apps through LiveHQ's own servers, called the edge, which pass each request to your server over an encrypted connection that your server itself opened.
 
 <Frame caption="Home in the console: your apps, your servers, and anything that needs you.">
-  <img src="/images/console/home.webp" alt="The LiveHQ console's Home page for the example workspace Acme Studio. It greets the owner, says that all 6 apps are live on 2 servers and that 1 thing needs attention, lists a failed deployment with a Redeploy on port 3100 link, and shows two connected servers and the recent deployments." />
+  <img src="/images/console/start/home-overview.webp" alt="The LiveHQ console's Home page for the example workspace Acme Studio. It greets the owner and says that all 3 apps are live on 2 servers, with the buttons Deploy an app, New database, Connect a server and Scale an app, and the counts Apps live 3 of 3, Databases 2 and Servers online 2 of 2. Below, the connected servers prod-eu-1 and prod-eu-2 with their apps and databases, and the recent deployments." />
 </Frame>
 
 ## Pick your starting point
 
 <Columns cols={2}>
-  <Card title="I have never rented a server" icon="seedling" href="/start/rent-a-server">
-    Four short steps, from nothing to an app online, with each screen explained.
+  <Card title="I have never rented a server" icon="seedling" href="/start/before-you-start">
+    What a server is, what you need, then four short steps from sign-up to an app online, with a picture of each screen.
   </Card>
   <Card title="I already have a server" icon="bolt" href="/quickstart">
     Connect it, connect GitHub, deploy. One page.

@@ -31,6 +31,10 @@ Named users belong to one database. A backup restored as a new database starts w
 <Steps>
   <Step title="Open Users">
     Open the database, then **Users**, and press **Create user**.
+
+    <Frame caption="The Users tab, with Create user outlined.">
+      <img src="/images/console/databases/users-list.webp" alt="The Users tab of shop-db, titled Database users, with Refresh and Create user; Create user is outlined. Rows: livehq, Default application user · Schema and data access · Active, with Reveal password and Reset password; app_storefront_4f2a9c, Read & write · Active, and reporting, Read only · Active, each with an access list, Reveal password, Reset password and Revoke access; old_import, Read & write · Revoked, with Reveal password greyed out and Enable access." />
+    </Frame>
   </Step>
   <Step title="Name it">
     Under **Username**, type a name such as `reporting`: lowercase letters, digits and underscores, starting with a letter, at most 32 characters.
@@ -43,6 +47,10 @@ Named users belong to one database. A backup restored as a new database starts w
   </Step>
   <Step title="Take the password or the URL">
     Press **Copy password**, or go to **Connections**, choose the user under **Connect as** and show its URL. See [Get a connection URL](/databases/connection-urls).
+
+    <Frame caption="The password card for reporting, with Copy password outlined.">
+      <img src="/images/console/databases/users-password.webp" alt="The Users tab of shop-db with a card titled Password for reporting: Use this password with the user's connection URL. The password field shows dots. Below it, Copy password is outlined, beside Show password and Dismiss." />
+    </Frame>
   </Step>
 </Steps>
 
@@ -50,7 +58,7 @@ Each action on this tab is carried out by your server, so the page says "Waiting
 
 ## See a password again
 
-A password is not shown only once. Press **Reveal password** on the user's row to get the same card again, with **Show password**, **Copy password** and **Dismiss**. The password is stored on your server, and the console fetches it each time you ask. A revoked user's password cannot be revealed until you enable the user again.
+A password is not shown only once. Press **Reveal password** on the user's row to get the same card again (the picture above), with **Show password**, **Copy password** and **Dismiss**. The password is stored on your server, and the console fetches it each time you ask. A revoked user's password cannot be revealed until you enable the user again.
 
 ## Reset a password
 
@@ -67,7 +75,7 @@ What it affects:
 
 ## Revoke a user
 
-Press **Revoke access** on the user's row, then **Confirm**. Existing sessions are disconnected and new sign-ins are blocked. The user and the database's data are preserved, and the row reads **Revoked**.
+Press **Revoke access** on the user's row, then **Confirm**. Existing sessions are disconnected and new sign-ins are blocked. The user and the database's data are preserved, and the row reads **Revoked**, like `old_import` in the first picture on this page.
 
 Press **Enable access**, then **Confirm**, to let the user in again with the same password. To change what a user may do, change the list on its row between **Read only** and **Read & write**, then **Confirm**.
 

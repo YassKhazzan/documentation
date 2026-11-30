@@ -7,8 +7,8 @@ Most servers are broken into through holes that already have a fix. LiveHQ there
 
 Open the server, then **Health**, then **Security**, and scroll to the **Security updates** card.
 
-<Frame caption="The Security updates card, with a restart planned and a Docker update available.">
-  <img src="/images/console/server-updates.webp" alt="The Security updates card of the example server prod-eu-1. Its headline reads Updates installed. A restart will finish them. Three boxes explain how it works: Every day at 03:00 (UTC), Tried on other servers first, and Restarts on Sundays, with notice. Below, Restart planned: Sunday 8 Nov, 03:00 with the buttons Postpone a week and Restart now, then Docker 28.5.1 with version 28.5.2 available and an Update Docker button, then a Recent updates list." />
+<Frame caption="The Security updates card with a restart planned. Postpone a week is outlined.">
+  <img src="/images/console/servers/security-updates-planned.webp" alt="The Security updates card of the example server prod-eu-1, with the buttons How it works and Settings. Its headline reads Updates installed. A restart will finish them. Below, Restart planned: Sunday 6 Dec, 03:00, Your apps are offline for a minute or two, with the outlined Postpone a week button and Restart now. Then Docker 28.5.1, Version 28.5.2 is available, with Update Docker, and a Recent updates list: Installed 7 security updates, 11 known security holes fixed, 7h ago; Installed 2 security updates; Checked: nothing to install." />
 </Frame>
 
 ## What LiveHQ does
@@ -37,6 +37,10 @@ At the planned time, a restart is put off while a deployment, a build, a databas
 ## Settings
 
 Press **Settings** on the card, choose, then **Save**.
+
+<Frame caption="The settings of security updates. Save is outlined.">
+  <img src="/images/console/servers/security-updates-settings.webp" alt="The settings panel of the Security updates card. Three choices: Automatic, marked Recommended and chosen; I approve restarts; and Off. Below them the fields Restart day set to Sunday, Docker updates set to Ask me each time and Pause set to Not paused, the note Restarts happen at 03:00 (UTC), when this server's maintenance window starts, and the outlined Save button." />
+</Frame>
 
 | Mode | What LiveHQ does |
 | --- | --- |
@@ -93,6 +97,10 @@ Every Monday, owners and admins also get a summary of all servers.
 | "Failed twice, so held on this server:" and package names | One package will not install. Everything else keeps updating | Open the run under **Recent updates** to read the error. Fix the cause and install it yourself, or write to [support](/help/support) |
 | "Not available on this system" | LiveHQ does not manage updates on this system | Install updates with the system's own tools |
 | The **System updates** row reads **Support ended** | The system's release no longer gets security fixes | Move your apps to a server with a supported release |
+
+<Frame caption="What you'll see when updates wait for disk space.">
+  <img src="/images/console/servers/updates-blocked-disk.webp" alt="The Security updates card with an amber dot and the headline Less than 1 GB is free on this server, so updates wait until there is room. Below it, Next check: Tuesday 1 Dec, 03:00 with a Check now button, Docker 28.5.1, and the Recent updates list." />
+</Frame>
 
 ## Limits
 

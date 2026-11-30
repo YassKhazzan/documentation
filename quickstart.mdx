@@ -9,7 +9,7 @@ This page is for people who have a server and know how to open it with SSH. If y
 
 - **A Linux server** with Ubuntu 22.04, 24.04 or 26.04, or Debian 12 or 13, and SSH access as `root` or as a user with `sudo`. Intel/AMD and ARM both work. 2 vCPU and 4 GB of memory is a comfortable start. See [What server you need](/servers/requirements).
 - **A GitHub account** with the repository you want to deploy.
-- **A LiveHQ account.** Create one at [console.livehq.dev/signup](https://console.livehq.dev/signup). The Free plan covers one server and three apps.
+- **A LiveHQ account.** Create one with Google or GitHub at [console.livehq.dev/signup](https://console.livehq.dev/signup). The Free plan covers one server and three apps.
 
 <Note>
 The installer adds Docker if the server does not have it, and the LiveHQ agent. From then on LiveHQ installs the system's security updates and may restart the server at a planned weekly time. You can change that on the server's [Security tab](/servers/system-updates).
@@ -26,6 +26,10 @@ The installer adds Docker if the server does not have it, and the LiveHQ agent. 
     3. Copy the command under **Run this command on your VPS.** and paste it into an SSH session on the server.
     4. When the terminal asks `Enrollment code from the LiveHQ console (hidden):`, press **Copy code** in the console and paste the code. Nothing shows as you paste: that is normal.
 
+    <Frame caption="Connect a server, after Create enrollment code: the command's Copy button and Copy code.">
+      <img src="/images/console/start/quickstart-connect-code.webp" alt="The Connect a server page. The end of the long install command, ending with --workspace and --name prod-eu-1, has a Copy button, marked 1. Under it, Enrollment code ABCD-EFGH-JKLM with a Copy code button, marked 2, and Works once, until 10:30 AM. Lower, step 03 reads Waiting for your server." />
+    </Frame>
+
     The installer prints five numbered steps and ends with `LiveHQ is installed and running.` The console page then changes from **Waiting for your server** to "prod-eu-1 is ready."
 
     A code works once, for 30 minutes. More detail: [Connect a server](/servers/connect).
@@ -38,10 +42,18 @@ The installer adds Docker if the server does not have it, and the LiveHQ agent. 
   <Step title="Deploy">
     Press **New**, then **GitHub repository**, and pick your repository. The Deploy page opens with the repository under **Source** and your server already chosen.
 
+    <Frame caption="The New menu, with GitHub repository outlined.">
+      <img src="/images/console/start/tour-new-dialog.webp" alt="The New menu open over a server's page. Its search box asks What would you like to add to prod-eu-1? The first choice, GitHub repository, Build and deploy an app from a repository you've granted, is outlined. The other choices are Background service, An app you already run, PostgreSQL database, Redis database and Connect a server." />
+    </Frame>
+
     Check two things before you press **Deploy application**:
 
     - **The port.** LiveHQ sets a `PORT` variable and sends traffic to it. An app that listens on a fixed port needs that port typed as **App port**, under **Build and health settings**.
     - **Who can open the app.** Under **Access & build**, **Private** is preselected: only you can open the app, after signing in with LiveHQ. Choose **Public** if anyone with the link should open it.
+
+    <Frame caption="The Deploy page: the repository under Source, and Deploy application. The Private badge beside a repository is GitHub's; who can open the app is the Access line.">
+      <img src="/images/console/start/quickstart-deploy.webp" alt="The Deploy from GitHub page. Under Source, Web app is chosen and the repository list, marked 1, shows blog from acme on main, with GitHub's Private badge. On the right, the summary lists Address blog.livehq.app, Server prod-eu-1, Resources 512 MiB and 1 CPU, Build Automatic, Variables None and Access Private, above the Deploy application button, marked 2." />
+    </Frame>
 
     More detail: [Deploy an app](/apps/deploy).
   </Step>

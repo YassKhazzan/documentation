@@ -21,10 +21,24 @@ A rollback never changes a database. If the newer release changed the database's
     The **Roll back** card names the release it returns to by its short commit and when it was deployed: "Return to the release before the current one … Its variables and resource limits come back with it." In **History** that release carries the tag **Previous**.
   </Step>
   <Step title="Press Roll back">
+    The button is on the right of the card.
+
+    <Frame caption="The Roll back card on the Deployments tab, with Roll back outlined.">
+      <img src="/images/console/apps/rollback-card.webp" alt="The Deployments tab of storefront. Under the Deploy on push card, the Roll back card reads: Return to the release before the current one, 8d21b6a, deployed Nov 29. Its variables and resource limits come back with it. Its Roll back button is outlined. In History below, 4f9c2e1 is tagged Live and 8d21b6a is tagged Previous." />
+    </Frame>
+
     The box **Roll back to the previous release?** explains: "LiveHQ brings back the release before the current one, with its original environment variables and resource limits."
   </Step>
   <Step title="Confirm with Roll back">
+    <Frame caption="The confirmation, with Roll back outlined.">
+      <img src="/images/console/apps/rollback-confirm.webp" alt="A box titled Roll back to the previous release? over the Deployments tab. It reads: LiveHQ brings back the release before the current one, with its original environment variables and resource limits. The Roll back button is outlined beside Cancel." />
+    </Frame>
+
     The card reads "Waiting for the server to complete this action…" and then "Action completed."
+
+    <Frame caption="The Roll back card while the server works on it.">
+      <img src="/images/console/apps/rollback-waiting.webp" alt="The Roll back card on the Deployments tab with an outlined notice: Waiting for the server to complete this action. The card's Roll back button is greyed out." />
+    </Frame>
   </Step>
 </Steps>
 

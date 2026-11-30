@@ -18,6 +18,10 @@ A new database has no backups until you turn a schedule on or press **Back up no
 | Offsite backup storage included | None | 200 GB for the workspace | 1 TB for the workspace |
 | Restore a backup you already have | Yes | Yes | Yes |
 
+<Frame caption="The Backups tab on Free.">
+  <img src="/images/console/databases/backups-free.webp" alt="The Backups tab of shop-db in a workspace on Free. Under Automatic backups, an outlined card reads Database backups are part of Pro. Pro backs up your databases on a schedule and on demand, and keeps copies off the server. Backups you already have stay restorable. It has a See plans button. The existing backups are listed below with Restore and Restore as new." />
+</Frame>
+
 On Free, the **Backups** tab says "Database backups are part of Pro." A workspace that moves from a paid plan to Free keeps its backups and can still restore them, but its schedules stop running and its offsite copies are deleted 30 days after the move. LiveHQ emails the Owner at the move and 7 days before the deletion.
 
 ## Where backups live
@@ -36,13 +40,17 @@ Owners, Admins and Developers can do this.
     Open the database, then **Backups**. The schedule is under **Automatic backups**.
   </Step>
   <Step title="Turn the schedule on">
-    Tick **Scheduled backups** and set the fields in the table below.
+    Tick **Scheduled backups** (1 in the picture) and set the fields in the table below.
+
+    <Frame caption="Automatic backups: Scheduled backups (1) and Save backup schedule (2).">
+      <img src="/images/console/databases/backups-schedule.webp" alt="The Automatic backups form on the Backups tab of shop-db. Ring 1 outlines the ticked Scheduled backups box. The fields: Frequency Daily, Time 07:00, Time zone UTC, Local backups to retain 7. Copy encrypted backups to offsite storage is ticked, with Offsite copies to keep 3. Ring 2 outlines Save backup schedule, and the line under it reads Next scheduled backup: 12/1/2026, 7:00:00 AM." />
+    </Frame>
   </Step>
   <Step title="Turn on offsite copies">
     Tick **Copy encrypted backups to offsite storage**.
   </Step>
   <Step title="Save">
-    Press **Save backup schedule**. The page then shows "Next scheduled backup:" with the date and time.
+    Press **Save backup schedule** (2). The page then shows "Next scheduled backup:" with the date and time.
   </Step>
 </Steps>
 
@@ -60,6 +68,10 @@ Saving the schedule also removes backups beyond the two counts. The newest verif
 ## Back up now
 
 Open **Backups** and press **Back up now**. The database must read **Ready**. Do this before a risky change, such as a migration.
+
+<Frame caption="The list of backups, with Back up now outlined.">
+  <img src="/images/console/databases/backups-list.webp" alt="The Backups section of shop-db with the Back up now button outlined. Five verified backups: 3h ago, Nov 29 and Nov 28 read Offsite + local and have Download, Restore and Restore as new; Nov 27 and Nov 26 read On this server and have Restore and Restore as new. A note says downloaded backups stay encrypted and are opened with livehq-agent backup open." />
+</Frame>
 
 If **Copy encrypted backups to offsite storage** is ticked and saved, this backup is copied offsite too, even when **Scheduled backups** is off.
 

@@ -23,21 +23,39 @@ Payments are taken by Stripe. You enter your card on Stripe's pages, never in th
 | **Usage** | **Bandwidth** for the period with a daily chart, **By app**, **Usage beyond your plan**, and **Backup storage**. |
 | **Payments** | **Subscription** with the renewal date, **Next charges** and **Usage charges**; **Invoices**, each with a PDF; and **Billing portal**, which opens Stripe for your card and receipts. |
 
+On a phone the plan cards sit one under the other. Scroll down to reach Pro and Teams.
+
+<Frame caption="On a phone, the plan cards stack: Upgrade to Pro is under the Pro card.">
+  <img className="phone-shot" src="/images/console/account/billing-phone.webp" alt="The Billing page on a phone, Plan tab, for a Free workspace. The Plans cards are stacked; the Pro card shows 15 dollars a month and its features, with the Upgrade to Pro button outlined." />
+</Frame>
+
 ## Upgrade
 
 <Steps>
   <Step title="Choose the plan">
-    On **Plan**, under **Plans**, press **Upgrade to Pro**. The Teams card reads **Coming soon** and has no button yet.
+    On **Plan**, under **Plans**, press **Upgrade to Pro**. The Teams card reads **Coming soon** and "Teams isn't on sale yet." in place of a button.
+
+    <Frame caption="Billing, Plan tab, on Free: the Plans cards with Upgrade to Pro outlined. Teams is coming soon.">
+      <img src="/images/console/account/billing-plan-cards.webp" alt="The Billing page of the workspace Acme Studio on the Free plan, Plan tab. Under Plans, three cards: Free marked Current, Pro at 15 dollars a month with the Upgrade to Pro button outlined, and Teams at 49 dollars a month marked Coming soon with the note Teams isn't on sale yet." />
+    </Frame>
   </Step>
   <Step title="Check the monthly total">
     The dialog shows the plan's price and the **Monthly total**. If the workspace already uses more than the plan includes, the extras it needs are added and listed.
   </Step>
   <Step title="Pay on Stripe's page">
     Press **Continue to payment**. You confirm the payment on Stripe's page and come back to the console.
+
+    <Frame caption="The Pro plan dialog: 1, the monthly total; 2, Continue to payment.">
+      <img src="/images/console/account/billing-upgrade-dialog.webp" alt="The Pro plan dialog over the Billing page. It lists Pro at 15 dollars a month and a Monthly total of 15 dollars, outlined with the number 1, explains that you confirm the payment on Stripe's page, and has the buttons Not now and Continue to payment, outlined with the number 2." />
+    </Frame>
   </Step>
 </Steps>
 
 The page first says "Thanks. Pro starts as soon as Stripe confirms the payment, usually within seconds.", then "Welcome to Pro. Your new limits apply now."
+
+<Frame caption="Back from Stripe: the plan is Pro.">
+  <img src="/images/console/account/billing-welcome-pro.webp" alt="The Billing page after the payment, with a green notice at the top that reads Welcome to Pro. Your new limits apply now. Below it, the Pro plan card at 15 dollars a month with what the plan includes." />
+</Frame>
 
 Once Teams is on sale: from Pro, **Change to Teams**, then **Change to Teams now** in the dialog, takes effect at once. With [two-factor sign-in](/account/two-factor) on, the console asks you to confirm it is you first. The charge for today is prorated: you pay the difference for the rest of the period.
 
@@ -51,7 +69,22 @@ On Pro and Teams the owner can buy more than the plan includes, in the **Extras*
 | Custom domain | \$3 a month each | 30 domains on Pro, 100 on Teams |
 | Member (Teams) | \$5 a month each | 50 members |
 
-Use the plus and minus buttons, press **Review change**, read the **New monthly total**, then **Confirm**.
+<Steps>
+  <Step title="Choose how many">
+    On **Plan**, in **Extras**, use the plus and minus buttons beside **Servers** or **Custom domains**. The card shows the new monthly total. Press **Review change**.
+
+    <Frame caption="Extras on Pro: 1, the plus and minus buttons for servers; 2, Review change.">
+      <img src="/images/console/account/billing-extras-review.webp" alt="The Extras card on the Billing page of a Pro workspace. The Servers row reads 2 in use of 3, 3 included, up to 10, 3 dollars each a month, and its plus and minus buttons, now at 1 extra for 3 dollars a month, are outlined with the number 1. Below, a line says extras go from 0 to 3 dollars a month and the monthly total becomes 18 dollars, with Reset and Review change, outlined with the number 2." />
+    </Frame>
+  </Step>
+  <Step title="Confirm">
+    The **Change extras** dialog lists the change and the **New monthly total**. Press **Confirm**.
+
+    <Frame caption="The Change extras dialog, with Confirm outlined.">
+      <img src="/images/console/account/billing-extras-confirm.webp" alt="The Change extras dialog. It reads Add 1 extra server: plus 3 dollars a month, then Pro 15 dollars a month, Extras 3 dollars a month and a New monthly total of 18 dollars, says today's charge is prorated and goes to the card on file, and has Cancel and Confirm, with Confirm outlined." />
+    </Frame>
+  </Step>
+</Steps>
 
 - A change applies at once. An addition is charged today, prorated for the rest of the period, to the card on file. With two-factor sign-in on, the console asks you to confirm it is you first.
 - A removal comes back as credit on your next invoice.
@@ -67,7 +100,11 @@ Bandwidth and offsite backup storage above what the plan includes are billed onl
 | **Extra bandwidth** | \$0.01 per GB | \$1 allows 100 GB more |
 | **Extra backup storage** | \$0.03 per GB a month | 3 cents allow 1 GB more |
 
-Both are \$0 by default. With \$0 nothing extra is billed: apps pause at the included bandwidth, and new offsite copies stop at the included storage. A limit can be any amount up to \$10,000. Press **Save spend limits**.
+Both are \$0 by default. With \$0 nothing extra is billed: apps pause at the included bandwidth, and new offsite copies stop at the included storage. A limit can be any amount up to \$10,000. Type the amounts in dollars, then press **Save spend limits**.
+
+<Frame caption="Usage beyond your plan: 1, the two monthly spend limits; 2, Save spend limits.">
+  <img src="/images/console/account/billing-spend-limits.webp" alt="The Monthly spend limits form on the Usage tab of Billing. Extra bandwidth is set to 15 dollars a month, which allows up to 1.5 terabytes beyond 2 terabytes, and Extra backup storage to 5 dollars a month; both fields are outlined with the number 1. The line below reads A period costs at most 20 dollars beyond your plan, and the Save spend limits button is outlined with the number 2." />
+</Frame>
 
 - Changing spend limits needs [two-factor sign-in](/account/two-factor) on the owner's account, because raising one commits money without another confirmation.
 - Lowering a limit applies at once. Usage you already allowed in this period is still billed.
@@ -86,13 +123,25 @@ A total under 50 cents is added to the next renewal instead. A correction can fo
 | The plan's renewal | "Payment failed. Pro stays active until" a date 7 days later. After that date the workspace is treated as Free, as described below. | Press **Billing portal** and pay the invoice or change the card. The plan comes back when it is paid. |
 | An invoice for usage beyond the plan | Once Stripe's retries end, both spend limits go to \$0 and Owners and Admins get an email. The plan stays, and nothing is suspended. With the limits at \$0, apps pause at the included bandwidth, at once if the period has already used it up, and new offsite copies stop at the included storage. The limits cannot be raised until the invoice is paid. | Pay it from **Billing portal**. |
 
+What you'll see when a renewal fails: a red notice at the top of **Billing**, on every tab. **Billing portal** is in the **Subscription** card on **Payments**.
+
+<Frame caption="A failed renewal: 1, the notice; 2, Billing portal on the Payments tab.">
+  <img src="/images/console/account/billing-payment-failed.webp" alt="The Payments tab of Billing for a Pro workspace. A red notice at the top, outlined with the number 1, reads Payment failed. Pro stays active until 7 December 2026 while you update your payment method. Below, the Subscription card says Renews on 14 December 2026 and has the Billing portal button, outlined with the number 2, above the next charges." />
+</Frame>
+
 ## Move to a smaller plan
 
 A move happens at the end of the period you paid for. Until then nothing changes, and you can undo it. After a move to Free, press **Resume Pro** (or **Resume Teams**) in the **Subscription** card on **Payments**. After a move from Teams to Pro, press **Keep Teams** in the notice at the top.
 
 ### To Free
 
-Press **Move to Free…**, read the dialog, then **Move to Free at period end**. At the end of the period:
+On **Plan**, under **Plans**, press **Move to Free…** on the Free card, read the dialog, then **Move to Free at period end**. **Keep Pro** closes it without a change.
+
+<Frame caption="The Move to Free dialog, with Move to Free at period end outlined.">
+  <img src="/images/console/account/billing-move-to-free.webp" alt="The Move to Free dialog over the Billing page of a Pro workspace. It says Pro stays active until 14 December 2026 and lists what Free allows, then a red notice about what is over Free's limits, and notes that offsite backup copies are deleted 30 days after the move and spend limits go back to 0 dollars. The buttons are Keep Pro and Move to Free at period end, which is outlined." />
+</Frame>
+
+At the end of the period:
 
 | What | What happens |
 | --- | --- |

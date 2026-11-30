@@ -24,9 +24,21 @@ In PostgreSQL, the user that **Connect an app** creates can change rows, not tab
 
     - **From the database:** open the database, then **Connections**. In the **Apps** card, press **Connect an app**.
     - **From the app:** open the app. On **Overview**, in the **Databases** card, press **Connect a database**. The same button is on the **Variables** tab.
+
+    <Frame caption="From the database: Connections, with Connect an app outlined.">
+      <img src="/images/console/databases/connections-apps.webp" alt="The Connections tab of the database shop-db. The Apps card lists storefront, with DATABASE_URL, the user app_storefront_4f2a9c and the path Same server, and a Disconnect button. The Connect an app button at the top right of the card is outlined." />
+    </Frame>
+
+    <Frame caption="From the app: storefront's Databases card, with Connect a database outlined.">
+      <img src="/images/console/databases/app-databases-card.webp" alt="The Overview tab of the app storefront. The Databases card says storefront reaches a database on any of your servers privately, and lists shop-db with DATABASE_URL and cache with REDIS_URL, both Same server, each with Disconnect. The Connect a database button is outlined." />
+    </Frame>
   </Step>
   <Step title="Pick the app or the database">
     Each row names the server it is on. A row that reads "Connected", "Not on a server yet" or "Not running" cannot be picked.
+
+    <Frame caption="Connect an app for the Redis database cache: the app (1) and Connect and deploy (2).">
+      <img src="/images/console/databases/connect-dialog.webp" alt="The Connect an app dialog of the Redis database cache. The apps are listed with their server: api, prod-eu-1 · same server, picked and outlined as ring 1; docs-site, prod-eu-2; and storefront, Connected, greyed out. Below, Variable name REDIS_URL, then User app_api_7c1e5b and Sealed for prod-eu-1. Ring 2 outlines the Connect and deploy button beside Cancel." />
+    </Frame>
   </Step>
   <Step title="Choose the variable name">
     **Variable name** is filled with `DATABASE_URL` for PostgreSQL and `REDIS_URL` for Redis. Change it only if your code reads the connection URL from another name.
@@ -34,7 +46,7 @@ In PostgreSQL, the user that **Connect an app** creates can change rows, not tab
     If the app already has a variable with that name, the dialog warns "storefront already has DATABASE_URL; connecting replaces it."
   </Step>
   <Step title="Connect and deploy">
-    Under the name, **User** shows the database user LiveHQ will create, and **Sealed for** the servers the URL is encrypted for. Press **Connect and deploy**.
+    Under the name, **User** shows the database user LiveHQ will create, and **Sealed for** the servers the URL is encrypted for. Press **Connect and deploy** (2 in the picture above).
   </Step>
 </Steps>
 
@@ -50,6 +62,10 @@ The dialog shows four steps as they complete:
 | **Connected · deploying** | Saves the variable, records the connection and deploys the app. |
 
 Press **Follow the deployment** to watch it. The app reads the new variable once that deployment is running.
+
+<Frame caption="The four steps done, with Follow the deployment outlined.">
+  <img src="/images/console/databases/connect-dialog-done.webp" alt="The dialog now titled Connected, with four ticked steps: Database user, app_api_7c1e5b · created; Private URL, From prod-eu-1, the same from every server; Encrypted in your browser, For prod-eu-1. LiveHQ can't read it.; Connected · deploying, api gets REDIS_URL in this deploy. A green note reads api is connected and deploying, and its Follow the deployment link is outlined. A Done button is at the bottom right." />
+</Frame>
 
 If the app is not running a release, because it is stopped for example, the dialog ends with **Connected** and no deployment. The app reads the variable when it next deploys or starts.
 

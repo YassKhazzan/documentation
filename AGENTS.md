@@ -105,7 +105,8 @@ first step without scrolling far.
 - A real token, password, enrollment code, connection URL, email address or customer name.
 - Comparisons that judge another product. `start/coming-from-other-platforms` maps ideas;
   it does not rank.
-- Screenshots of anything but the LiveHQ console with made-up data.
+- Screenshots of anything but LiveHQ's own screens (the console, and the pages LiveHQ's
+  edge shows visitors) with made-up data.
 
 ## Components
 
@@ -124,17 +125,35 @@ sign as `\$`: MDX reads `<` and `{` as code, and two `$` on a line as a formula.
 
 ## Screenshots
 
-- Files live in `/images/console/` as `.webp`, 2000 px wide (phones: 780 px).
-- Embed with a frame and real alt text:
+Every task page shows where to click. Since 30 November 2026 the screenshots are captured
+from the real console's code with made-up data, by a script kept outside this repository
+(`.test-artifacts/docs-shots-20261130/` in the LiveHQ workspace: read its `README.md`). It
+never signs in to a real account and never reaches LiveHQ's API.
+
+- **Where:** `/images/console/<area>/<what-it-shows>.webp`, one folder per part of the
+  console (`start`, `servers`, `apps`, `firewall`, `databases`, `network`, `account`).
+  Name a file for what it shows (`servers/connect-code-created.webp`); never reuse a name.
+- **Size and look:** desktop 2000 x 1250 (the console at 1280 x 800), phone 780 x 1688
+  (390 x 844), dark theme, every time.
+- **Where to click:** the control a step presses has an amber outline. One per screenshot;
+  numbered badges only when one screenshot serves two steps in order.
+- **When:** a screenshot for each step where the reader presses, chooses or types
+  something; a phone screenshot where the console's layout changes on a phone; the actual
+  error state on troubleshooting pages and in "If something goes wrong".
+- **Made-up data only:** the example names below, `@example.com` addresses, IP addresses
+  from `203.0.113.0/24`, and codes and passwords that are obviously fake.
+- Embed with a frame, a short plain caption and real alt text that names what is outlined:
 
   ```mdx
-  <Frame caption="The Security tab of a server.">
-    <img src="/images/console/server-security.webp" alt="The Security tab: a checklist with Private SSH on, Password logins off, Closed to the internet locked and System updates automatic." />
+  <Frame caption="The Security tab of a server, with Check now outlined.">
+    <img src="/images/console/servers/security-check-now.webp" alt="The Security tab of the server prod-eu-1: a checklist with Private SSH on, Password logins off, Closed to the internet locked and System updates automatic. The Check now button is outlined." />
   </Frame>
   ```
+- A phone screenshot adds `className="phone-shot"` to the `img`; `style.css` shows it at a
+  phone's width.
 - The text around a screenshot must be complete without it.
 - Every screenshot uses the example workspace `Acme Studio`. Never capture a real
-  workspace.
+  workspace. When the console changes a screen, capture it again with the script.
 
 ## Links
 

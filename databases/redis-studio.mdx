@@ -15,6 +15,10 @@ Open the Redis database, then **Studio**. Or press **Open Studio** on its Overvi
 
 Studio has four parts: **Keys**, **Console**, **Insights** and **Pub/Sub**. On a wide screen the key list stays on the left and the other parts are tabs on the right (the first tab reads **Key**). On a phone they are four buttons, and a key opens as a full-screen sheet.
 
+<Frame caption="On a phone, the four parts of Redis Studio are buttons.">
+  <img className="phone-shot" src="/images/console/databases/phone-redis-studio.webp" alt="Redis Studio for the database cache on a phone. The four buttons Keys, Console, Insights and Pub/Sub are outlined. Below are the database picker db0 · 1,284 keys, Search keys, the type chips and the first keys: cart:8f2c41, session:5b19e7a2, product:42 and queue:emails." />
+</Frame>
+
 ## Find keys
 
 | To | Do this |
@@ -38,6 +42,10 @@ A value can be shown as **Text**, **JSON** (when it parses) or **Hex**. A JSON d
 Studio opens **Read only**: it connects with a Redis user that cannot write, so Redis itself refuses changes.
 
 To change data, press **Read only** at the top, then **Enable for 10 minutes**. A banner reads "Editing is on" with a countdown. Editing applies to this browser tab only and ends after 10 minutes, or when you press **Return to read only**.
+
+<Frame caption="Redis Studio with editing on and the hash cart:8f2c41 open.">
+  <img src="/images/console/databases/redis-studio-key.webp" alt="Redis Studio for the database cache. The top button reads Editing, and the banner under it, outlined, reads Editing is on · changes apply to cache at once · 9:58 left, with Return to read only. On the left, the key list for db0 · 1,284 keys with cart:8f2c41 selected. On the right, the Key tab shows the hash cart:8f2c41: 20h 59m to live with Change expiry and Keep forever, 412 B in memory, 4 fields, Copy name, Add field, and the fields product:42 2, product:57 1, currency EUR and updated_at." />
+</Frame>
 
 <Warning>
 With editing on, a change is written to the database as soon as you save it, and there is no undo. Take a backup first if the data matters.
@@ -66,7 +74,11 @@ Every edit checks that the key has not changed since you opened it. If it has, n
 
 ## The console
 
-The **Console** runs one Redis command at a time. Type a command and press Enter.
+The **Console** runs one Redis command at a time. Type a command and press Enter, or press **Run**.
+
+<Frame caption="The Console with two commands run, and the command line outlined.">
+  <img src="/images/console/databases/redis-studio-console.webp" alt="The Console tab of Redis Studio for cache. Two commands were run in db0: HGETALL cart:8f2c41, with the reply 1) product:42 2) 2 3) product:57 4) 1 5) currency 6) EUR, and TTL cart:8f2c41, with the reply (integer) 75612. The command line at the bottom, db0 with a Run button, is outlined; the hint above it reads up arrow for earlier commands, Tab completes." />
+</Frame>
 
 - Each command runs on its own connection, in the database chosen in the picker, with a 15-second limit.
 - ↑ brings back earlier commands. Tab completes command names and key names.

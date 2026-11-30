@@ -16,15 +16,27 @@ Create a PostgreSQL 17 database when your app needs tables and SQL. It runs on t
 <Steps>
   <Step title="Open the form">
     Open **Databases** in the sidebar and press **Create database**. Or press **New** at the top of the console and choose **PostgreSQL database**.
+
+    <Frame caption="The Databases page, with Create database outlined.">
+      <img src="/images/console/databases/create-start.webp" alt="The Databases page of the workspace Acme Studio with the cards shop-db and cache. The Create database button at the top right is outlined." />
+    </Frame>
   </Step>
   <Step title="Choose PostgreSQL">
     Under **Create a database**, pick **PostgreSQL**. The form title becomes **Create PostgreSQL**.
+
+    <Frame caption="Create a database, with PostgreSQL outlined.">
+      <img src="/images/console/databases/create-choose-engine.webp" alt="The Create a database form on the Databases page, with two choices: PostgreSQL, Relational data and SQL, with Studio's table editor; and Redis, Fast in-memory keys for caches, queues, sessions and pub/sub. PostgreSQL is outlined." />
+    </Frame>
   </Step>
   <Step title="Fill in the fields">
-    Use the table below. The defaults suit a first database.
+    Type a **Database name**, choose the **Server**, and keep or change the **Storage budget (GB)** and the **Size** (1 in the picture). Use the table below. The defaults suit a first database.
+
+    <Frame caption="Create PostgreSQL filled in: the fields (1) and Create database (2).">
+      <img src="/images/console/databases/create-postgresql-form.webp" alt="The Create PostgreSQL form. Ring 1 outlines the fields Database name shop-db, Server prod-eu-1 and Storage budget (GB) 1. Below, the Size section reads prod-eu-1 has 2 CPU cores and 2.3 GB of memory free, with the cards Memory (512 MB chosen), CPU (0.5 CPU chosen; 4 CPU and 8 CPU greyed out) and Max connections 100. Ring 2 outlines the Create database button." />
+    </Frame>
   </Step>
   <Step title="Create it">
-    Press **Create database**. The console opens the new database's page.
+    Press **Create database** (2 in the picture above). The console opens the new database's page.
   </Step>
 </Steps>
 
@@ -73,6 +85,12 @@ Next, [connect an app](/databases/connect-an-app) or [get a connection URL](/dat
 | A dialog says your plan's limit is reached | The workspace already has as many databases as the plan allows. | Delete a database you no longer need, or see [Plans](/account/plans). |
 | The status reads **Failed** after creating | Setup did not finish. **Recent operations** on Overview shows the server's reason. | Fix the cause (often a full disk or too little free memory), then press **Retry setup** in the **Lifecycle** card and **Confirm**. It keeps any data already there. |
 | The status stays **Provisioning** | The server has not finished, or it is offline. | Check that the server reads **Connected**. See [A server is offline](/help/server-offline). |
+
+What you'll see when setup failed: **Observed state** reads **Failed**, **Retry setup** (1) replaces **Stop database**, and **Recent operations** keeps the server's reason with **Copy diagnostics** (2).
+
+<Frame caption="A database whose setup failed: Retry setup (1) and Copy diagnostics (2).">
+  <img src="/images/console/databases/overview-failed.webp" alt="The Overview tab of shop-db after a failed start. The Lifecycle card shows Observed state Failed, and ring 1 outlines its Retry setup button. Under Recent operations, the operation Start reads Failed with the reason PostgreSQL did not start: there is not enough free disk space on the server (98% used). Free some space, then retry setup. Ring 2 outlines Copy diagnostics." />
+</Frame>
 
 A database does not wait for memory to become free: it starts with what the server has idle, and its **Memory** size is a ceiling, not a reservation. On a server that is already full, something may be stopped for lack of memory. See [Server memory](/servers/memory) and [Out of memory](/help/out-of-memory).
 

@@ -5,30 +5,42 @@ description: "Build a rule from conditions and an action, order your rules, try 
 
 A rule says: when a request looks like this, do that. You write rules in the **Rules** part of the app's **Firewall** tab. Owners, admins and developers can write them.
 
-<Frame caption="Eight example rules. Each row says in plain words what the rule does.">
-  <img src="/images/console/firewall-rules.webp" alt="The Rules list: eight numbered rules tagged Skip, Block, Rate limit, Browser check and Redirect, each with a sentence describing it, its hits in the last 24 hours, an on-off switch, and edit and delete buttons." />
-</Frame>
-
 ## Add a rule
 
 <Steps>
   <Step title="Open the editor">
     Open the app, then **Firewall**. In **Rules**, press **Add rule**. Or pick a card under **Start from a template** and adjust it.
+
+    <Frame caption="Rules, with Add rule outlined. Each row says in plain words what the rule does.">
+      <img src="/images/console/firewall/rules-add-rule.webp" alt="The Rules section of the Firewall tab with the button Add rule outlined at the top right, the count 8 rules of 100, and numbered rules such as Let webhooks in tagged Skip, Admin from the offices only tagged Block and Protect sign-in tagged Rate limit. Each row has a sentence describing the rule, its hits in the last 24 hours, an on-off switch, and edit and delete buttons." />
+    </Frame>
   </Step>
   <Step title="Name it">
     Type a **Name** that says what the rule is for, such as "Protect sign-in". Up to 80 characters.
+
+    <Frame caption="The rule editor: 1 the Name, 2 the conditions under When.">
+      <img src="/images/console/firewall/rule-editor-name-when.webp" alt="The dialog Add rule. Marked 1, the Name field holds Protect sign-in. Marked 2, the When part holds one condition, Path starts with /login, with the buttons Add condition and Add an OR group below it. Under Then, the action Block is chosen." />
+    </Frame>
   </Step>
   <Step title="Say when it applies">
     Under **When**, choose what to look at, how to compare it, and the value. Press **Add condition** for more. With no condition, the rule applies to every request.
   </Step>
   <Step title="Say what to do">
     Under **Then**, choose one action: **Block**, **Browser check**, **Rate limit**, **Allow**, **Skip**, **Redirect** or **Log**.
+
+    <Frame caption="The seven actions under Then, outlined.">
+      <img src="/images/console/firewall/rule-editor-then.webp" alt="The Then part of the rule editor with the seven actions outlined: Block, which is chosen, Browser check, Rate limit, Allow, Skip, Redirect and Log. Below, Block's options: Your own response, Keep blocking that visitor, then Log only." />
+    </Frame>
   </Step>
   <Step title="Check the sentence">
     **In plain words** shows the rule as a sentence. Read it: it is the best check that the rule says what you mean.
+
+    <Frame caption="The bottom of the editor: 1 In plain words, 2 Add to draft.">
+      <img src="/images/console/firewall/rule-editor-save.webp" alt="The bottom of the rule editor. Marked 1, In plain words reads When the path starts with /login, block the request. Marked 2, the button Add to draft, beside Cancel." />
+    </Frame>
   </Step>
   <Step title="Save and publish">
-    Press **Add to draft**. The rule is not active yet. Press **Review and publish**, then **Publish**. It applies within seconds.
+    Press **Add to draft** (**Save to draft** when you edit a rule). The rule is not active yet. Press **Review and publish**, then **Publish**. It applies within seconds.
   </Step>
 </Steps>
 
@@ -36,11 +48,11 @@ A rule says: when a request looks like this, do that. You write rules in the **R
 Not sure a rule is right? Turn on **Log only** in the editor before saving. The rule then acts on nothing and only counts what it would have done. Read the results in **Recent events**, then switch **Log only** off and publish again.
 </Tip>
 
-## Conditions
-
-<Frame caption="The rule editor, with two groups joined by OR.">
-  <img src="/images/console/firewall-rule-editor.webp" alt="The rule editor: a Name field, then under When a first group with a Network list condition set to Stripe webhooks and a Path condition, joined by AND, and a second group below joined by OR." />
+<Frame caption="Log only, switched on in the editor.">
+  <img src="/images/console/firewall/rule-editor-log-only.webp" alt="The rule editor with the Log only switch on and outlined. In plain words below reads When the path starts with /login, block the request, and adds Log only: matching requests go through and appear in Recent events as Would block." />
 </Frame>
+
+## Conditions
 
 | What to look at | Comparisons offered | Notes |
 | --- | --- | --- |
@@ -64,6 +76,10 @@ A verified bot is a known crawler or service whose user agent names it and whose
 
 - Conditions listed together are joined by **and**: all of them must match.
 - **Add an OR group** adds a second set of conditions, joined to the first by **or**. The rule then acts when every condition of at least one group matches. A rule can have up to 5 groups of up to 8 conditions each.
+
+<Frame caption="The Let webhooks in rule: two groups joined by OR. Add an OR group is outlined.">
+  <img src="/images/console/firewall/rule-editor-groups.webp" alt="The rule editor for Let webhooks in, scrolled to its conditions. Group 1 ends with Path is /api/webhooks/stripe, then the word OR, then group 2: Network list comes from GitHub webhooks, AND, Path is /api/webhooks/github. Each group has Add condition and Remove group buttons; the button Add an OR group below them is outlined." />
+</Frame>
 
 ### How paths are compared
 
@@ -121,6 +137,10 @@ Each row has a switch. A rule that is switched off stays in the list with the ba
 | **Ban scrapers for an hour** | A visitor past 300 page requests a minute is blocked from the whole app for an hour. |
 | **Maintenance redirect** | Every visitor is sent to `/maintenance`. It is added switched off. |
 
+<Frame caption="Start from a template, below the rules. Protect sign-in is outlined.">
+  <img src="/images/console/firewall/templates.webp" alt="The part Start from a template with six cards: Protect sign-in, outlined, Block attack payloads, Let webhooks in, Protect your API, Block vulnerability scanners with a warning about WordPress, and Block countries, then the button Show 11 more templates." />
+</Frame>
+
 Change the paths in a template to the ones your app uses. The other cards (**Block attack payloads**, **Block vulnerability scanners**, **Block AI crawlers**, **Block fake bots**, **Block bad networks**, **Watch for bots**, **Flag leaked passwords**) turn on a [managed protection](/apps/firewall/protections).
 
 ## Hits
@@ -137,6 +157,10 @@ Each rule shows **hits · 24 h**: how often it matched in the last 24 hours. A r
 | Your webhooks or API clients are refused | A block, bot check or attack mode stops them. | Add a **Skip** rule for their paths. New skip rules go to the top. |
 | A redirect loops | The rule matches the path it redirects to. The editor warns about this. | Exclude the target with **Path** "is not", as the maintenance template does. |
 | **Add rule** is switched off | The app has its plan's number of rules: 10 on Free, 100 on Pro and Teams. | Delete a rule, or see [Plans](/account/plans). |
+
+<Frame caption="What you'll see when a field needs fixing.">
+  <img src="/images/console/firewall/rule-editor-error.webp" alt="The bottom of the rule editor after pressing Add to draft with no name and no path: In plain words reads When the path starts with an empty value, block the request, and a red notice, outlined, says Fix the highlighted fields to save this rule." />
+</Frame>
 
 ## Related
 

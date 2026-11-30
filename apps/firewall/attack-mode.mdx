@@ -5,8 +5,8 @@ description: "Put a browser check in front of a whole app during a flood of traf
 
 Attack mode puts a quick browser check in front of your whole app. Real people get through in about a second. Scripts and bots that flood your app do not. Use it when a flood of traffic slows or breaks the app and your rules and the flood guard are not enough.
 
-<Frame caption="The Firewall tab while automatic attack mode is on.">
-  <img src="/images/console/firewall-attack-mode.webp" alt="The Firewall tab under attack: a banner saying automatic attack mode is on, the status Under attack, the Attack mode switch, tiles for requests, blocked and challenged, and a traffic chart with a spike." />
+<Frame caption="The Firewall tab while automatic attack mode is on, with Traffic set to the last hour.">
+  <img src="/images/console/firewall/under-attack.webp" alt="The Firewall tab of storefront under attack: the status Under attack with the heading Every visitor passes a browser check, the Attack mode switch still off with the text On automatically, the numbers for the last 24 hours, and the Traffic section on 1h with tiles for requests, blocked, challenged and logged above a chart whose bars rise in a spike of rate limited and challenged requests." />
 </Frame>
 
 ## Turn it on
@@ -16,9 +16,17 @@ Owners, admins and developers can do this.
 <Steps>
   <Step title="Open the switch">
     Open the app, then **Firewall**. The **Attack mode** switch is in the status card at the top. **How it works** beside it opens a short guide.
+
+    <Frame caption="The status card, with the Attack mode switch outlined.">
+      <img src="/images/console/firewall/attack-switch.webp" alt="The status card at the top of the Firewall tab: the status Protected, the heading Your app is protected, and on the right the Attack mode box with the text For floods of traffic, every visitor passes a one-second browser check first, a How it works link, and the switch, which is off and outlined." />
+    </Frame>
   </Step>
   <Step title="Confirm">
     Flip the switch. A dialog named **Turn on attack mode?** explains what visitors will see. Press **Turn on and publish**.
+
+    <Frame caption="The confirmation, with Turn on and publish outlined.">
+      <img src="/images/console/firewall/attack-confirm.webp" alt="The dialog Turn on attack mode? with three numbered steps: LiveHQ stops each new visitor, Their browser proves it's real, They get a pass for an hour. Below, notes on verified bots and skip rules, and that it publishes now. The buttons are Cancel and Turn on and publish, which is outlined." />
+    </Frame>
   </Step>
 </Steps>
 
@@ -32,6 +40,10 @@ To turn it off, flip the same switch. Attack mode you turned on stays on until y
 2. A page titled "Checking your browser" says "This app asks browsers to pass a quick check before it opens. It takes a few seconds." The browser solves a small puzzle by itself: about a second on a laptop, a few seconds on an older phone. There is nothing to click and no captcha.
 3. The visitor gets a pass, kept in a security cookie, and uses your app normally. When the pass ends, the check runs again.
 
+<Frame caption="How it works, beside the switch, shows the page visitors see.">
+  <img src="/images/console/firewall/attack-guide.webp" alt="The guide How attack mode works: the three steps a visitor goes through, and beside them an outlined preview of the visitor's page with the badge Browser check, the title Checking your browser and a progress bar, captioned What visitors see, for about a second. Below, the lists Stopped and Also can't get through." />
+</Frame>
+
 The check needs JavaScript and cookies. A browser without JavaScript is told to turn it on. If the pass cannot be kept (cookies blocked for the site, or a VPN that keeps changing the visitor's address), the page stops after two tries, says why, and offers **Try again**.
 
 ### How long a pass lasts
@@ -39,6 +51,10 @@ The check needs JavaScript and cookies. A browser without JavaScript is told to 
 Under **Protections**, **A solved browser check lasts** offers 15 minutes, 1 hour (the default), 4 hours or 24 hours. Longer is smoother for people. Shorter makes each solved check worth less to a bot. A visitor who is past half of the time gets a fresh pass with their next page, so people who keep using the app are not interrupted.
 
 This setting goes through your draft: change it, then **Review and publish**.
+
+<Frame caption="Protections, Attack mode and the browser check: the pass length is outlined.">
+  <img src="/images/console/firewall/browser-check-length.webp" alt="The part Attack mode and the browser check of the Protections section: Automatic attack mode with its switch off, then A solved browser check lasts with its list set to 1 hour (default), outlined, then Email alerts switched on." />
+</Frame>
 
 ## Who gets through, and who does not
 
@@ -65,9 +81,17 @@ LiveHQ can turn attack mode on for you. It is off by default.
 <Steps>
   <Step title="Switch it on">
     In the **Firewall** tab, go to **Protections**, then **Attack mode and the browser check**. Turn on **Automatic attack mode**.
+
+    <Frame caption="The Automatic attack mode switch, outlined.">
+      <img src="/images/console/firewall/automatic-attack-mode.webp" alt="The part Attack mode and the browser check of the Protections section. Automatic attack mode explains that LiveHQ turns attack mode on by itself for 15 minutes when traffic suddenly jumps far above normal; its switch, off, is outlined." />
+    </Frame>
   </Step>
   <Step title="Publish">
     Press **Review and publish**, then **Publish**.
+
+    <Frame caption="The review lists the one change. Publish is outlined.">
+      <img src="/images/console/firewall/review-automatic-attack-mode.webp" alt="The dialog Review and publish: This change goes live on the edge within seconds of publishing, then 1, Turns automatic attack mode on: it starts by itself for 15 minutes when traffic jumps far above normal. The buttons are Keep editing and Publish, which is outlined." />
+    </Frame>
   </Step>
 </Steps>
 

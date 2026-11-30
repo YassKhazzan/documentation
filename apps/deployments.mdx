@@ -16,13 +16,21 @@ A deployment is one attempt to put a version of an app online. The console shows
 
 ## Read the Deployments tab
 
-<Frame caption="An app's Deployments tab. The capture comes from an older agent: its timings do not describe current deployments.">
-  <img src="/images/console/app-deployments.webp" alt="An app's Deployments tab: a History list of five deployments, the newest tagged Live and the one before tagged Previous, and beside it the selected deployment with the steps Queued, Accepted by agent and Deployment complete above four build output cards." />
+Open the app, then **Deployments**.
+
+<Frame caption="The Deployments tab of storefront, with the selected deployment's header outlined.">
+  <img src="/images/console/apps/deployments-live.webp" alt="The Deployments tab of the app storefront. On the left, History lists six deployments: 1a2b3c4 tagged Live, reading Live, 2m ago, 1m 20s; 4f9c2e1 tagged Previous, reading Deployed; then older ones, one of them Failed. On the right, the selected deployment's header is outlined: Live, LiveHQ watches it for a minute and keeps any previous release ready to roll back, acme/storefront on main, Created 2m ago, Went live in 1m 20s, with Build resources and Copy ID. Below it the steps Queued, Accepted by agent and Live, and the start of the build output." />
 </Frame>
 
 **History** lists deployments, newest first: the short commit, the branch, a status word, when it started and how long it took. Two tags mark releases: **Live** is the release that serves now, **Previous** is the one a [rollback](/apps/rollback) returns to. **Newer** and **Older** page through the list.
 
 Select a deployment to see its detail: three points (**Queued**, **Accepted by agent**, then the current step) and the build output.
+
+On a phone, **History** comes first and the selected deployment below it.
+
+<Frame caption="The Deployments tab on a phone.">
+  <img className="phone-shot" src="/images/console/apps/deployments-phone.webp" alt="The Deployments tab of storefront on a phone. The History list fills the width, with the newest deployment 1a2b3c4, tagged Live, outlined. Below the list, the selected deployment reads Live, Went live in 1m 20s." />
+</Frame>
 
 ## The steps of a deployment
 
@@ -64,6 +72,10 @@ For a web app, the last line says where the time went on your server: "Live afte
 
 **Copy logs** copies everything as text: the deployment's ID, status and times, the failure reason and every card's output. **Copy ID** copies the ID alone. Both are what [support](/help/support) asks for.
 
+<Frame caption="Build output, with Copy logs outlined. The first three cards are folded.">
+  <img src="/images/console/apps/deployments-build-output.webp" alt="The Build output of a live deployment, with the Copy logs button outlined beside a refresh button. Four cards read Complete, attempt 1: Prepare build 6s, Build application 41s and Verify and load image 9s, folded; and Application startup and health 14s, whose output ends with the line Live after 1 min 10 s on this server: planning 6 s, build 41 s, loading the image 9 s, start, health check and going live 14 s." />
+</Frame>
+
 ## When a deployment waits
 
 One deployment runs at a time on a server. A waiting deployment says what it waits for:
@@ -76,6 +88,10 @@ One deployment runs at a time on a server. A waiting deployment says what it wai
 | **Waiting for the server's clock** | The server's clock is not confirmed to be right. | It starts once the clock is confirmed. If it stays, write to [support](/help/support). |
 | **Waiting for capacity** | The server's agent is an old one that waits for memory. | If the console says **Update this server's agent**, see [Update the agent](/servers/update-agent). |
 
+<Frame caption="A deployment queued behind another build, with its headline outlined.">
+  <img src="/images/console/apps/deployments-queued.webp" alt="The Deployments tab of storefront while the app api builds on the same server. The selected deployment 1a2b3c4 reads In progress, and its outlined headline reads Queued behind another build, with Stop deployment beside it. Under Build output a card repeats Queued behind another build: Another server build is running; this build is waiting for its slot. The top bar shows 2 deploying." />
+</Frame>
+
 A deployment does not wait for memory. On a full server it fails once with an out-of-memory reason: see [Out of memory](/help/out-of-memory).
 
 A second deployment of the same app replaces the first if it is still queued, and otherwise waits for it to finish: see [Redeploy an app](/apps/redeploy).
@@ -87,6 +103,10 @@ An **Owner**, **Admin** or **Developer** can stop a deployment that has not gone
 1. Open the deployment and press **Stop deployment**.
 2. In **Stop this deployment?** press **Stop deployment** again. **Keep deploying** closes the box.
 
+<Frame caption="The Stop this deployment? box, with Stop deployment outlined.">
+  <img src="/images/console/apps/deployments-stop-dialog.webp" alt="A box titled Stop this deployment? over the Deployments tab. It reads: It ends before going live, so your current release keeps serving and nothing is deleted. A build or start in progress stops within about 25 seconds. The Stop deployment button is outlined beside Keep deploying." />
+</Frame>
+
 The deployment ends before going live, so the current release keeps serving and nothing is deleted. A build or start in progress stops within about 25 seconds, and the deployment reads **Cancelled**.
 
 Once the page reads "Going live; it can't be stopped.", use a [rollback](/apps/rollback) afterwards instead. If it reads **Update the agent to stop it**, see [Update the agent](/servers/update-agent).
@@ -94,8 +114,12 @@ Once the page reads "Going live; it can't be stopped.", use a [rollback](/apps/r
 ## When a deployment fails
 
 - The previous release keeps serving. A first deployment that fails leaves the app without a release.
-- The reason is on the deployment, on the app's **Overview** and on **Home** under **Needs attention**.
+- The reason is on the deployment, on the app's **Overview** and on **Home** under **Needs attention**. [A build failed](/help/build-failed) shows what a failed deployment looks like.
 - LiveHQ emails the person who started it. The subject is "Deployment failed: storefront" for an app with no release yet and "Redeploy failed: storefront" for one that has a release. A deployment started by a push counts as started by the person who last deployed the app from the console. If the person who started a deployment is no longer a member of the workspace, its owners and admins get the email. See [Emails LiveHQ sends](/help/emails).
+
+<Frame caption="What you'll see: a failed deployment, with its reason (1) and the card that failed (2).">
+  <img src="/images/console/apps/failed-build-deployment.webp" alt="The Deployments tab of storefront with the failed deployment 1a2b3c4 selected. The steps read Queued, Accepted by agent and Deployment failed. A red box, outlined with badge 1, reads: Application image build failed with a 1536 MiB local build ceiling (failed to solve: process /bin/sh -c npm run build did not complete successfully: exit code: 1). Under Build output, the Build application card reads Failed, Attempt 1, and is outlined with badge 2; its output ends with a type error and an ERROR line." />
+</Frame>
 
 To fix it, see [A build failed](/help/build-failed) or [An app builds but won't start](/help/app-wont-start).
 

@@ -1,11 +1,67 @@
 ---
 title: "Get help"
-description: "How to reach LiveHQ support, what to include so the first answer can be the fix, and what never to send."
+description: "Ask LiveHQ for help or send feedback from the console, follow the replies, include what makes the first answer the fix, and know what never to send."
 ---
 
-Write to [support@livehq.dev](mailto:support@livehq.dev).
+Open **Support** in the sidebar. Before you write, look at [Troubleshooting](/help/troubleshooting): it is sorted by what you see on screen, and most answers are there.
 
-Before you write, look at [Troubleshooting](/help/troubleshooting): it is sorted by what you see on screen, and most answers are there.
+When LiveHQ knows of a problem on its side, it can show a notice across the top of every console page, sometimes with a **Details** link. Read it before you write: it may already explain what you see. The × at its end hides it in this browser. See also [What happens during an outage](/help/outages).
+
+<Frame caption="An example notice from LiveHQ across the top of the console, outlined.">
+  <img src="/images/console/account/support-banner.webp" alt="The console's Home page with a yellow notice, outlined, across the top: Deployments are slower than usual while we fix a problem. Apps keep running. A close button sits at its right end." />
+</Frame>
+
+## Ask for help
+
+<Steps>
+  <Step title="Start a request">
+    In **Support**, press **New request**. Under "What would you like to do?" keep **Ask for help**.
+
+    <Frame caption="Support: 1, Support in the sidebar; 2, New request.">
+      <img src="/images/console/account/support-list.webp" alt="The Support page of the workspace Acme Studio. Support in the sidebar, with a badge reading 1, is outlined with the number 1, and the New request button at the top right with the number 2. The list shows three requests: LHQ-7Q2M4K, storefront goes Unavailable after each deployment, Waiting on you; LHQ-3HX9WD, www.example.com still waiting for DNS, Waiting on LiveHQ; and LHQ-9KD2PL, a feedback, Show the build time on each deployment, Resolved." />
+    </Frame>
+  </Step>
+  <Step title="Say what it is about">
+    Under "What do you need help with?" choose what it is about (for example **Deploying an app**, **A server**, **Billing and plans**), give it a **Subject**, and write your **Message**: what you expected, what happened, and what you tried. The workspace open in the console is sent with the request.
+  </Step>
+  <Step title="Send it">
+    Press **Send request**. The request opens on its own page, marked **Waiting on LiveHQ**, and stays listed on **Support**.
+
+    <Frame caption="A request filled in: 1, Ask for help; 2, Send request.">
+      <img src="/images/console/account/support-new-request.webp" alt="The Ask for help form. Under What would you like to do?, Ask for help is selected, outlined with the number 1. What do you need help with? is set to Deploying an app, the Subject reads storefront goes Unavailable after each deployment, and the Message says what happens after each deployment and what was tried. A line says it is sent with your workspace Acme Studio. The Send request button is outlined with the number 2, next to Cancel." />
+    </Frame>
+  </Step>
+</Steps>
+
+From an app's or a server's page, **Get help** opens the same form with that app or server attached, so the reply can start from it. On an app, it is at the top right, under **Open app**.
+
+<Frame caption="An app's page, with Get help outlined.">
+  <img src="/images/console/account/support-get-help.webp" alt="The page of the app storefront, Overview tab, reading Your app is live. At the top right, under the Add a server, Redeploy and Open app buttons and beside the app's ID, the Get help link is outlined." />
+</Frame>
+
+## Follow the replies
+
+- A reply shows in the request's thread, marked **LiveHQ**, and arrives by email: see [Emails LiveHQ sends](/help/emails). **Support** in the sidebar shows a badge until you open it.
+- The request then reads **Waiting on you**. Answer in the box under the thread and press **Send reply**; the request goes back to **Waiting on LiveHQ**.
+- When it is solved, press **Mark as resolved**. Writing again reopens it.
+
+<Frame caption="A request with a reply from LiveHQ: 1, Send reply; 2, Mark as resolved.">
+  <img src="/images/console/account/support-thread.webp" alt="The page of the request LHQ-7Q2M4K, storefront goes Unavailable after each deployment, marked Waiting on you, about Deploying an app in Acme Studio. The thread shows your message, then a reply marked LiveHQ that says storefront runs out of memory and suggests a higher memory limit and a redeploy. Below, the Reply box, with the Send reply button outlined with the number 1 and Mark as resolved with the number 2." />
+</Frame>
+
+On a phone, the list on **Support** keeps the same statuses, with **New request** at the top.
+
+<Frame caption="Support on a phone.">
+  <img className="phone-shot" src="/images/console/account/support-phone.webp" alt="The Support page on a phone: the New request button beside the page's description, then the three requests as cards, each with its reference, subject, status and last activity: Waiting on you, Waiting on LiveHQ and Resolved." />
+</Frame>
+
+## Send feedback
+
+In **Support**, press **New request** and choose **Send feedback**. Under "What is it about?" pick **An idea**, **Something you like** or **Something that gets in the way**, write what you think, and give a rating from 1 to 5 if you like. The subject is optional. Press **Send feedback**.
+
+<Frame caption="Feedback: 1, Send feedback as the choice; 2, the Send feedback button.">
+  <img src="/images/console/account/support-feedback.webp" alt="The Send feedback form. Send feedback is selected at the top, outlined with the number 1. What is it about? is set to An idea, Subject (optional) is empty, the Message asks for a filter by app on the Deployments page, and How is LiveHQ for you? is set to 4. The Send feedback button at the bottom is outlined with the number 2." />
+</Frame>
 
 ## What to include
 
@@ -13,22 +69,28 @@ The more exact the message, the faster the answer.
 
 | Include | Where to find it |
 | --- | --- |
-| The page you are on and what you pressed | The address in your browser's bar, and the button's label. |
-| The exact words on screen | Copy them, or attach a screenshot. |
+| The page you are on and what you pressed | Open the form from that page, or name the button's label. |
+| The exact words on screen | Copy them into the message. |
 | For a failed deployment: its diagnostics | Open the deployment and press **Copy logs**. The copy includes the deployment's ID and each step's result. |
 | For an app that restarts: the restart summary | On the app's **Overview**, open **See history** and press **Copy summary**. |
 | For the install line: what the terminal shows | Select the last twenty lines in the terminal and copy them. |
 | The server's name and the app's name | As they appear in the console. |
 | When it happened | The time, with your time zone. |
 
+A request takes text only. To show a screenshot, upload it somewhere you trust and paste the link.
+
 ## What never to send
 
-- Passwords, including your server's.
+- Passwords, including your server's and your apps'.
 - Enrollment codes and recovery codes.
 - A database's connection URL, or any variable's value.
 - Private SSH commands the console generated.
 
 LiveHQ support never asks for any of these. Build output and copied diagnostics have common credentials removed, but read what you paste before you send it.
+
+## If you cannot sign in
+
+Write to [support@livehq.dev](mailto:support@livehq.dev) from the email address of your LiveHQ account, and say which Google or GitHub account you used. See [If you lose your Google or GitHub account](/account/two-factor#if-you-lose-your-google-or-github-account).
 
 ## Working with an AI assistant
 
@@ -36,7 +98,22 @@ You can paste a deployment's copied logs or a restart summary into an AI assista
 
 ## Reporting a security problem
 
-If you believe you found a security problem in LiveHQ, say so in the subject of your email to [support@livehq.dev](mailto:support@livehq.dev) and do not include details that would let someone else repeat it until you have an answer.
+If you believe you found a security problem in LiveHQ, say so in the subject of a request or of an email to [support@livehq.dev](mailto:support@livehq.dev), and do not include details that would let someone else repeat it until you have an answer.
+
+## If something goes wrong
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| "That's a lot of new requests in an hour. Add to an open one, or try again later." | Each account can open 5 requests and send 30 messages an hour | Add to a request that is already open, or try again later |
+| "Write a subject of at least 3 characters." | A request for help needs a subject | Write one. Feedback can leave it empty |
+| "Choose what you need help with." (for feedback: "Choose what your feedback is about.") | Nothing is chosen in the first list | Choose one, then send again |
+| No reply email | Replies are always in the thread | Open **Support**, and see [If an email does not arrive](/help/emails#if-an-email-does-not-arrive) |
+
+What you'll see at the hourly limit: a red notice above **Send request**. What you wrote stays in the form.
+
+<Frame caption="The hourly limit: the notice above Send request, outlined.">
+  <img src="/images/console/account/support-limit.webp" alt="The Ask for help form filled in about the server prod-eu-2, with a red notice, outlined, above the Send request button: That's a lot of new requests in an hour. Add to an open one, or try again later." />
+</Frame>
 
 ## Related
 

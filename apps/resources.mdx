@@ -9,8 +9,8 @@ Every app runs with a memory limit and a CPU limit. The **Resources** tab shows 
 
 Open the app, then **Resources**. The **Usage** panel shows the last **15m**, **1h**, **6h** or **24h**. It opens on **1h**.
 
-<Frame caption="The Resources tab of an app.">
-  <img src="/images/console/app-resources.webp" alt="The Resources tab of the app storefront in the example workspace Acme Studio. Four tiles show CPU at 3.2%, Memory at 186 MiB (36% of 512 MiB), Network and Processes. A switch offers 15m, 1h, 6h and 24h. Below, a CPU chart and a Memory chart with the 512 MiB limit drawn as a dashed line." />
+<Frame caption="The Resources tab of storefront, with the time range outlined.">
+  <img src="/images/console/apps/resources-usage.webp" alt="The Resources tab of the app storefront. Under Usage, a Live badge reads updated just now, and the time range switch with 15m, 1h, 6h and 24h is outlined, 1h chosen. Four tiles show CPU at 3.2%, Memory at 186 MiB, 36% of 512 MiB, Network at 17.7 KiB/s received and Processes at 23. Below, a CPU chart with Limit 1 core (100%) and a Memory chart with Limit 512 MiB, peak 190 MiB, the limit drawn as a dashed line." />
 </Frame>
 
 | Tile | What it shows |
@@ -54,16 +54,28 @@ Owners, admins and developers can change limits. Viewers see the numbers.
     The **Limits** card has one box for **Memory** and one for **CPU**. Each shows the **Current** value and a meter: use now, the peak, and the share of the limit.
   </Step>
   <Step title="Pick a value">
-    Press a preset, or type a number under **Custom**. The meter redraws against the value you picked, so you see at once how the app's peak would sit under it.
+    Press a preset, or type a number under **Custom**. The meter redraws against the value you picked, so you see at once how the app's peak would sit under it. A bar named **Unsaved changes** appears and lists what you changed, such as "Memory 512 MiB → 1 GiB". **Discard** puts the old values back.
   </Step>
   <Step title="Press Review and redeploy">
-    A bar named **Unsaved changes** lists what you changed, such as "Memory 512 MiB → 1 GiB". **Discard** puts the old values back.
+    The button is on the **Unsaved changes** bar.
+
+    <Frame caption="The Limits card: a new memory value (1), then Review and redeploy (2).">
+      <img src="/images/console/apps/resources-limits-changed.webp" alt="The Limits card of the Resources tab. The Memory box shows Current 512 MiB, a meter reading 186 MiB in use, peak 190 MiB, 18% of the limit, and the presets 256 MiB, 512 MiB, 1 GiB, 2 GiB and 4 GiB; 1 GiB is chosen and outlined with badge 1, and Custom reads 1024 MiB. The CPU box shows Current 1 core. A bar at the foot reads Unsaved changes, Memory 512 MiB to 1 GiB, with Discard and Review and redeploy; Review and redeploy is outlined with badge 2." />
+    </Frame>
   </Step>
   <Step title="Press Apply and redeploy">
     The dialog lists the changes again. Under **Release options** you can change the **Startup allowance** (15 to 1,800 seconds: how long the new release may take to become healthy) and turn on **Allow automatic rollback**.
+
+    <Frame caption="The Apply and redeploy dialog, with its Apply and redeploy button outlined.">
+      <img src="/images/console/apps/resources-apply-dialog.webp" alt="The Apply and redeploy dialog over the Resources tab. It reads: LiveHQ deploys the current release's exact source revision with these settings. The running release keeps serving until the new one passes its health checks. The list of changes reads Memory 512 MiB to 1 GiB. A closed Release options row reads 120s startup allowance, automatic rollback off. The Apply and redeploy button is outlined beside Cancel." />
+    </Frame>
   </Step>
   <Step title="Follow the deployment">
     A notice reads **Redeploy queued**. **Follow it** opens **Deployments**.
+
+    <Frame caption="The Redeploy queued notice, with Follow it outlined.">
+      <img src="/images/console/apps/redeploy-queued.webp" alt="The Limits card of the Resources tab with a green notice: Redeploy queued. Deployment d3f81c2a starts with these settings. The running release keeps serving until it passes its checks. The Follow it link is outlined beside a close button." />
+    </Frame>
   </Step>
 </Steps>
 

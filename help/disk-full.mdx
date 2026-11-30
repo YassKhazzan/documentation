@@ -18,6 +18,14 @@ A nearly full disk does not stop the apps that already run. It stops new work fi
 
 A waiting deployment is not lost. It starts by itself when there is room, and nothing that runs is affected.
 
+<Frame caption="What you'll see on the server's Overview at 72% full.">
+  <img src="/images/console/servers/disk-overview-notice.webp" alt="The Overview tab of prod-eu-1 with a notice under the tabs: Disk 72% full, and automatic collection is off, so every retired release is kept. Its Review collection link is outlined. The Disk tile below reads 54 GiB, 72% of 75 GiB." />
+</Frame>
+
+<Frame caption="What you'll see on the Security updates card when updates wait for room.">
+  <img src="/images/console/servers/updates-blocked-disk.webp" alt="The Security updates card with an amber dot and the headline Less than 1 GB is free on this server, so updates wait until there is room. Below it, Next check: Tuesday 1 Dec, 03:00 with a Check now button, Docker 28.5.1, and the Recent updates list." />
+</Frame>
+
 ## What to do
 
 <Steps>
@@ -25,9 +33,17 @@ A waiting deployment is not lost. It starts by itself when there is room, and no
     Open the server, then **Health**, then **Maintenance**. If **Collection** reads **Dry run**, press **Enable automatic collection**, then **Enable for this server**. LiveHQ then keeps each app's current release and one to roll back to, and removes the older ones.
 
     Already **Automatic**? Press **Collect eligible resources** to run a pass now.
+
+    <Frame caption="The Maintenance tab in Dry run. The card's Enable automatic collection button is outlined.">
+      <img src="/images/console/servers/maintenance-enable.webp" alt="The Maintenance tab of prod-eu-1, its tab marked 6. A notice reads Disk 72% full, automatic collection is off, 6 retired releases are ready to collect, with its own Enable automatic collection button. Below it the Resource collection card shows Collection Dry run, Protected releases 2, Eligible releases 6 and Reclaimed 0.00 GiB, with Inspect now and the outlined Enable automatic collection button." />
+    </Frame>
   </Step>
   <Step title="See what uses the disk">
     On the **Capacity** tab, press **Inspect storage** on the **Storage** card. It shows the free space of each disk and a figure for **Images**, the build cache, **Database data**, **Backup spool**, **Container writes** and **Container logs**.
+
+    <Frame caption="The Storage card. Inspect storage is outlined.">
+      <img src="/images/console/servers/capacity-storage.webp" alt="The Storage card of prod-eu-1. The Agent filesystem has 42.00 GiB free of 75.00 GiB. The figures read Images 6.80 GiB, Build cache, all builders 3.10 GiB, LiveHQ build cache 2.60 GiB, Database data 1.46 GiB, Backup spool 0.00 GiB, Container writes 0.21 GiB and Container logs 0.08 GiB, then LiveHQ cache budget: 7.50 GiB. The Inspect storage button is outlined." />
+    </Frame>
   </Step>
   <Step title="Remove what you no longer need">
     Delete apps and databases you do not use. Deleting one removes everything it left on the server. A deleted database cannot be brought back: see [Stop or delete a database](/databases/stop-and-delete).

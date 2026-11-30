@@ -27,6 +27,10 @@ Removing a server does not stop its bill. To stop paying for it, delete or cance
   </Step>
   <Step title="Press Remove…">
     The button is greyed out while apps remain on the server, with the note "Delete its 2 apps and any databases on it first: their data lives on this server."
+
+    <Frame caption="The Remove server card of an empty server. Remove… is outlined.">
+      <img src="/images/console/servers/remove-card.webp" alt="The end of the Overview tab of prod-eu-1, which has no apps left. The Applications card reads Apps deployed to this server will appear here. Below the Inspect over SSH card, the Remove server card reads Frees its place in your plan. LiveHQ stops managing the machine; it keeps running and nothing on it is deleted. Its red Remove button is outlined." />
+    </Frame>
   </Step>
   <Step title="Type the server's name and confirm">
     In the dialog **Remove prod-eu-1**, type the server's exact name, then press **Remove server**. If two-factor sign-in is on for your account, the console may first ask you to confirm it's you.
@@ -72,6 +76,10 @@ To use the machine with LiveHQ again, rebuild it at your hosting company, which 
 | **Remove server** in the dialog stays greyed out, or you read "Type the server's name exactly to remove it." | The name does not match exactly | Type it as shown in bold in the dialog, with the same capitals |
 | There is no **Remove server** card | Your role is Developer or Viewer | Ask an owner or admin |
 | Apps or databases will not delete because the machine no longer exists | The server cannot carry out the deletion | Write to [support](/help/support) with the server's name |
+
+<Frame caption="What you'll see while apps remain: Remove… is greyed out.">
+  <img src="/images/console/servers/remove-blocked.webp" alt="The Remove server card of prod-eu-1 under the storefront and api apps. Its Remove button is greyed out and outlined, and the note under it reads Delete its 2 apps and any databases on it first: their data lives on this server." />
+</Frame>
 
 ## Related
 

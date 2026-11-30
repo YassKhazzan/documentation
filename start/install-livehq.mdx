@@ -19,14 +19,18 @@ The install line must run **on the server**, not on your own computer. If the te
 
 <Steps>
   <Step title="Open the install page of the console's guide">
-    Open [console.livehq.dev/start/install](https://console.livehq.dev/start/install). The page is titled **Install LiveHQ on it.**
+    Pressing **I'm in** at the end of step 2 brings you here. Otherwise open [console.livehq.dev/start/install](https://console.livehq.dev/start/install). The page is titled **Install LiveHQ on it.**
 
     If the console shows another page of its guide instead, press **I already have a server** or **Continue where you left off**. On the page titled **Open your server.**, type your server's IP address, do not paste its line again (you are already inside the server), and press **I'm in**.
 
     If you know your way around, the classic **Connect a server** page does the same thing: see [Connect a server](/servers/connect).
   </Step>
   <Step title="Give your server a name">
-    The name is a label, so that you recognise the server in LiveHQ. You can keep the suggestion, `my-first-server`. Then press **Get my install line**.
+    The name is a label, so that you recognise the server in LiveHQ. You can keep the suggestion, `my-first-server`, under **Server name**. Then press **Get my install line**.
+
+    <Frame caption="Part 1 of the install page: the server's name, then Get my install line.">
+      <img src="/images/console/start/guide-install-name.webp" alt="The guide's page Install LiveHQ on it., step 3 of 4. Part 1, Give your server a name, has the field Server name holding my-first-server, marked 1, and the button Get my install line, marked 2. Below are closed questions such as It says Use Ubuntu 22.04/24.04/26.04 or Debian 12/13." />
+    </Frame>
   </Step>
   <Step title="Paste the install line into the terminal">
     Press **Copy the install line**, click in the terminal window, paste, and press Enter (Return on a Mac).
@@ -34,6 +38,10 @@ The install line must run **on the server**, not on your own computer. If the te
     The line is long and looks technical: use the button, do not type it. It downloads LiveHQ's installer from LiveHQ's own site and checks that it has not been altered before running it.
 
     On Windows, PowerShell asks before pasting several lines: choose **Paste anyway**.
+
+    <Frame caption="Part 2: the install line, with its Copy the install line button.">
+      <img src="/images/console/start/guide-install-line.webp" alt="The guide's part 2, Paste this line into the same window, then press Return. A check first: the terminal's last line should start with root@. Below, a box with the start of a long command, sh -c 'set -eu and more lines, and the button Copy the install line, which is outlined. Under it, part 3 shows the code ABCD-EFGH-JKLM." />
+    </Frame>
   </Step>
   <Step title="When it asks for a code, paste the one from the console">
     The installer prints its progress. Many other lines scroll by between these: downloads and installs. The first ones take a few minutes, and you have nothing to do until it asks for the code.
@@ -48,7 +56,11 @@ The install line must run **on the server**, not on your own computer. If the te
 
     At that last line, go to the console, press **Copy the code**, paste it into the terminal and press Enter. **Nothing appears when you paste it.** That is normal.
 
-    A code works once, for 30 minutes. If it ran out, press **Make a new code**.
+    A code works once, for 30 minutes: the guide says until what time. If it ran out, press **Make a new code**.
+
+    <Frame caption="Part 3: the one-time code, its Copy the code button, and what the terminal will print.">
+      <img src="/images/console/start/guide-install-code.webp" alt="The guide's part 3, When it asks for a code, paste this one. The code ABCD-EFGH-JKLM with a Copy the code button is outlined. Under it, the link The terminal refused it? Make a new code, then a What you'll see box listing the installer's lines from 1/5 Preparing server setup to Enrollment code from the LiveHQ console (hidden), with the advice to paste the code and press Return, that nothing appears and that it works once, until 10:30 AM, and the last line, LiveHQ is installed and running." />
+    </Frame>
   </Step>
   <Step title="Wait for the console to notice">
     The installer finishes with:
@@ -59,9 +71,19 @@ The install line must run **on the server**, not on your own computer. If the te
     LiveHQ is installed and running. Return to the console; it confirms the agent and OriginLink connection.
     ```
 
-    "Enrolled" means the server now belongs to your workspace. "OriginLink" is LiveHQ's name for the encrypted connection your server opens to LiveHQ, which carries visitors to your apps.
+    "Enrolled" means the server now belongs to your workspace. The agent is the small LiveHQ program now running on your server: it carries out what you ask in the console. "OriginLink" is LiveHQ's name for the encrypted connection your server opens to LiveHQ, which carries visitors to your apps.
 
-    The page in the console changes by itself to "my-first-server is connected." You can close the terminal window: you will not need it again.
+    Meanwhile the console's part 4, **We'll notice when it's done**, reads "Waiting for your server…". Leave the page open.
+
+    <Frame caption="Part 4 while the installer runs: Waiting for your server.">
+      <img src="/images/console/start/guide-install-waiting.webp" alt="The guide's part 4, We'll notice when it's done. An outlined box reads Waiting for your server… This page changes by itself when the server is connected. Leave it open. Under it: Still waiting five minutes after the terminal finished? Look at its last lines." />
+    </Frame>
+
+    The page then changes by itself to "my-first-server is connected." You can close the terminal window: you will not need it again. Press **Put an app online** to go on.
+
+    <Frame caption="The install page once the server is connected, with Put an app online outlined.">
+      <img src="/images/console/start/guide-install-connected.webp" alt="The guide's page Install LiveHQ on it. after the install. Steps 1 and 2 are checked in the left column, and the sidebar now lists the server my-first-server with a green light. A green card reads my-first-server is connected. LiveHQ is installed and your server is talking to this workspace. You can close the terminal window. Its Put an app online button is outlined." />
+    </Frame>
   </Step>
 </Steps>
 
@@ -69,9 +91,9 @@ The install line must run **on the server**, not on your own computer. If the te
 
 - It installs **Docker**, the standard tool that runs each app in its own box, if the server does not have it.
 - It installs **LiveHQ's agent**, a small program that starts with the server and carries out what you ask in the console.
-- It opens no new door (port) into your server from the internet, and your LiveHQ password is never typed there. The door you came in by, SSH with a password, stays open until you close it: the [last step](/start/first-app#what-you-can-do-next) links to that.
+- It opens no new door (port) into your server from the internet, and you never sign in to LiveHQ there. The door you came in by, SSH with a password, stays open until you close it: the [last step](/start/first-app#what-you-can-do-next) links to that.
 
-From then on LiveHQ keeps itself and the system's security updates up to date. When an update needs a restart, the server restarts at a planned time, at most once a week (Sunday at 03:00 UTC unless you change it), and you are told a day before. You can change this, or switch it off, on the server's page: see [Security updates and restarts](/servers/system-updates).
+From then on LiveHQ keeps itself and the system's security updates up to date. When an update needs a restart, the server restarts at a planned time, at most once a week (Sunday at 03:00 UTC unless you change it), and owners and admins get an email at least a day before. You can change this, or switch it off, on the server's page: see [Security updates and restarts](/servers/system-updates).
 
 ## If something goes wrong
 
@@ -83,7 +105,13 @@ From then on LiveHQ keeps itself and the system's security updates up to date. W
     That is the server's own password (the one you signed in with), asked because you are not signed in as `root`, the server's main account. Type it and press Enter. Nothing shows as you type.
   </Accordion>
   <Accordion title="“This enrollment code is wrong, used or expired”">
-    A code works once and for 30 minutes. Press **Make a new code** under the code in the console. If the terminal is back at the line starting with `root@`, paste the install line again first, then the new code. Nothing is broken on the server.
+    A code works once and for 30 minutes. Press **The terminal refused it? Make a new code** under the code in the console. If the terminal is back at the line starting with `root@`, paste the install line again first, then the new code. Nothing is broken on the server.
+
+    When the 30 minutes are over, the console says so itself: "That code ran out: they last 30 minutes." with a **Make a new code** button.
+
+    <Frame caption="What you'll see when a code has run out: Make a new code.">
+      <img src="/images/console/start/guide-install-code-expired.webp" alt="The guide's part 3 after the code ran out. It reads That code ran out: they last 30 minutes. Make a new one. If the terminal still shows the question below, paste the new code there. Otherwise paste the install line again first. The Make a new code button is outlined. Below, the What you'll see box says at the code question: This is where the code goes." />
+    </Frame>
   </Accordion>
   <Accordion title="The window closed, or I lost the connection">
     [Open the server again](/start/open-your-server), then paste the install line again. Running it twice does no harm.
@@ -91,8 +119,12 @@ From then on LiveHQ keeps itself and the system's security updates up to date. W
   <Accordion title="The console is still waiting five minutes after the terminal finished">
     Look at the terminal's last lines. If they show an error, paste the install line again. If they end with `LiveHQ is installed and running.`, see [Install problems](/help/install-problems).
   </Accordion>
-  <Accordion title="The console says a server with that name is not answering">
-    A server of that name is already in the workspace. If you deleted it at your hosting company, remove it from LiveHQ first: open the server in the console, choose **Health**, and press **Remove server** at the bottom of the **Overview** tab. See [Remove a server](/servers/remove).
+  <Accordion title="The console says a server with that name is already in this workspace">
+    The console reads "A server named my-first-server is already in this workspace and is not answering." and **Get my install line** stays greyed out. If you installed it a moment ago, wait a little. If you deleted that server at your hosting company, remove it from LiveHQ first: open the server in the console, choose **Health**, and press **Remove server** at the bottom of the **Overview** tab. See [Remove a server](/servers/remove). Or type another name.
+
+    <Frame caption="What you'll see when the name belongs to a server that is not answering.">
+      <img src="/images/console/start/guide-install-name-taken.webp" alt="The guide's part 1, Give your server a name, with my-first-server typed. An outlined note says A server named my-first-server is already in this workspace and is not answering. If it has just been installed, wait a moment. If you deleted it at your hosting company, remove it from LiveHQ first: open it, then Remove server at the bottom of its page. The Get my install line button below is greyed out. In the sidebar, my-first-server has a grey light." />
+    </Frame>
   </Accordion>
 </AccordionGroup>
 

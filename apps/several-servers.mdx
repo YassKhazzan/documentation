@@ -18,19 +18,35 @@ An app starts on one server, its **Primary**. You can add more of your servers t
   <Step title="Open the flow">
     Open the app. On **Overview**, find the **Servers and load balancing** card and press **Add a server**. The same button is in the app's header.
 
+    <Frame caption="Overview, Servers and load balancing, with Add a server outlined.">
+      <img src="/images/console/apps/servers-add-button.webp" alt="The Overview of the app storefront, scrolled to the card Servers and load balancing, which says Add a server and LiveHQ's edge spreads visitors across both. The Add a server button in the card is outlined. Below it, prod-eu-1 is listed as Primary, Serving, with its release and free memory." />
+    </Frame>
+
     The flow also opens from **New** → **Load balance an app**, from **Scale an app** on Home, and from **Run an app here** on a server's page. From those places it first asks you to **Choose an app**.
   </Step>
   <Step title="Choose a server">
     Pick one of your other servers. A server that is ready reads "Ready", with its free memory. A server that cannot take the app is greyed out with the reason: see the table below. Press **Continue**.
+
+    <Frame caption="Choose a server: a ready server (1), then Continue (2).">
+      <img src="/images/console/apps/servers-choose.webp" alt="The dialog Add a server to storefront, at step 1, Choose a server. It says LiveHQ deploys storefront's current release to the server you pick. prod-eu-2, Ready · 1.58 GiB free, is selected and outlined with the badge 1. prod-us-1 is greyed out with the reason A different CPU architecture than this app's image. The Continue button is outlined with the badge 2." />
+    </Frame>
   </Step>
   <Step title="Review and add">
     **Review** says what happens: the new server builds the release the app runs now, with the same settings and variables, and visitors reach it only once its health checks pass. Press **Add prod-eu-2**.
+
+    <Frame caption="Review, with Add prod-eu-2 outlined.">
+      <img src="/images/console/apps/servers-review.webp" alt="The dialog Add a server to storefront, at step 2, Review. It shows storefront on prod-eu-1 plus prod-eu-2, and the points: prod-eu-2 builds the release storefront runs now, with the same settings and variables; The edge sends it visitors once its health checks pass; Every later deploy rolls through your servers one at a time. The Add prod-eu-2 button is outlined, beside Back." />
+    </Frame>
   </Step>
   <Step title="Enter sealed values if asked">
     If the button reads **Enter values and add**, the new server has no copy of some of the app's variables. Each value is encrypted in your browser for one server, so LiveHQ cannot copy it for you. Type the values, then press **Save and add prod-eu-2**.
   </Step>
   <Step title="Follow the deployment">
     The card says "Deploying to prod-eu-2". Press **Follow it** to watch the build. The new server's row reads **Deploying**, then **Serving**. Until then nothing changes for visitors.
+
+    <Frame caption="The card once both servers serve the app.">
+      <img src="/images/console/apps/servers-replicas.webp" alt="The card Servers and load balancing with a count of 2. It says LiveHQ's edge spreads visitors across every server that's serving. The outlined list shows prod-eu-1, Primary, Serving and prod-eu-2, Replica, Serving, both on release 4f9c2e1, with a Remove button on the replica's row. Below are the notes about sharing only the database and about connection pools." />
+    </Frame>
   </Step>
 </Steps>
 
@@ -62,6 +78,11 @@ Every deployment of the app, from a push, **Redeploy** or a settings change, goe
 ### After a stopped rollout
 
 The card shows **This app is running two versions** and names the release on each server. Choose one:
+
+<Frame caption="What you'll see after a stopped rollout: This app is running two versions.">
+  <img src="/images/console/apps/servers-two-versions.webp" alt="The card Servers and load balancing. The outlined notice reads This app is running two versions: A rollout stopped at a failure, so prod-eu-1 runs 7c1d9a3 and prod-eu-2 runs 4f9c2e1. Retry the rollout, or roll every server back. It has the buttons Retry and Roll back. Below, prod-eu-1 (Primary) and prod-eu-2 (Replica) both read Serving." />
+</Frame>
+
 
 - **Retry** deploys the stopped rollout's release to every server again, one at a time.
 - **Roll back** brings back the release before the current one, with its variables and limits. Every server returns to it.

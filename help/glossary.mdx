@@ -1,9 +1,11 @@
 ---
 title: "Glossary"
-description: "Plain definitions of the words LiveHQ and its console use, from agent and build to tunnel and workspace."
+description: "Plain definitions of the words LiveHQ and its console use, from agent and build to tunnel and workspace, for people new to servers."
 ---
 
-Words are listed in alphabetical order. A word in **bold** inside a definition has its own entry.
+Words are in alphabetical order, under their first letter. A word in **bold** inside a definition has its own entry. For the status words on the console's badges (**Live**, **Failed**, **Offline** …), see [Status words](/agents/status-words); for where each part of the console is, see the [Console tour](/start/console-tour).
+
+## A
 
 | Word | Meaning |
 | --- | --- |
@@ -12,54 +14,174 @@ Words are listed in alphabetical order. A word in **bold** inside a definition h
 | **Agent** | The LiveHQ program on your server. It carries out what you ask in the console: builds, starts and stops apps, runs databases, reports health. |
 | **App** | Something built from a GitHub repository and run on a server. A web app has an address. A **background service** has none. |
 | **Attack mode** | A firewall switch that makes every visitor pass a quick browser check. See [Attack mode](/apps/firewall/attack-mode). |
+| **Authenticator app** | An app on your phone, such as Google Authenticator, 1Password or Authy, that shows 6-digit codes. It is one way to do **two-factor sign-in**. |
+
+## B
+
+| Word | Meaning |
+| --- | --- |
 | **Background service** | An app with no public address: a worker, a bot, a queue consumer. See [Background services](/apps/background-services). |
+| **Backup** | A copy of a database that LiveHQ makes on a schedule and keeps off your server, on Pro and Teams. See [Back up a database](/databases/backups). |
 | **Bandwidth** | The data LiveHQ's edge sends to visitors and to your server for your apps, counted per workspace for each billing period (each calendar month on Free). See [Bandwidth](/apps/bandwidth). |
+| **Branch** | A line of work in a **repository**, such as `main`. You choose which branch an app deploys. |
 | **Build** | The step of a **deployment** that turns your code into an **image**. It runs on your own server. |
+
+## C
+
+| Word | Meaning |
+| --- | --- |
 | **Canvas** | A server's first view in the console: a drawing of the edge, the tunnel and each app and database. |
+| **Commit** | One saved change in a **repository**, named by a short code such as `4f9c2e1`. Each deployment builds one commit. |
 | **Connection URL** | The line an app or a tool uses to reach a database, such as `postgresql://…`. The **private URL** works from your apps; the **public URL** works from anywhere you allow. |
 | **Console** | LiveHQ's website for managing everything, at `console.livehq.dev`. |
 | **Container** | An isolated box in which Docker runs one app or database. |
+| **CPU** | The part of a computer that runs programs. Servers are sold by their number of virtual CPUs (vCPUs). An app's CPU **limit** is counted in cores. |
 | **Custom domain** | Your own domain name for an app, such as `www.example.com`. Needs Pro or Teams. |
+
+## D
+
+| Word | Meaning |
+| --- | --- |
 | **Deployment** | One attempt to put a version of an app online: fetch the code, build, start, check health, go live. |
+| **DNS** | The internet's address book: it turns a **domain** name into where to send visitors. To use a custom domain, you add one **DNS record** at the company where you bought the domain. |
+| **DNS record** | One line in a domain's DNS settings. A custom domain needs a `CNAME` record whose target the console shows. See [Custom domains](/apps/custom-domains). |
 | **Docker** | The standard tool that runs each app in its own **container**. The installer adds it to your server. |
 | **Dockerfile** | A file in your repository that says exactly how to build your app. Optional: without one, LiveHQ works it out. |
+| **Domain** | A name you buy from a domain company, such as `example.com`. LiveHQ serves names under it, such as `www.example.com`, not the bare domain itself. |
+
+## E
+
+| Word | Meaning |
+| --- | --- |
 | **Edge** | LiveHQ's servers that receive every visitor's request, check access and the firewall, and pass the request to your server through the **tunnel**. |
 | **Enrollment code** | A single-use code from the console that the installer asks for. It connects a server to your workspace and lasts 30 minutes. |
 | **Extras** | More servers, custom domains or members than a plan includes, bought one at a time. See [Billing](/account/billing). |
+
+## F
+
+| Word | Meaning |
+| --- | --- |
 | **Firewall** | Rules at LiveHQ's edge that block, check or limit visitors of one app before they reach your server. See [App firewall](/apps/firewall/overview). |
+
+## G
+
+| Word | Meaning |
+| --- | --- |
+| **GitHub** | The website that holds your code in **repositories**. LiveHQ deploys from GitHub once you connect it. See [Connect GitHub](/apps/github). |
+| **Guide** | The console's step-by-step setup for a first server and a first app. A new account opens on it. See [Before you start](/start/before-you-start). |
+
+## H
+
+| Word | Meaning |
+| --- | --- |
 | **Health check** | A request LiveHQ sends a new release, `GET /` unless you set another path. The release goes live once it answers. |
+| **Hosting company** | A company that rents servers by the month, such as DigitalOcean or Hetzner. You rent your server from one and pay them; LiveHQ is not one. See [Rent a server](/start/rent-a-server). |
 | **HTTPS** | The secure form of a web address. LiveHQ provides the certificate for every address. |
+
+## I
+
+| Word | Meaning |
+| --- | --- |
 | **Image** | A packaged copy of your app with everything it needs to run. A build produces one. |
+| **Installer** | The one line from the console's **Connect a server** page that you paste into your server once. It sets up Docker and the **agent**. See [Install LiveHQ](/start/install-livehq). |
 | **IP address** | The number that identifies a server on the internet, like `203.0.113.10`. |
+
+## L
+
+| Word | Meaning |
+| --- | --- |
 | **Limit** | The most memory or CPU an app or database may use. A cap, not a reservation. |
 | **Live** | A web app's status when its server reports the release healthy, the edge is connected to the server and the app's address points at that release. |
 | **Lock** | Closing a server so that no port answers from the internet. See [Close the server to the internet](/servers/lock-down). |
+| **Logs** | The lines your app prints while it runs. The app's **Logs** tab shows them. See [Read an app's logs](/apps/logs). |
+
+## M
+
+| Word | Meaning |
+| --- | --- |
+| **Memory** | Where running programs keep their data (also called RAM). Shown in MiB and GiB. An app that needs more than its **limit** is stopped by Linux, and LiveHQ starts it again. See [Out of memory](/help/out-of-memory). |
+| **MiB, GiB** | Units of memory and disk size: 1 GiB is 1,024 MiB. Bandwidth and backup storage use GB, a little smaller. |
+| **Migration** | A script that creates or changes a database's tables, often run by an app when it starts. See [Connect an app](/databases/connect-an-app). |
+
+## N
+
+| Word | Meaning |
+| --- | --- |
+| **Needs attention** | The list on **Home** of what needs you, such as a failed deployment or a server that stopped reporting, often with a one-click fix. |
+
+## O
+
+| Word | Meaning |
+| --- | --- |
+| **Operating system** | The base software of a server. LiveHQ runs on Ubuntu 22.04, 24.04 or 26.04, or Debian 12 or 13. See [What server you need](/servers/requirements). |
 | **OriginLink** | The console's name for the connection between your server and LiveHQ's edge: the **tunnel**. |
-| **Passkey** | A way to sign in with your device's fingerprint, face or PIN instead of a password. |
+
+## P
+
+| Word | Meaning |
+| --- | --- |
+| **Passkey** | A second proof for **two-factor sign-in** that uses your device's fingerprint, face or PIN, or a security key, instead of a typed code. |
 | **Plan** | Free, Pro or Teams (coming soon). It sets how many servers, apps, databases and how much bandwidth a workspace has. |
 | **Port** | A numbered door through which a program accepts connections. Your app listens on one; LiveHQ tells it which through the `PORT` variable. |
+| **PostgreSQL** | A database that stores data in tables and answers SQL. LiveHQ runs it for you. See [Create a PostgreSQL database](/databases/create-postgresql). |
+| **Private network** | Encrypted links between your own servers, so an app on one server can reach a database on another. See [How the private network works](/network/overview). |
 | **Private SSH** | Reaching your server's SSH through LiveHQ, with your own keys, while port 22 is closed to the internet. |
 | **Private URL / public URL** | A database's two **connection URLs**: one for your apps, one for the outside. |
+
+## R
+
+| Word | Meaning |
+| --- | --- |
+| **Recovery code** | One of the single-use codes you save when you turn on **two-factor sign-in**. Each one lets you in once if you lose your phone. |
 | **Redeploy** | Deploy an app again from its branch's newest commit. |
+| **Redis** | A fast in-memory store for caches, sessions and queues. LiveHQ runs it for you. See [Create a Redis database](/databases/create-redis). |
 | **Release** | The running result of a successful deployment. |
 | **Replica** | The console's word for a copy of an app on another server. |
 | **Repository** | A project on GitHub. |
+| **Restore** | Putting a database back to the moment of one of its backups. See [Restore a database](/databases/restore). |
+| **Role** | What a person may do in a workspace: **Owner**, **Admin**, **Developer** or **Viewer**. See [Invite people and set roles](/account/members-and-roles). |
 | **Rollback** | Going back to the previous **release**. |
 | **Rollout** | A deployment of an app that runs on several servers: one server at a time, stopping at the first failure. |
 | **Root** | A Linux server's main account, which may do anything on it. |
+
+## S
+
+| Word | Meaning |
+| --- | --- |
 | **Sealed** | Encrypted in your browser for your server's key. LiveHQ stores sealed variables and cannot read them. |
 | **Server** | A Linux computer you rent from a hosting company, always on and connected to the internet. Hosting companies also call it a VPS, a Droplet or an instance. |
+| **Sidebar** | The column on the left of the console with **Home**, your servers and the rest. On a phone it opens from the menu button at the top left. |
 | **Spend limit** | The most a workspace may spend in a period on bandwidth or backup storage beyond its plan. \$0 unless the owner raises it. |
 | **SSH** | The standard way to open a terminal on a remote server. |
 | **Step-up** | Being asked for your second factor again before a risky action, such as removing a server. |
 | **Studio** | The console's built-in browser for a database's data. |
+| **Support request** | A question or feedback you send from the console's **Support** page. LiveHQ answers in the request's thread and by email. See [Get help](/help/support). |
+| **Swap** | Disk space that stands in for memory, slowly. On a small server LiveHQ adds a swap file that only builds use. See [How memory is shared](/servers/memory). |
+
+## T
+
+| Word | Meaning |
+| --- | --- |
 | **Terminal** | A window in which you type commands. Your computer has one. |
 | **Tunnel** | The encrypted connection your server opens outward to LiveHQ's edge. Visitors' requests travel through it. |
-| **Two-factor sign-in** | Signing in with your password and a second proof, such as a code from an authenticator app. |
+| **Two-factor sign-in** | Signing in with Google or GitHub and a second proof, such as a code from an authenticator app or a passkey. |
+
+## V
+
+| Word | Meaning |
+| --- | --- |
 | **Variables** | Named values your app reads when it builds or runs, such as `DATABASE_URL`. |
+| **VPS** | "Virtual private server": what most hosting companies call the **server** you rent. |
+
+## W
+
+| Word | Meaning |
+| --- | --- |
 | **Workspace** | The place that holds your servers, apps, databases, people and plan. |
 
 ## Related
 
+- [Before you start](/start/before-you-start)
 - [How LiveHQ works](/start/how-livehq-works)
+- [Console tour](/start/console-tour)
 - [For AI agents: status words](/agents/status-words)

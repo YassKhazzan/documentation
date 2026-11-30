@@ -14,7 +14,7 @@ A person rents a Linux server, pastes one install line into it, and enters a sin
 
 | Object | Belongs to | Key facts |
 | --- | --- | --- |
-| **Account** | A person | Signs in with a password, a passkey, or Google or GitHub where offered. Two-factor sign-in is optional unless a workspace requires it. |
+| **Account** | A person | Signs in with Google or GitHub; LiveHQ has no passwords. Two-factor sign-in (authenticator app or passkey) is optional unless a workspace requires it. |
 | **Workspace** | One Owner | Holds servers, apps, databases, people, the plan and the bill. A person can belong to several workspaces. |
 | **Server** | A workspace | A rented Linux server with the LiveHQ agent. Ubuntu 22.04, 24.04 or 26.04, or Debian 12 or 13; Intel/AMD or ARM. |
 | **App** | A workspace; runs on a server | Built from one GitHub repository and one branch. Kind is **web app** (has an address) or **background service** (no address). The kind cannot be changed after creation. |

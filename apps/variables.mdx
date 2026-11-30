@@ -7,15 +7,15 @@ Variables are the settings and keys your app reads from its environment: a datab
 
 Owners, admins and developers can change variables. Viewers see the names and scopes and cannot change anything. Nobody sees a saved value.
 
-<Frame caption="The Variables tab of an app.">
-  <img src="/images/console/app-variables.webp" alt="The Variables tab: eight variables with hidden values, each marked Runtime, Build or Build & runtime, with Replace and delete on every row and the buttons Import .env and Add variable." />
-</Frame>
-
 ## Add a variable
 
 <Steps>
   <Step title="Open the form">
     Open the app, then **Variables**. Press **Add variable**.
+
+    <Frame caption="The Variables tab, with Add variable outlined.">
+      <img src="/images/console/apps/variables-tab.webp" alt="The Variables tab of the app storefront, titled Environment variables with a count of 5: Encrypted and versioned. Values are write-only: once saved they are never shown again. The buttons read Connect a database, Import .env and Add variable; Add variable is outlined. The table lists DATABASE_URL, REDIS_URL and SESSION_SECRET as Runtime, NEXT_PUBLIC_SITE_URL as Build and runtime and SENTRY_AUTH_TOKEN as Build, each value hidden as dots, with Replace and a bin on every row. Below the table: Sealed for prod-eu-1, runs here." />
+    </Frame>
   </Step>
   <Step title="Type the name and the value">
     Fill in **Name**, for example `DATABASE_URL`, and **Value**. The eye button shows what you typed. Names are case-sensitive.
@@ -25,9 +25,21 @@ Owners, admins and developers can change variables. Viewers see the names and sc
   </Step>
   <Step title="Save">
     Press **Save variable**. Your browser encrypts the value before it leaves the page. See [How LiveHQ protects variables](/apps/sealed-variables).
+
+    <Frame caption="The Add a variable form: Available during (1), then Save variable (2).">
+      <img src="/images/console/apps/variables-add-form.webp" alt="The Add a variable form on the Variables tab: Names are case-sensitive. The value is encrypted in your browser for this server; LiveHQ cannot read it. Name reads STRIPE_SECRET_KEY and Value is hidden as dots, with an eye button. The Available during choice, set to Runtime, with Build and Build and runtime beside it, is outlined with badge 1. The Save variable button is outlined with badge 2, beside Cancel." />
+    </Frame>
   </Step>
   <Step title="Apply it to the running app">
     The tab now shows **Saved changes aren't live yet**: the running release still uses the previous variables. Press **Review and redeploy**, then **Apply and redeploy**. An app that has no running release yet shows no such notice: its saved variables are included in the first deployment.
+
+    <Frame caption="After saving: Saved changes aren't live yet, with Review and redeploy outlined.">
+      <img src="/images/console/apps/variables-saved-pending.webp" alt="The Variables tab after a save. A green notice reads STRIPE_SECRET_KEY saved. Below it a banner reads Saved changes aren't live yet. The running release still uses the previous variables. Its Review and redeploy button is outlined. The count beside Environment variables is now 6." />
+    </Frame>
+
+    <Frame caption="The Apply and redeploy dialog for saved variables.">
+      <img src="/images/console/apps/variables-apply-dialog.webp" alt="The Apply and redeploy dialog over the Variables tab. It reads: LiveHQ deploys the current release's exact source revision with these settings. The running release keeps serving until the new one passes its health checks. The change list reads Use the saved variables (version 7). A closed Release options row reads 120s startup allowance, automatic rollback off. The Apply and redeploy button is outlined." />
+    </Frame>
   </Step>
 </Steps>
 
@@ -58,6 +70,16 @@ RUN --mount=type=secret,id=SENTRY_AUTH_TOKEN \
 - **Connect a database.** This button gives the app its own user on one of your databases, saves that user's connection URL as a variable for you (`DATABASE_URL` or `REDIS_URL` unless you choose another name) and deploys the app. Removing that variable here does not end the connection: use **Disconnect** for that. See [Connect an app to a database](/databases/connect-an-app).
 
 Every change needs the **Review and redeploy** step to reach the running app.
+
+<Frame caption="The Import variables dialog, with its Import button outlined.">
+  <img src="/images/console/apps/variables-import.webp" alt="The Import variables dialog. Pasted .env contents hold a comment line and four lines: MAILER_API_KEY, STRIPE_SECRET_KEY in quotes, FEATURE_NEW_CHECKOUT after export, and REDIS_URL, all with obviously fake values. Available during is set to Runtime. A summary reads 4 variables ready, 1 replace saved values, and lists the four names, REDIS_URL marked replaces. The Import 4 variables button is outlined." />
+</Frame>
+
+On a phone the table becomes a list: each variable shows its name and scope above its hidden value.
+
+<Frame caption="The Variables tab on a phone.">
+  <img className="phone-shot" src="/images/console/apps/variables-phone.webp" alt="The Variables tab of storefront on a phone. The buttons Connect a database, Import .env and Add variable wrap onto two lines; Add variable is outlined. Each variable is a block with its name, its scope such as Runtime or Build, its hidden value, Replace and a bin." />
+</Frame>
 
 ## Values are write-only
 

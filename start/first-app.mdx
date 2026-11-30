@@ -16,13 +16,17 @@ Your server is connected: the console's guide showed "is connected." at the end 
   <Step title="Say whether you have a project on GitHub">
     The guide asks **Do you have a project on GitHub?**
 
+    <Frame caption="Part 1 of the guide's step 4: Yes, I have one or Not yet.">
+      <img src="/images/console/start/guide-app-question.webp" alt="The guide's page Put your first app online., step 4 of 4. Steps 1 to 3 are checked in the left column. Part 1, Do you have a project on GitHub?, has two outlined buttons: Yes, I have one and Not yet." />
+    </Frame>
+
     If you have one, press **Yes, I have one** and go to the next step.
 
     If not, press **Not yet** and make a one-page website in two minutes. It is enough to see everything work, and you can replace it with a real project later. GitHub calls a project a repository.
 
     1. Open [github.com/new](https://github.com/new). If it asks you to create a free account first, do that, then open the page again.
     2. In **Repository name** type `my-first-site`. Switch on the option that adds a **README**, so the project is not empty. Press **Create repository**.
-    3. On the page that opens, press **Add file**, then **Create new file**.
+    3. On the page that opens, press **Add file**, then **Create new file**. If the page is titled **Quick setup** instead, use its **creating a new file** link.
     4. In the file name box at the top type `index.html`. Paste the page below into the large empty area.
     5. Press **Commit changes...**, then **Commit changes** again in the box that opens. That saves the file.
 
@@ -56,31 +60,69 @@ Your server is connected: the console's guide showed "is connected." at the end 
       </body>
     </html>
     ```
+
+    The guide shows these five steps under **Not yet**, and the page itself with a **Copy the page** button.
+
+    <Frame caption="After Not yet: the guide's five steps for a one-page website.">
+      <img src="/images/console/start/guide-app-first-page.webp" alt="The guide's part 1 with Not yet chosen and outlined. Below it: No problem. Make a one-page website in two minutes, then five numbered steps: open github.com/new, type my-first-site in Repository name and add a README, Add file then Create new file, type index.html and paste the page, and Commit changes. Under them, the start of the page's code: doctype html, html lang en, head." />
+    </Frame>
   </Step>
   <Step title="Let LiveHQ see that project">
-    Once you have answered, the guide shows **Connect GitHub**. Press it. GitHub asks which repositories LiveHQ may read:
+    Once you have answered, the guide shows **Connect GitHub**. Press it.
+
+    <Frame caption="Part 2 of the guide's step 4, with Connect GitHub outlined.">
+      <img src="/images/console/start/guide-app-connect-github.webp" alt="The guide's part 2, Let LiveHQ see that project. It says GitHub asks which repositories LiveHQ may read: choose Only select repositories, open Select repositories, pick your project, then press the green Install button. The Connect GitHub button is outlined. Above it, part 1 shows Yes, I have one chosen." />
+    </Frame>
+
+    GitHub asks which repositories LiveHQ may read:
 
     1. Choose **Only select repositories**.
     2. Open **Select repositories** and pick your project.
     3. Press the green **Install** button. It may read **Install & Authorize**.
 
-    You come back to the console by yourself. LiveHQ sees only the repositories you shared with it.
+    GitHub then brings you back to the guide by itself, in the same browser tab. LiveHQ sees only the repositories you shared with it. The guide then reads "GitHub is connected as", your GitHub name, and how many repositories you shared.
 
     Connecting GitHub is for the workspace's owner and admins.
   </Step>
   <Step title="Deploy it">
-    Press **Go to the Deploy page**. A project is already chosen under **Source**: check that it is yours, or pick yours in its list.
+    Press **Go to the Deploy page** in the guide's part 3.
+
+    <Frame caption="Part 3 of the guide's step 4 once GitHub is connected: Go to the Deploy page.">
+      <img src="/images/console/start/guide-app-deploy.webp" alt="The guide's part 2, Let LiveHQ see that project, is checked and reads GitHub is connected as acme, with 1 repository shared. Part 3, Deploy it, explains the Source, the Deploy application button and the Private or Public choice. Its Go to the Deploy page button is outlined." />
+    </Frame>
+
+    On the Deploy page, a project is already chosen under **Source**: check that it is yours, or pick yours in its list. Your server is already chosen too. Leave **Web app** chosen and the rest as it is. **Deploy when I push** starts off: you put a new version online with **Redeploy**, or switch it on later.
+
+    <Frame caption="The Deploy page: the project under Source, and Deploy application in the summary.">
+      <img src="/images/console/start/deploy-first-app.webp" alt="The Deploy from GitHub page. Under Source, Web app is chosen, and the repository list showing my-first-site, acme, main is marked 1. Below are Branch, tag or commit (main) and App name (my-first-site). On the right, a summary for my-first-site lists Server my-first-server, Resources 512 MiB and 1 CPU, Build Automatic, Variables None, Access Private, three green checks, and the Deploy application button, marked 2." />
+    </Frame>
 
     One choice on that page is yours. Under **Access & build**, **Private** is preselected: only you can open the app, after signing in with LiveHQ. Choose **Public** if anyone with the link should be able to open it. You can change it later, on the app's page, where the same two choices are named **Only me** and **Anyone with the link**.
+
+    <Frame caption="Lower on the Deploy page: Access & build, with Private and Public.">
+      <img src="/images/console/start/deploy-first-app-access.webp" alt="The Access & build section of the Deploy page. Two outlined choices: Private, Only you, after signing in with LiveHQ, which is selected, and Public, Anyone with the link can open it. Below them, a closed Build and health settings row. On the right, the summary with Access Private and the Deploy application button." />
+    </Frame>
 
     Press **Deploy application**. On a narrow window the button reads **Deploy**. LiveHQ fills in the rest.
   </Step>
   <Step title="Watch it go live">
     The console opens the app's page. LiveHQ builds the project on your server: the first build takes a few minutes, and you can watch it happen there.
 
+    Look for **Live** under the app's name, beside **Copy URL**. The green **Live** at the top right of every page only means the console is receiving fresh data; it is not your app's status. While the app builds, its **Deployments** tab shows each step.
+
     When the app reads **Live**, press **Open app**. Its address looks like `my-first-site.livehq.app`.
 
     A strip named **Setup guide** on that page leads back to the guide: **Back to the guide** while the app is building, **See what's next** once it is live.
+
+    <Frame caption="The app's page once it is live: Open app, and the Setup guide strip's See what's next.">
+      <img src="/images/console/start/first-app-live.webp" alt="The page of the app my-first-site, at my-first-site.livehq.app, with the status Live. The Open app button at the top right is marked 1. The Overview tab says Your app is live, with CPU, memory and network charts, and Push deployments reads Off. At the bottom, a strip named Setup guide reads Your first app is live. with a See what's next button, marked 2." />
+    </Frame>
+
+    **See what's next** opens the guide's last page, **Your app is live.**, with the address and an **Open it** button. If the app is private, it also says how to share it.
+
+    <Frame caption="The guide's last page: your app is live.">
+      <img src="/images/console/start/guide-live.webp" alt="The guide's page Your app is live. with all four steps checked. A green card shows my-first-site and its address my-first-site.livehq.app, with an outlined Open it button. A note says It is private for now: only you can open it, after signing in with LiveHQ, and how to share it under Settings and access. Below, What you can do next." />
+    </Frame>
   </Step>
 </Steps>
 
@@ -98,9 +140,13 @@ More choices are on [App access](/apps/access).
 | What you see | What to do |
 | --- | --- |
 | Your project is not in the list under **Source** | LiveHQ sees only what you shared. Open **GitHub** in the console, press **Manage repository access**, add the project on GitHub's page, then press **Sync repositories** in the console. |
-| "Your app didn't start yet." | Nothing is broken on your server. The app's page says why, in plain words, and has a button to deploy it again. See [A build failed](/help/build-failed) and [An app won't start](/help/app-wont-start). |
+| "Your app didn't start yet." | Nothing is broken on your server. Press **See why**: the app's page says why, in plain words, and has a button to deploy it again. See [A build failed](/help/build-failed) and [An app won't start](/help/app-wont-start). |
 | GitHub says the app is private or cannot be installed | Write to [support@livehq.dev](mailto:support@livehq.dev) with a copy of GitHub's message. |
 | Viewers can't deploy | Ask the workspace's owner for another role. See [People and roles](/account/members-and-roles). |
+
+<Frame caption="What you'll see in the guide when the first deployment did not start: See why.">
+  <img src="/images/console/start/guide-done-failed.webp" alt="The guide's last page titled Your app didn't start yet. It says Nothing is broken on your server. LiveHQ kept the reason, in plain words, on the app's page, with what to change. A card shows my-first-site, The last deployment didn't finish, with an outlined See why button. In the sidebar, Home has a red 1." />
+</Frame>
 
 ## Which kinds of project work
 
@@ -116,7 +162,7 @@ Websites and web apps: a plain web page (one `index.html` file), Next.js, React,
     PostgreSQL or Redis next to your app.
   </Card>
   <Card title="Use your own domain" icon="globe" href="/apps/custom-domains">
-    Put the app at an address like `www.example.com`. Needs Pro or Teams.
+    Put the app at an address like `www.example.com`. Needs Pro (Teams is coming soon).
   </Card>
   <Card title="Protect your account" icon="shield-halved" href="/account/two-factor">
     Turn on two-factor sign-in. It takes a minute.

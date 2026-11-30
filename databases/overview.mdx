@@ -16,10 +16,16 @@ A LiveHQ database is PostgreSQL 17 or Redis 8 running on a server you rent, besi
 
 Open **Databases** in the sidebar. Each card shows the database's name, engine and version, its server, its status, how much storage (PostgreSQL) or memory (Redis) it uses, and **Backed up** with a time or **No backup yet**. **Create database** is at the top of the page.
 
+<Frame caption="The Databases page, with Databases in the sidebar outlined.">
+  <img src="/images/console/databases/list.webp" alt="The Databases page of the workspace Acme Studio, with Databases in the sidebar outlined. Two cards: shop-db, PostgreSQL 17.6 on prod-eu-1, Ready, Storage 1.4 GiB of 10 GiB, Backed up 3h ago; and cache, Redis 8.10.3 on prod-eu-1, Ready, Memory 38 MiB of 256 MiB, Backed up 5h ago. The Create database button is at the top right." />
+</Frame>
+
+Click a card to open the database. Its page opens in a panel over its server's **Canvas**.
+
 ## The tabs of a database page
 
-<Frame caption="The Overview tab of a PostgreSQL database.">
-  <img src="/images/console/database-overview.webp" alt="The page of the PostgreSQL database shop-db on the server prod-eu-1. Tabs: Overview, Studio, Users, Connections, Backups, Settings. Overview shows Status Ready with Health healthy, Storage 1.4 GiB of a 10 GiB budget, Latest backup 3 hours ago, Engine PostgreSQL 17.6, three shortcuts (Open Studio, Connect, Backups & restore), a Lifecycle card with a Stop database button, and Recent operations." />
+<Frame caption="The Overview tab of shop-db, with the row of tabs outlined.">
+  <img src="/images/console/databases/overview-postgresql.webp" alt="The page of the PostgreSQL database shop-db on the server prod-eu-1, in a panel over the server's canvas. The row of tabs Overview, Studio, Users, Connections, Backups and Settings is outlined. Overview shows Status Ready with Health healthy, Storage 1.4 GiB of a 10 GiB budget, CPU and memory 0.5 CPU with 512 MB memory, 100 connections and the default size, Latest backup 3h ago, Engine PostgreSQL 17.6, the shortcuts Open Studio, Connect and Backups & restore, and the Lifecycle card with a Stop database button." />
 </Frame>
 
 | Tab | What you do there | Read |
@@ -30,6 +36,14 @@ Open **Databases** in the sidebar. Each card shows the database's name, engine a
 | **Connections** | Connect an app, show the private and public URLs, limit who can connect. | [Connect an app](/databases/connect-an-app), [Get a connection URL](/databases/connection-urls) |
 | **Backups** | Set a schedule, back up now, download, restore. | [Back up a database](/databases/backups), [Restore a database](/databases/restore) |
 | **Settings** | Change the size, the name, the storage budget or the Redis memory rule. Delete the database. | [CPU, memory and connection limits](/databases/sizes-and-limits) |
+
+The three shortcuts on **Overview** open a tab: **Open Studio** opens **Studio**, **Connect** opens **Connections**, and **Backups & restore** opens **Backups**.
+
+On a phone, the row of tabs scrolls sideways: swipe it to reach **Backups** and **Settings**.
+
+<Frame caption="On a phone, the tabs of a database scroll sideways.">
+  <img className="phone-shot" src="/images/console/databases/phone-database.webp" alt="The database shop-db on a phone. The row of tabs Overview, Studio, Users, Connections and Backups is outlined; it is cut at the right edge and scrolls sideways to reach Settings. Below it, the Status, Storage, CPU and memory and Latest backup tiles are stacked." />
+</Frame>
 
 ## Status words
 

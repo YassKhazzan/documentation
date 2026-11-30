@@ -7,10 +7,14 @@ Every app carries one status word. This page lists each word, the sentence the c
 
 ## Where you see it
 
-- **The pill** beside the app's name: in **Applications**, on a server's **Canvas** and at the top of the app's page.
+- **The pill** beside the app's name in **Applications** and on a server's **Canvas**, and under the name at the top of the app's page.
 - **The banner** at the top of the app's **Overview**: a heading, then one sentence that gives the reason.
 - **A small line** under that sentence, such as `Desired: running · Agent: healthy`. It is explained [below](#the-desired-and-agent-line).
 - **A deployment badge** with a spinner while a deployment is on its way, such as "Building application · 42s". It sits beside the pill. During a first deployment it stands in for the pill.
+
+<Frame caption="An app's Overview: the Live pill under its name, and the banner outlined.">
+  <img src="/images/console/apps/status-live.webp" alt="The Overview of the app storefront. Under the name, a green Live pill sits beside Copy URL. The outlined banner reads Your app is live., then Your server reports it healthy, and LiveHQ's edge is connected to it., then the small line Desired: running · Agent: healthy." />
+</Frame>
 
 ## Statuses of a web app
 
@@ -31,6 +35,10 @@ Two red banners replace the heading when the server reports why a release is not
 
 - "Your app ran out of memory." See [Out of memory](/help/out-of-memory).
 - "Your app keeps stopping." LiveHQ paused its restarts after 5 in 10 minutes. See [Why LiveHQ restarted an app](/apps/restarts).
+
+<Frame caption="What you'll see when the app ran out of memory.">
+  <img src="/images/console/apps/status-out-of-memory.webp" alt="The Overview of storefront with the Unavailable pill. The outlined red banner reads Your app ran out of memory., then the server's sentence: Out of memory: the system stopped it, at its 512 MiB limit or because the server itself ran out. LiveHQ paused restarts after 5 attempts in 10 minutes. The small line reads Desired: running · Agent: crash_loop. Below are the buttons Raise memory limit and View logs." />
+</Frame>
 
 A deployment that has to wait before it starts says what it waits for on its badge: **Waiting for disk space**, **Queued behind another build**, **Preparing the server**, **Waiting for the server’s clock** or **Waiting for capacity**. During a first deployment the banner adds the server's own sentence. See [Follow a deployment](/apps/deployments).
 
@@ -88,6 +96,10 @@ A server that stops reporting altogether reads **Offline** itself. See [A server
 ## Statuses of a background service
 
 A [background service](/apps/background-services) has no address, so it is never **Live**. Its healthy word is **Running**, shown in green.
+
+<Frame caption="A background service's Overview reading Running.">
+  <img src="/images/console/apps/service-running.webp" alt="The Overview of the background service mailer, described under its name as Background service · no public address, with a green Running pill. The outlined banner reads Running., then Health command passed 12 s ago." />
+</Frame>
 
 | Status | The banner says | What it means |
 | --- | --- | --- |

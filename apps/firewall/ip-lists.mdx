@@ -17,10 +17,18 @@ Owners, admins and developers can do this.
 
 <Steps>
   <Step title="Open the list">
-    Open the app, then **Firewall**. In **IP lists**, choose **Blocked** or **Trusted**.
+    Open the app, then **Firewall**. In **IP lists**, choose **Blocked** or **Trusted**. Each choice shows how many entries it has.
+
+    <Frame caption="IP lists, with the Blocked and Trusted choice outlined.">
+      <img src="/images/console/firewall/ip-lists.webp" alt="The IP lists section of the Firewall tab. At the top right, the choice Blocked (3) and Trusted (1) is outlined, with Blocked chosen. Below, the form with IP address or range, Note, For and Block, then three blocked entries with their notes and times left." />
+    </Frame>
   </Step>
   <Step title="Enter the address">
     Under **IP address or range**, type one address, such as `198.51.100.7`, or a range in CIDR form, such as `203.0.113.0/24`. You can paste several, one per line. Text after an address becomes its note.
+
+    <Frame caption="1 the address, 2 the Block button.">
+      <img src="/images/console/firewall/ip-lists-add.webp" alt="The IP lists form on Blocked. Marked 1, the field IP address or range holds 198.51.100.23. The Note field holds Password guessing and For is set to 24 hours. Marked 2, the Block button." />
+    </Frame>
   </Step>
   <Step title="Add a note and a duration">
     Fill in **Note** so you know later why the entry exists. For a block, choose **For**: 1 hour, 24 hours, 7 days or Always. The time starts when you publish.
@@ -40,6 +48,16 @@ Trust only addresses you control, such as your office or your own servers. A tru
 
 A home or a server usually has a whole IPv6 network (a /64) and can switch to any address in it. When you type a single IPv6 address, the console suggests the /64 and offers **Use the /64 network**. Blocking one address of the network rarely holds.
 
+<Frame caption="A single IPv6 address typed for blocking: Use the /64 network is outlined.">
+  <img src="/images/console/firewall/ip-lists-ipv6.webp" alt="The IP lists form with the IPv6 address 2001:db8:85a3::8a2e:370:7334 typed. A yellow notice says it is one IPv6 address, that its owner usually has the whole 2001:db8:85a3::/64 network, and to block the /64 instead. The button Use the /64 network is outlined." />
+</Frame>
+
+On a phone, the form stacks: the address on top, then **Note** and **For** side by side, then the button.
+
+<Frame caption="IP lists on a phone.">
+  <img className="phone-shot" src="/images/console/firewall/phone-ip-lists.webp" alt="The IP lists section on a phone: the choice Blocked (3) and Trusted (1) across the width, the field IP address or range, Note and For side by side, a wide Block button, then the blocked entries, each with its note and time left on its own lines." />
+</Frame>
+
 ## Act straight from traffic
 
 You do not need to copy addresses by hand. These quick actions publish at once, after a confirmation, and leave your draft alone.
@@ -51,10 +69,18 @@ You do not need to copy addresses by hand. These quick actions publish at once, 
 | **Top matched**, grouped by **IPs**, the menu on a row | **Block for 1 hour**, **Block for 24 hours**, **Block always**, **Trust this IP** | The same, with your choice of time |
 | **Top matched**, grouped by **Countries**, the menu on a row | **Block** and the country's name | Adds the country to your "Block countries" rule, or creates that rule |
 
+<Frame caption="An opened event: 1 Block IP for 24 hours, 2 Trust IP.">
+  <img src="/images/console/firewall/event-opened.webp" alt="Recent events with the newest event opened: a blocked GET /search from 192.0.2.150 in Vietnam, with its time, the address storefront.livehq.app/search, the user agent curl/8.4.0, the cause Attack signatures and What matched SQL injection, union-select. Marked 1, the button Block IP for 24 hours; marked 2, the button Trust IP." />
+</Frame>
+
+<Frame caption="Top matched, grouped by IPs, with the menu of the first row open.">
+  <img src="/images/console/firewall/top-matched-menu.webp" alt="Top matched grouped by IPs, with eight addresses and their counts. The menu of the first row, 198.51.100.23, is open and outlined: Block for 1 hour, Block for 24 hours, Block always, and Trust this IP." />
+</Frame>
+
 The confirmation button reads **Block and publish** or **Trust and publish**. For an IPv6 visitor the dialog lets you choose between the network and the one address. A quick block never shortens a longer block that is already in place.
 
-<Frame caption="Top matched and an opened event with its two quick actions.">
-  <img src="/images/console/firewall-events.webp" alt="The Top matched list grouped by IPs, and below it Recent events with one blocked request opened to show its time, address, visitor, user agent, cause and the buttons Block IP for 24 hours and Trust IP." />
+<Frame caption="The confirmation of a quick block, with Block and publish outlined.">
+  <img src="/images/console/firewall/quick-block-dialog.webp" alt="The dialog Block 192.0.2.150 for 24 hours? It says every request from 192.0.2.150 gets 403 before any rule runs, for 24 hours, that you can lift it any time under IP lists, and that this publishes now. The buttons are Cancel and Block and publish, which is outlined." />
 </Frame>
 
 ## Shared lists for the whole workspace
@@ -65,10 +91,24 @@ Owners and admins create and change shared lists. Other members can view them.
 
 <Steps>
   <Step title="Create the list">
-    In the **Firewall** tab of any app, go to **Shared lists** and press **New list**. Give it a **Name**, an optional description, and its addresses, each with a note if you like. Press **Create list**.
+    In the **Firewall** tab of any app, go to **Shared lists** and press **New list**.
+
+    <Frame caption="Shared lists, with New list outlined.">
+      <img src="/images/console/firewall/shared-lists.webp" alt="The Shared lists section with the button New list outlined, and four lists: Offices, 3 entries, used by storefront and api; Known scrapers, 42 entries, used by docs-site; Partners, 8 entries, used by api; Security audit, 2 entries, not used by any app. Each has an Edit button." />
+    </Frame>
+
+    Give it a **Name** and, if you like, a **Description (optional)**. Type its addresses under **IP address or range**, each with a note if you like, and press **Add**. Then press **Create list**.
+
+    <Frame caption="A new shared list with two addresses, and Create list outlined.">
+      <img src="/images/console/firewall/shared-list-new.webp" alt="The dialog New shared list: Name Agencies, Description Partner agencies that may open the admin pages, then Addresses with the form IP address or range, Note and Add, the line Added 2 entries, and the entries 203.0.113.50 Design agency and 198.51.100.32/28 Translation agency, 16 addresses. The button Create list is outlined." />
+    </Frame>
   </Step>
   <Step title="Use it in a rule">
     Add or edit a rule. Add a **Visitor IP** condition and choose **is in workspace list** or **is not in workspace list**, then pick the list. The **Lock a path to a list** template builds such a rule for `/admin`.
+
+    <Frame caption="A Visitor IP condition on a workspace list, outlined.">
+      <img src="/images/console/firewall/rule-editor-list-condition.webp" alt="The dialog Add rule for a rule named Admin for agencies only. The condition, outlined, reads Visitor IP, is in workspace list, with a list to pick labelled Choose a workspace list and the hint Changing the list updates every rule that uses it, in every app, within seconds." />
+    </Frame>
   </Step>
   <Step title="Publish the rule">
     Press **Review and publish**, then **Publish**.
@@ -79,8 +119,8 @@ Shared lists are saved as soon as you press **Create list** or **Save list**. Th
 
 A list that a published rule uses cannot be deleted. The console names the apps: remove the list from those rules and publish. Then open the list with **Edit**, press **Delete**, and confirm with **Delete list**.
 
-<Frame caption="Shared lists, with the apps that use each one.">
-  <img src="/images/console/firewall-shared-lists.webp" alt="The Shared lists section with four lists, each showing its number of entries, the apps that use it and an Edit button, followed by the Export, import and copy section and the start of History." />
+<Frame caption="What you'll see when apps still use the list: Delete list is greyed out.">
+  <img src="/images/console/firewall/shared-list-in-use.webp" alt="The dialog Delete Known scrapers? with an outlined yellow notice: Known scrapers is used by rules in docs-site. Remove it from those rules and publish, then delete the list. The buttons are Back and Delete list, which is greyed out." />
 </Frame>
 
 ## Lists LiveHQ keeps for you
@@ -109,6 +149,10 @@ You do not need to collect the addresses of well-known networks. In a rule, the 
 | You blocked yourself | Your own address is on **Blocked**, or in a blocked country or range. | Open the console and remove the entry, then publish. Your app's firewall never applies to the console itself. |
 | A list cannot be deleted | A published rule in some app uses it. | Remove it from those rules, publish, then delete. |
 | **New list** is missing | You are a developer or a viewer. | Ask an owner or an admin. |
+
+<Frame caption="What you'll see for a range written as two addresses.">
+  <img src="/images/console/firewall/ip-lists-invalid.webp" alt="The IP lists form with 198.51.100.1 - 198.51.100.9 typed in a field outlined in red, and below it the outlined message: 198.51.100.1 - 198.51.100.9 is a range between two addresses. Write ranges in CIDR form, like 203.0.113.0/24." />
+</Frame>
 
 ## Related
 

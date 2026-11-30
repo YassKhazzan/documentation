@@ -6,14 +6,26 @@ description: "What each app's firewall checks and in which order, the parts of t
 
 Every app has its own firewall. It runs at LiveHQ's edge, so a request it refuses never reaches your server. You set it in the app's **Firewall** tab. A [background service](/apps/background-services) has no firewall, because nothing on the internet can reach it.
 
+To open the tab, open the app, then press **Firewall** in the row of tabs under the app's name. The expand button (two arrows) at the top right of the app's panel makes the panel as wide as the page, which is how most screenshots in these pages show it.
+
+<Frame caption="An app's panel, with the Firewall tab outlined.">
+  <img src="/images/console/firewall/open-firewall-tab.webp" alt="The panel of the app storefront in the console, over the canvas of the server prod-eu-1. In the row of tabs under the app's name, Firewall is outlined. Below it, the firewall's status card reads Protected and Your app is protected." />
+</Frame>
+
+On a phone the row of tabs scrolls sideways. Swipe it to the left to reach **Firewall**.
+
+<Frame caption="On a phone, swipe the tabs to reach Firewall.">
+  <img className="phone-shot" src="/images/console/firewall/phone-open-firewall-tab.webp" alt="The app storefront on a phone. The row of tabs is scrolled so that Bandwidth, Firewall, Logs and Run show, and Firewall is outlined. Below it, the status card reads Protected." />
+</Frame>
+
 Three things to know first:
 
 - **It costs nothing.** Every feature is on every plan. Plans differ only in how many rules and list entries you may keep.
 - **Refused traffic is free.** Requests the firewall blocks, limits, challenges or redirects do not count toward your [bandwidth](/apps/bandwidth).
 - **Nothing is on until you choose it.** A new app has no rules, no flood guard and no managed protection. The tab then shows the status **Defaults**. Apart from a very high ceiling on simultaneous requests per app, LiveHQ sets no limit on your visitors by itself.
 
-<Frame caption="The top of the Firewall tab on a phone, while automatic attack mode is on.">
-  <img src="/images/console/firewall-phone.webp" alt="The Firewall tab on a phone: a banner saying automatic attack mode is on, the status Under attack, the Attack mode switch with a How it works link, and three numbers for requests, blocked and challenged in the last 24 hours." />
+<Frame caption="A firewall that was never published shows the status Defaults.">
+  <img src="/images/console/firewall/status-defaults.webp" alt="The status card of the Firewall tab with the status Defaults outlined, the heading LiveHQ's defaults apply, the line Flood guard off, 0 rules, 0 blocked IPs, and the note Never published. Below it, Traffic says Your firewall is on. Nothing was blocked in the last 24 hours." />
 </Frame>
 
 ## The order of the checks
@@ -62,25 +74,41 @@ Nothing is refused silently. A refused visitor sees a LiveHQ page that names the
 | **Attack mode on** | You turned attack mode on. Every visitor passes a browser check. |
 | **Under attack** | Automatic attack mode turned itself on after a jump in traffic. |
 
+<Frame caption="The top of the Firewall tab on a phone, while automatic attack mode is on.">
+  <img className="phone-shot" src="/images/console/firewall/phone-under-attack.webp" alt="The Firewall tab on a phone: a banner that starts Under attack, automatic attack mode is on, then the status Under attack with the heading Every visitor passes a browser check, the line Flood guard off, 8 rules, 3 blocked IPs, the Attack mode switch with a How it works link, and three numbers for requests, blocked and challenged in the last 24 hours." />
+</Frame>
+
 ## Draft and Publish
 
 Changes to rules, protections and IP lists do not apply as you make them. They collect in a draft.
 
 <Steps>
   <Step title="Edit">
-    Add, change or remove rules, protections and list entries. A bar at the bottom counts them: "3 unpublished changes".
+    Add, change or remove rules, protections and list entries. A bar at the bottom counts them: "2 unpublished changes".
   </Step>
   <Step title="Review">
-    Press **Review and publish**. A dialog lists each change in plain words and names anything that must be fixed first.
+    Press **Review and publish** in that bar. A dialog lists each change in plain words and names anything that must be fixed first.
+
+    <Frame caption="The bar at the bottom after two changes, with Review and publish outlined.">
+      <img src="/images/console/firewall/publish-bar.webp" alt="The Protections section of the Firewall tab with the flood guard level Standard chosen. At the bottom, a bar reads 2 unpublished changes, with the buttons Discard and Review and publish. Review and publish is outlined." />
+    </Frame>
   </Step>
   <Step title="Publish">
-    Press **Publish**. The console answers "Published version 6. Live on the edge within seconds."
+    Press **Publish**. The console answers "Published version 7. Live on the edge within seconds."
+
+    <Frame caption="The Review and publish dialog, with Publish outlined.">
+      <img src="/images/console/firewall/review-dialog.webp" alt="The dialog Review and publish. It says These 2 changes go live on the edge within seconds of publishing, and lists 1, Sets the flood guard to Standard (100 requests a second per visitor), and 2, Stops attack alert emails. The buttons are Keep editing and Publish, and Publish is outlined." />
+    </Frame>
   </Step>
 </Steps>
 
-- **Discard** throws the draft away and leaves the firewall as it is.
+- **Discard** throws the draft away and leaves the firewall as it is. A dialog asks first; press **Discard changes** to confirm.
 - The draft is kept in your browser tab, for you and this app only. It survives a reload. It is gone when you close the tab, and nobody else sees it.
 - If someone else publishes while you edit, you see "Someone else published a newer version." Press **Reload**: your unpublished changes are kept on top of their version, so you can review them again before publishing.
+
+<Frame caption="What you'll see when someone else published first: Reload is outlined.">
+  <img src="/images/console/firewall/publish-conflict.webp" alt="The dialog Review and publish with one change listed and a red notice: Someone else published a newer version. Reload to get it. Your unpublished changes are kept on top, so you can review them again before publishing. The Reload button in the notice is outlined, and Publish is greyed out." />
+</Frame>
 
 Some actions skip the draft and publish at once: the **Attack mode** switch (turning it on asks you to confirm; turning it off does not), and, after a confirmation, the quick actions on traffic (**Block IP for 24 hours**, **Trust IP**, blocking a country) and **Restore**. Shared lists are saved on their own, outside the draft.
 

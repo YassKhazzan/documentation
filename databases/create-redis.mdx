@@ -16,18 +16,30 @@ Create a Redis 8 database for caches, queues, sessions and pub/sub. Redis keeps 
 <Steps>
   <Step title="Open the form">
     Open **Databases** and press **Create database**, then pick **Redis**. Or press **New** at the top of the console and choose **Redis database**. The form title becomes **Create Redis**.
+
+    <Frame caption="The Databases page, with Create database outlined.">
+      <img src="/images/console/databases/create-start.webp" alt="The Databases page of the workspace Acme Studio with the cards shop-db and cache. The Create database button at the top right is outlined." />
+    </Frame>
   </Step>
   <Step title="Name it and pick a server">
     Fill in **Database name** (2 to 120 characters, for example `shop-cache`) and choose the **Server**.
   </Step>
   <Step title="Choose the size">
     Under **Size**, choose **Memory for data**, **CPU** and **Max connections**. See the tables below.
+
+    <Frame caption="Create Redis, with Memory for data outlined.">
+      <img src="/images/console/databases/create-redis-form.webp" alt="The Create Redis form with Database name shop-cache and Server prod-eu-1. The Size section reads prod-eu-1 has 2 CPU cores and 2.3 GB of memory free. The Memory for data card is outlined: 128 MB, 256 MB (chosen), 512 MB, 1 GB, 2 GB and 4 GB, with the note that Redis may use up to 384 MB of the server's memory and monitors 1 GB of disk. Beside it, CPU with 1 CPU chosen and 4 CPU greyed out, and Max connections 1000." />
+    </Frame>
   </Step>
   <Step title="Choose what happens when memory is full">
-    Under **When memory is full**, keep **Keep everything** or choose **Cache**.
+    Under **When memory is full**, keep **Keep everything** or choose **Cache** (1 in the picture).
+
+    <Frame caption="When memory is full (1) and Create Redis database (2).">
+      <img src="/images/console/databases/create-redis-memory-full.webp" alt="The lower part of the Create Redis form. Ring 1 outlines When memory is full with two choices: Keep everything, marked Default and chosen, Writes fail when memory is full; and Cache, Evicts the least recently used keys to make room. Below is Advanced eviction policies, and ring 2 outlines the Create Redis database button." />
+    </Frame>
   </Step>
   <Step title="Create it">
-    Press **Create Redis database**. The console opens the new database's page.
+    Press **Create Redis database** (2 in the picture above). The console opens the new database's page.
   </Step>
 </Steps>
 

@@ -16,7 +16,11 @@ The Deploy page turns a GitHub repository into a running app on one of your serv
 
 Press **New** at the top of any page, choose **GitHub repository** and pick a repository. You can also open **Applications** and press **New application**.
 
-The page is titled **Deploy from GitHub** and has five numbered cards. The steps below follow them.
+<Frame caption="The New menu, with GitHub repository outlined.">
+  <img src="/images/console/apps/deploy-open-new.webp" alt="The console's Create menu, opened with the New button at the top of the page. It lists GitHub repository, Background service, Load balance an app, PostgreSQL database, Redis database and Connect a server. GitHub repository is outlined." />
+</Frame>
+
+The page is titled **Deploy from GitHub** and has five numbered cards. The steps below follow them. A summary of your choices stays beside the cards.
 
 ## Steps
 
@@ -28,6 +32,10 @@ The page is titled **Deploy from GitHub** and has five numbered cards. The steps
 
     - **Branch, tag or commit**: starts as the repository's default branch.
     - **App name**: starts as the repository name. Type any name of 2 to 120 characters.
+
+    <Frame caption="The Source card, with the repository (1) and App name (2) outlined.">
+      <img src="/images/console/apps/deploy-source.webp" alt="The Deploy from GitHub page for a new app. In the Source card, Web app is selected, the repository picker shows storefront from acme on branch main, and the fields read main and storefront. The repository picker is outlined with badge 1 and the App name field with badge 2. Below them the address reads storefront.livehq.app with Choose address, and the Deploy when I push switch is off. The summary on the right lists the address, the server prod-eu-1, 512 MiB and 1 CPU." />
+    </Frame>
 
     Below them the page shows the app's address, such as `storefront.livehq.app`. For the first app of a workspace it shows only the first part, `storefront`. It is based on the app name, and if that address is taken LiveHQ adds a short suffix. To ask for an exact address press **Choose address** and type 2 to 40 lowercase letters, numbers or single hyphens. If an exact address is already taken, the deployment stops so that you can choose another.
 
@@ -43,11 +51,19 @@ The page is titled **Deploy from GitHub** and has five numbered cards. The steps
     - **CPU**: `0.25`, `0.5`, `1`, `2` or `4` cores, or a **Custom** value from 0.1 to 16. A new app starts at 1 core.
 
     A limit is a cap, not memory kept aside. The build does not count against it. You can change both later: see [App resources](/apps/resources).
+
+    <Frame caption="The Server card (1) and the Resources card's memory sizes (2).">
+      <img src="/images/console/apps/deploy-server-resources.webp" alt="The Server and Resources cards of the Deploy page. prod-eu-1 and prod-eu-2 both read Connected; prod-eu-1 is chosen and outlined with badge 1. Under Resources, the Memory limit sizes from 128 MiB to 64 GiB are outlined with badge 2, with 512 MiB chosen. CPU shows 0.25, 0.5, 1, 2 and 4 with 1 chosen, and Custom. A panel below reads Starts with whatever memory is idle, 2.61 GiB of this server's 4.00 GiB is free right now." />
+    </Frame>
   </Step>
   <Step title="Environment variables (optional)">
     Press **Add variable** for each value your app needs to build or start: a name, a value and when it is available (**Runtime**, **Build** or **Build & runtime**). You can add up to 64 here, each value up to 16 KiB.
 
     Values you type are saved when you deploy. They are lost if you leave or refresh the page first. See [Variables](/apps/variables).
+
+    <Frame caption="The Environment variables card, with Add variable outlined.">
+      <img src="/images/console/apps/deploy-variables.webp" alt="The Environment variables card, marked Optional, with one row: Name 1 DATABASE_URL, Value 1 hidden as dots, Available during 1 set to Runtime, and a button to discard the row. Below the row the Add variable button is outlined, beside Show values. The summary on the right reads Variables 1 to save." />
+    </Frame>
   </Step>
   <Step title="Access & build">
     Choose who can open the app:
@@ -60,9 +76,21 @@ The page is titled **Deploy from GitHub** and has five numbered cards. The steps
     A new app starts **Private**. You can change this, or add a password, after the deployment: see [App access](/apps/access).
 
     **Build and health settings** holds the build method, the project directory, the app port and the health check path. The defaults fit most projects: see [How LiveHQ builds an app](/apps/builds).
+
+    <Frame caption="The Access & build card: who can open the app (1) and Build and health settings (2).">
+      <img src="/images/console/apps/deploy-access-build.webp" alt="The Access and build card of the Deploy page. Private, Only you, after signing in with LiveHQ, is selected; Public, Anyone with the link can open it, is below. Both choices are outlined with badge 1. The closed Build and health settings row, reading Automatic build, port automatic, is outlined with badge 2." />
+    </Frame>
   </Step>
   <Step title="Deploy">
     Check the summary beside the form: address, server, resources, build, variables and access. Then press the button at its foot. On a phone the button is in a bar at the bottom of the screen.
+
+    <Frame caption="The summary beside the form, with Deploy application outlined.">
+      <img src="/images/console/apps/deploy-summary.webp" alt="The deployment summary for storefront, from acme/storefront at main: Address storefront.livehq.app, Server prod-eu-1, Resources 512 MiB and 1 CPU, Build Automatic, Variables None, Access Private. Three checks read Source selected, Server connected and No wait for memory. The Deploy application button is outlined." />
+    </Frame>
+
+    <Frame caption="On a phone, the button is in the bar at the bottom of the screen.">
+      <img className="phone-shot" src="/images/console/apps/deploy-phone.webp" alt="The Deploy page on a phone, showing the Server and Resources cards stacked in one column. A bar fixed at the bottom of the screen reads storefront, prod-eu-1, 512 MiB, and its Deploy button is outlined." />
+    </Frame>
 
     | The button reads | When |
     | --- | --- |

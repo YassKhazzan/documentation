@@ -20,6 +20,10 @@ When you deploy a new app, the Deploy form shows the address it will get, under 
 <Steps>
   <Step title="Open the address field">
     On the Deploy form, next to the proposed address, press **Choose address**.
+
+    <Frame caption="The Deploy form for a new app, with Choose address outlined.">
+      <img src="/images/console/apps/address-choose-on-deploy.webp" alt="The Deploy form for a new app named blog. Under the app name, the Address row reads blog.livehq.app, with the line Based on the app name. If it's taken, LiveHQ adds a short suffix. The Choose address button beside the address is outlined." />
+    </Frame>
   </Step>
   <Step title="Type the name you want">
     Type the part before `.livehq.app`. The rules are in the table below.
@@ -47,6 +51,10 @@ Owners, admins and developers can change it. No redeployment is needed.
   </Step>
   <Step title="Type the new name">
     Change **Subdomain**. The console warns: "Saving replaces storefront.livehq.app; links to the old address stop working."
+
+    <Frame caption="Domains, App address: the Subdomain field (1) and Save address (2).">
+      <img src="/images/console/apps/address-change.webp" alt="The Domains tab of the app storefront. In the App address card, the Subdomain field now reads acme-shop followed by .livehq.app, and is outlined with the badge 1. The Save address button beside it is outlined with the badge 2. Under the field, a warning reads Saving replaces storefront.livehq.app; links to the old address stop working." />
+    </Frame>
   </Step>
   <Step title="Save">
     Press **Save address**. The console answers "Your address has been updated."
@@ -69,7 +77,11 @@ At the top of the app's page:
 - **Copy URL** copies the full address, such as `https://storefront.livehq.app/`.
 - The header lists the LiveHQ address, then up to two connected custom domains, each with a small button that opens that address.
 
-**Open app** appears once the app has a published release. Until then the header says "Your app is waiting for its first published release."
+<Frame caption="The top of an app's page: Open app (1) and Copy URL (2).">
+  <img src="/images/console/apps/address-header.webp" alt="The top of the app storefront's page. Under the name, the header lists storefront.livehq.app and www.example.com, each with a small open button. The Open app button at the top right is outlined with the badge 1, and Copy URL beside the Live status is outlined with the badge 2." />
+</Frame>
+
+**Open app** appears once the app has a published release; until then the header has no such button. An app that has no address yet reads "Your app is waiting for its first published release." under its name.
 
 ## HTTPS
 

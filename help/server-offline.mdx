@@ -16,6 +16,14 @@ A server reads **Offline** when its agent, the LiveHQ program on the server, has
 | Email, after 5 minutes of silence | Subject "prod-eu-1 stopped responding": "LiveHQ last heard from prod-eu-1 at 14:02 UTC, 6 minutes ago. Its apps may be unreachable." |
 | Email, when it is back | Subject "prod-eu-1 is back online" |
 
+<Frame caption="What you'll see on Home when a server is offline.">
+  <img src="/images/console/servers/offline-home.webp" alt="Home for the workspace Acme Studio. The summary reads 1 of 3 apps live on 2 servers. 1 thing needs you; Apps live reads 1 of 3 and Servers online 1 of 2, because the apps on the offline server read Unavailable. Under Needs attention, a red item reads prod-eu-1 is offline. Apps on it keep their last state, but LiveHQ can't reach its agent. Check the VPS and its network, with an Open health link. In the sidebar, the light beside prod-eu-1 is off." />
+</Frame>
+
+<Frame caption="The same server's Health view: Offline, with the heartbeat notice.">
+  <img src="/images/console/servers/offline-health.webp" alt="The Health view of prod-eu-1 marked Offline, with Heartbeat 12m ago. A notice reads The server has not sent a fresh online heartbeat. It may be restarting, disconnected or stopped. In the Status card, Agent reads Offline, OriginLink reads Disconnected, Waiting for the traffic service to connect, and Last heartbeat reads 12m ago. The Live usage charts stop where the samples stopped." />
+</Frame>
+
 The emails go to the workspace's owners and admins, once per silence. If you restarted or switched off the server on purpose, you can ignore them. LiveHQ sends no "stopped responding" email during the first 10 minutes of a restart you asked for in the console.
 
 ## First: are your apps still up?

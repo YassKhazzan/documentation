@@ -15,12 +15,30 @@ Requests refused by either do not reach your server and do not count toward [ban
 <Steps>
   <Step title="Start a rule">
     Open the app, then **Firewall**. In **Rules**, press **Add rule**, name it, and add the conditions that pick the requests to count, such as **Path** starts with `/api/`. See [Write firewall rules](/apps/firewall/rules).
+
+    <Frame caption="Rules, with Add rule outlined.">
+      <img src="/images/console/firewall/rules-add-rule.webp" alt="The Rules section of the Firewall tab with the button Add rule outlined at the top right, above the numbered list of the app's rules." />
+    </Frame>
   </Step>
   <Step title="Choose Rate limit">
     Under **Then**, press **Rate limit**.
+
+    <Frame caption="The rule editor's actions, with Rate limit outlined.">
+      <img src="/images/console/firewall/rate-limit-choose.webp" alt="The Then part of the rule editor for a rule on the path /api/. The action Rate limit is chosen and outlined. Below it, the rate limit fields Requests, Per, Counted for, Past the limit and Keep blocking that visitor." />
+    </Frame>
   </Step>
   <Step title="Set the limit">
     Fill in **Requests** (1 to 100,000) and **Per** (10 seconds, 1 minute, 10 minutes or 1 hour).
+
+    <Frame caption="The rate limit fields, outlined.">
+      <img src="/images/console/firewall/rate-limit-fields.webp" alt="The rate limit fields of the rule editor, outlined: Requests 600, Per 1 minute, Counted for Each visitor (IP address) with the hint that IPv6 visitors count by their /64 network, Past the limit Block (429 Too Many Requests), and Keep blocking that visitor set to No, only the matching requests. In plain words below reads When the path starts with /api/, limit each visitor to 600 requests a minute, then block." />
+    </Frame>
+
+    On a phone, the same fields stack in one column.
+
+    <Frame caption="The rate limit fields on a phone.">
+      <img className="phone-shot" src="/images/console/firewall/phone-rate-limit.webp" alt="The rule editor on a phone: the actions in two columns with Rate limit chosen and outlined, then Requests and Per side by side, and Counted for, Past the limit and Keep blocking that visitor each on its own row." />
+    </Frame>
   </Step>
   <Step title="Choose what is counted">
     Pick one choice under **Counted for**. The table below explains each.
@@ -72,6 +90,10 @@ It is not offered for the other counters, because those are shared: the penalty 
 ## Flood guard
 
 The flood guard is a ceiling for each visitor on the whole app, without writing a rule. You find it in the **Firewall** tab under **Protections**.
+
+<Frame caption="Protections, Flood guard: the three levels, with Off (default) chosen.">
+  <img src="/images/console/firewall/flood-guard.webp" alt="The Protections section with the three Flood guard levels outlined: Off (default), chosen, No per-visitor ceiling; Standard with the badge Recommended, 100 requests a second per visitor; and Strict, 20 requests a second per visitor." />
+</Frame>
 
 | Level | Rate | What it is for |
 | --- | --- | --- |

@@ -3,7 +3,50 @@ title: "Troubleshooting"
 description: "Find the fix by what you see on screen: a failed build, an app that won't start, Unavailable, out of memory, a full disk, a domain that won't go live."
 ---
 
-Find what you see in the left column and follow the link. Each page says what the message means and what to try, in order.
+Find what you see on your screen and follow the link. Each page says what the message means and what to try, in order.
+
+## Match your screen
+
+Each picture is the console as you would see it when something is wrong. Open the one that looks like yours. If none does, the tables further down list more messages.
+
+<Columns cols={2}>
+  <Card title="The enrollment code ran out" img="/images/console/start/guide-install-code-expired.webp" href="/help/install-problems">
+    The setup guide says "That code ran out: they last 30 minutes." and offers **Make a new code**.
+  </Card>
+  <Card title="Waiting for your server" img="/images/console/servers/connect-waiting.webp" href="/help/install-problems">
+    **Connect a server** still shows the install command and **Waiting for your server** after the installer ran.
+  </Card>
+  <Card title="A deployment failed during the build" img="/images/console/apps/failed-build-deployment.webp" href="/help/build-failed">
+    The deployment reads **Failed**, and the build output ends with the error.
+  </Card>
+  <Card title="The app is listening on the wrong port" img="/images/console/apps/failed-start-home.webp" href="/help/app-wont-start">
+    **Needs attention** on Home says the latest deployment failed and names the two ports.
+  </Card>
+  <Card title="Your app ran out of memory" img="/images/console/apps/oom-app-banner.webp" href="/help/out-of-memory">
+    A red banner on the app's **Overview** with **Raise memory limit**.
+  </Card>
+  <Card title="The app reads Unavailable" img="/images/console/apps/status-unavailable.webp" href="/help/app-unavailable">
+    **Unavailable** under the app's name, and "Your app needs attention." on its **Overview**.
+  </Card>
+  <Card title="Your app keeps stopping" img="/images/console/apps/status-keeps-stopping.webp" href="/help/app-unavailable">
+    A red banner "Your app keeps stopping.": LiveHQ paused restarts after 5 in 10 minutes.
+  </Card>
+  <Card title="Visitors see This app is offline" img="/images/console/apps/status-visitor-offline.webp" href="/help/app-unavailable">
+    The app's address shows LiveHQ's page "This app is offline" instead of your app.
+  </Card>
+  <Card title="A server is offline" img="/images/console/servers/offline-home.webp" href="/help/server-offline">
+    **Needs attention** on Home says the server is offline, and its card reads **Offline**.
+  </Card>
+  <Card title="The disk is filling up" img="/images/console/servers/disk-overview-notice.webp" href="/help/disk-full">
+    A notice on the server's **Overview** says how full the disk is, with **Review collection**.
+  </Card>
+  <Card title="A domain is waiting for DNS" img="/images/console/apps/domains-waiting-dns.webp" href="/help/domain-not-live">
+    The domain reads **Waiting for DNS**, with the `CNAME` record still to add.
+  </Card>
+  <Card title="A database's public URL is not connecting" img="/images/console/databases/public-url-not-connecting.webp" href="/help/database-connection">
+    The **Public URL** card reads **Not connecting**, with the reason in red.
+  </Card>
+</Columns>
 
 ## Start here: read what LiveHQ already says
 

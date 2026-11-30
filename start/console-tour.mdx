@@ -3,25 +3,30 @@ title: "A tour of the console"
 description: "Find your way around the LiveHQ console: the sidebar, Home, a server's views, an app's tabs, a database's tabs, search and the New button."
 ---
 
-The console is at [console.livehq.dev](https://console.livehq.dev). It works on a phone: the sidebar becomes a menu behind the button at the top left.
+The console is at [console.livehq.dev](https://console.livehq.dev). It works on a phone: the sidebar becomes a menu behind the button at the top left (see [On a phone](#on-a-phone)).
 
 ## The sidebar
 
-The sidebar is always there and shows the whole workspace.
+The sidebar is always there and shows the whole workspace. The button beside the workspace name folds it to icons; press it again to unfold it.
+
+<Frame caption="The sidebar, outlined, beside Home.">
+  <img src="/images/console/start/tour-sidebar.webp" alt="The console with its sidebar outlined. From the top: the workspace Acme Studio with the role Owner, Search or jump to with the shortcut Command K, Home, Deployments, Applications with 3, Databases with 2, then Servers with a plus button and the servers prod-eu-1 and prod-eu-2, each with a green light. At the bottom: GitHub with a green dot, Billing, People, Settings, Support and the account owner@example.com." />
+</Frame>
 
 | Item | What it opens |
 | --- | --- |
 | The workspace name | Switch workspace and open **Workspace settings**. Owners and admins also see **People**. |
 | **Search or jump to…** (⌘K, or Ctrl+K) | The command palette: jump to an app, a server or a page, or start an action such as **Deploy from GitHub**. |
-| **Home** | How the workspace is doing and what needs you. |
+| **Home** | How the workspace is doing and what needs you. A red number counts what needs attention. |
 | **Deployments** | The latest deployment of each app, newest first. A number shows how many are running. An app's full history is on its own **Deployments** tab. |
 | **Applications** | All apps and background services. |
 | **Databases** | All PostgreSQL and Redis databases. |
-| **Servers** | One line per server with a status light. The **+**, shown to owners and admins, connects another server. |
-| **GitHub** | The GitHub connection and the repositories LiveHQ may read. |
+| **Servers** | One line per server with a status light. The **+**, shown to owners and admins, connects another server. With no server yet, it shows **Set up your first server**, which opens the setup guide. |
+| **GitHub** | The GitHub connection and the repositories LiveHQ may read. A green dot means GitHub is connected. |
 | **Billing** | The plan, bandwidth and usage. Owners and admins only. |
 | **People** | Members, roles and invitations. Owners and admins only; inviting people needs Teams, which is coming soon. |
 | **Settings** | Your account, sign-in security and the workspace. |
+| **Support** | Ask LiveHQ for help or send feedback, and read the replies. A badge shows a reply you have not opened. See [Get help](/help/support). |
 | Your email, at the bottom | Theme (system, light or dark) and **Sign out**. |
 
 ## The top bar
@@ -29,8 +34,16 @@ The sidebar is always there and shows the whole workspace.
 - The breadcrumbs at the left show where you are: workspace, then the server (or **Applications** or **Databases**), then the app or database.
 - On a server, the four views sit in the middle: **Canvas**, **Deployments**, **Monitor**, **Health**.
 - A pill appears while a deployment is running. Press it to follow the deployment.
-- **Live**, at the right, means the console is receiving fresh data. It has nothing to do with an app's **Live** status. **Connection interrupted** means the console shows the last data it received.
+- **Live**, at the right, means the console is receiving fresh data. It has nothing to do with an app's **Live** status. **Connection interrupted** means the console shows the last data it received. On a phone the top bar leaves this out.
 - **New** creates things: an app from a **GitHub repository**, a **Background service**, a **PostgreSQL database**, a **Redis database**, a copy of an app on another server, or **Connect a server**. Viewers have no **New** button, and **Connect a server** is offered to owners and admins only.
+
+<Frame caption="The top bar, outlined, on a server's page.">
+  <img src="/images/console/start/tour-top-bar.webp" alt="The console on the Canvas of the server prod-eu-1, with the top bar outlined. At its left the breadcrumbs Acme Studio / prod-eu-1; in the middle the views Canvas, Deployments, Monitor and Health, with Canvas selected; at its right Live with a green dot and the New button." />
+</Frame>
+
+<Frame caption="New, pressed on a server's page.">
+  <img src="/images/console/start/tour-new-dialog.webp" alt="The New menu open over a server's page, asking What would you like to add to prod-eu-1? Its choices: GitHub repository, outlined, then Background service, An app you already run, PostgreSQL database, Redis database and Connect a server. Arrow keys move, Enter chooses and Esc closes." />
+</Frame>
 
 ## Home
 
@@ -41,7 +54,15 @@ Home says in one sentence how the workspace is doing. Below it:
 - **Servers:** one tile per server with its apps and databases.
 - **Recent deployments.**
 
-A new workspace shows first steps instead, with **Guide me, step by step**.
+<Frame caption="Home in the example workspace.">
+  <img src="/images/console/start/home-overview.webp" alt="The Home page of the workspace Acme Studio. It greets the owner and says all 3 apps are live on 2 servers, with the buttons Deploy an app, New database, Connect a server and Scale an app, and the counts Apps live 3 of 3, Databases 2 and Servers online 2 of 2. Below, the tiles of the servers prod-eu-1 and prod-eu-2 with their apps and databases, and Recent deployments." />
+</Frame>
+
+A new workspace shows first steps instead, with **Guide me, step by step**, which opens the [setup guide](/start/rent-a-server).
+
+<Frame caption="Home in a new workspace, with Guide me, step by step outlined.">
+  <img src="/images/console/start/home-new-workspace.webp" alt="The Home page of a new workspace with no server. It says Connect a Linux server and LiveHQ turns it into your own cloud. A Getting started card, 0 of 4, titled Connect a server, has the outlined button Guide me, step by step and the link I've done this before, then a checklist: Connect a server, Connect GitHub, Deploy your first app, Add a database." />
+</Frame>
 
 ## A server
 
@@ -52,11 +73,21 @@ A new workspace shows first steps instead, with **Guide me, step by step**.
 | **Monitor** | CPU, memory, network and disk charts for the last 15 minutes to 24 hours. |
 | **Health** | The server's state and controls, in tabs: **Overview**, **Workloads**, **Capacity**, **Maintenance**, **Security**, **Updates** and **Settings**. |
 
+Open a server from the sidebar or from its tile on Home. It opens on its **Canvas**; the four views are in the top bar.
+
+<Frame caption="A server's Canvas.">
+  <img src="/images/console/start/server-canvas.webp" alt="The Canvas of the server prod-eu-1. The LiveHQ edge on the left is joined by the Encrypted tunnel to a frame for the server, which holds the apps storefront and api, both Live, and the databases shop-db and cache, both Running. The button Add to prod-eu-1 is at the top right." />
+</Frame>
+
 Details: [Find your way around a server](/servers/server-pages).
 
 ## An app
 
-Open an app from **Applications**, from Home or from a server's Canvas. Its tabs:
+Open an app from **Applications**, from Home or from a server's Canvas. It opens as a panel over its server's Canvas. Its tabs:
+
+<Frame caption="An app's page, with its tabs outlined.">
+  <img src="/images/console/start/tour-app-tabs.webp" alt="The page of the app storefront, at storefront.livehq.app, marked Live, open over the Canvas of prod-eu-1. At the top, Add a server, Redeploy and Open app. The outlined row of tabs reads Overview, Deployments, Domains, Variables, Resources, Bandwidth, Firewall, Logs, Run and Settings & access. The Overview tab shows Your app is live, restarts, and CPU, memory and network usage." />
+</Frame>
 
 | Tab | What you do there | Page |
 | --- | --- | --- |
@@ -75,6 +106,12 @@ A background service has no **Domains**, **Bandwidth** or **Firewall** tab, beca
 
 ## A database
 
+Open a database from **Databases**, from Home or from a server's Canvas. Its tabs:
+
+<Frame caption="A database's page, with its tabs outlined.">
+  <img src="/images/console/start/tour-database-tabs.webp" alt="The page of the PostgreSQL database shop-db on prod-eu-1, PostgreSQL 17.6, marked Running. The outlined row of tabs reads Overview, Studio, Users, Connections, Backups and Settings. The Overview tab shows Status Running, Storage 1.4 GiB of 10 GiB, CPU and memory, Latest backup 3h ago and Engine PostgreSQL 17.6, then Open Studio, Connect and Backups and restore." />
+</Frame>
+
 | Tab | What you do there | Page |
 | --- | --- | --- |
 | **Overview** | See health, storage and the latest backup. | [Databases](/databases/overview) |
@@ -85,6 +122,18 @@ A background service has no **Domains**, **Bandwidth** or **Firewall** tab, beca
 | **Settings** | Change sizes and limits, stop or delete. | [Sizes and limits](/databases/sizes-and-limits) |
 
 Viewers do not see the **Studio** tab.
+
+## On a phone
+
+The sidebar is hidden on a narrow screen. Press the menu button at the top left to open it; choosing a page, or tapping beside it, closes it. In the top bar, **New** is a **+** button. On a server, its four views sit in a row under the top bar, which scrolls sideways.
+
+<Frame caption="On a phone, the menu button at the top left opens the sidebar.">
+  <img className="phone-shot" src="/images/console/start/phone-menu-button.webp" alt="Home on a phone. The menu button at the top left, three lines, is outlined, beside the breadcrumbs Acme Studio / Home and a plus button at the right. Below, the greeting, Deploy an app, New database, Connect a server, Scale an app, the counts and the server prod-eu-1." />
+</Frame>
+
+<Frame caption="The sidebar, open over the page on a phone.">
+  <img className="phone-shot" src="/images/console/start/phone-sidebar-open.webp" alt="The sidebar open over Home on a phone: the workspace Acme Studio, Search or jump to, Home, Deployments, Applications, Databases, the servers prod-eu-1 and prod-eu-2, then GitHub, Billing, People, Settings, Support and the account owner@example.com." />
+</Frame>
 
 ## Who sees what
 

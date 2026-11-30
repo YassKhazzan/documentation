@@ -25,15 +25,27 @@ There are two ways. **Export everything** in the console downloads an archive en
 
     - **Database data**: a dump of each database on the server. The card lists each database with its size on disk.
     - **Backup keys**: the keys that open this server's offsite database backups.
+
+    <Frame caption="The Export everything card with both boxes ticked. Export is outlined.">
+      <img src="/images/console/servers/export-start.webp" alt="The Settings tab of prod-eu-1 with the card Export everything. A line reads Always included: every app's settings, variables and domains, and a compose.yaml that runs them. The box Database data is ticked and lists shop-db 1.4 GiB and cache 46 MiB. The box Backup keys is ticked. The Export button is outlined, beside You'll confirm it's you first. Recent exports lists one Expired export from Nov 27." />
+    </Frame>
   </Step>
   <Step title="Press Export">
     With [two-factor sign-in](/account/two-factor) on, the console first asks you to confirm it's you.
   </Step>
   <Step title="Wait for the server">
     The card shows four steps: **Queued**, **Preparing**, **Uploading**, **Ready**. The server starts within a minute, collects the files, encrypts the archive to your tab's key and uploads it.
+
+    <Frame caption="An export at its second step, Preparing.">
+      <img src="/images/console/servers/export-preparing.webp" alt="The Export everything card during an export. Queued is ticked and Preparing is the current step, before Uploading and Ready. The text reads Preparing the archive. The server is collecting apps and their variables, database dumps and backup keys. Keep this tab open until the download finishes. It holds the only key to this export. Recent exports shows the new export as Preparing, This tab." />
+    </Frame>
   </Step>
   <Step title="Download and decrypt">
     When the card reads "Ready to download", press **Download and decrypt** and choose where to save. The tab decrypts the file as it arrives and checks every part.
+
+    <Frame caption="The export is ready. Download and decrypt is outlined.">
+      <img src="/images/console/servers/export-ready.webp" alt="The Export everything card with all four steps ticked: Queued, Preparing, Uploading and Ready. The text reads Ready to download. This tab downloads the file, decrypts it as it arrives and saves the archive. The Download and decrypt button is outlined, beside 1.38 GiB, Expires in 23h." />
+    </Frame>
   </Step>
 </Steps>
 

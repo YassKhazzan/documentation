@@ -23,6 +23,10 @@ Open the app, then **Overview**. Under the banner, the **Restarts** row says one
 
 Times are in your own time zone.
 
+<Frame caption="The Restarts row on Overview, with See history outlined.">
+  <img src="/images/console/apps/restarts-row.webp" alt="The Overview of the app storefront. Under the banner Your app is live., the Restarts row reads Restarted 3 times in the last 24 hours · last at 09:27 AM — it ran out of memory (its whole 512 MiB limit). Under the sentence are the buttons Give it more CPU and Give it more memory. The See history link at the end of the row is outlined." />
+</Frame>
+
 ## The reasons, in the console's words
 
 | The console says | What happened | What to check |
@@ -58,6 +62,10 @@ Both open **Resources** at the **Limits** card. Choose a larger value, then **Re
   </Step>
   <Step title="Choose a range">
     **24 hours**, **7 days** or **14 days**. The list is grouped by day, newest first.
+
+    <Frame caption="Restart history, with the range choice outlined.">
+      <img src="/images/console/apps/restarts-history.webp" alt="The Restart history dialog for storefront. The outlined range choice shows 24 hours selected, then 7 days and 14 days, with Copy summary at the right. It reads 3 restarts in the last 24 hours, under Today: two restarts at 09:27 and 07:19 that ran out of memory (its whole 512 MiB limit), with exit code 137, release 4f9c2e1 and what they were using, and one at 02:48 that stopped answering its health check while using 98% of its CPU." />
+    </Frame>
   </Step>
   <Step title="Read a restart">
     Each one shows the time to the second, the reason, the server (when the app runs on several), the exit code, the release by its commit, and what the app was using right before, such as "using 98% of its CPU · 480 MiB of 512 MiB". A line of detail from the server may follow.
@@ -91,6 +99,10 @@ LiveHQ suggests: give it more memory (the app's Resources tab).
 Each restart of the last 24 hours is marked on the app's CPU and memory lines: on the **Usage** strip of the Overview and on the charts of the **Resources** tab. A mark reads, for example, "Restarted: it ran out of memory (its whole 512 MiB limit)". The **Resources** charts also mark each deployment, in another colour, so you can tell a restart from a new release.
 
 ## If something goes wrong
+
+<Frame caption="What you'll see when LiveHQ paused the restarts: Your app keeps stopping.">
+  <img src="/images/console/apps/status-keeps-stopping.webp" alt="The Overview of storefront with the Unavailable pill. The outlined red banner reads Your app keeps stopping., then Exited with code 1. LiveHQ paused restarts after 5 attempts in 10 minutes., then Desired: running · Agent: crash_loop and a View logs button. Below, the Restarts row reads Restarted 5 times in the last 24 hours, it exited." />
+</Frame>
 
 | What you see | What it means | What to do |
 | --- | --- | --- |

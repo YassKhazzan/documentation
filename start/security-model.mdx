@@ -29,7 +29,7 @@ For a private app, the edge checks who is asking before the request goes any fur
 Installing LiveHQ does not close what was already open. Until you change it, SSH on port 22, and anything else you installed, still answers from the internet. The server's **Security** tab shows what answers and gives you the switches to close it.
 
 <Frame caption="The Security tab of a server with every protection on.">
-  <img src="/images/console/server-security.webp" alt="The Security tab of the server prod-eu-1, marked locked down with 4 of 4 protections: Private SSH on, Password logins off, Closed to the internet locked, and System updates with a restart planned." />
+  <img src="/images/console/servers/security-locked-down.webp" alt="The Security tab of the server prod-eu-1 with the headline prod-eu-1 is locked down, the sentence From the internet, nothing on this server answers, and 4 of 4 protections on: Private SSH On, Password logins Off, Closed to the internet Locked, SSH only through LiveHQ, and System updates Automatic." />
 </Frame>
 
 | Protection | What it does |
@@ -58,12 +58,12 @@ Your code is built on your own server, never on build machines shared with other
 
 ## Updates
 
-- **System security updates.** Your server installs its distribution's security updates every day. They come only from the distribution's security channel, as your server finds them: LiveHQ cannot name a package to install, it can only hold one back. A restart that updates need happens at a planned weekly time with an email a day before, or waits for your approval. If a new kernel does not start, the server returns to the previous one. Docker updates come from Docker's own repository. You can pause all of this or turn it off. See [System updates](/servers/system-updates).
+- **System security updates.** Your server installs its distribution's security updates every day. They come only from the distribution's security channel, as your server finds them: LiveHQ cannot name a package to install, it can only hold one back. A restart that updates need happens at a planned weekly time with an email at least a day before, or waits for your approval. If a new kernel does not start, the server returns to the previous one. Docker updates come from Docker's own repository. You can pause all of this or turn it off. See [System updates](/servers/system-updates).
 - **Agent updates.** Every agent release is signed with a key kept offline, away from LiveHQ's servers. Your server verifies the signature before it installs one.
 
 ## Your LiveHQ account
 
-Whoever can sign in to your account can deploy to your servers, so protect it. LiveHQ offers an authenticator app, passkeys and recovery codes, and with two-factor sign-in on, risky actions ask for your second step again. A server is connected with a single-use code from the console, so your LiveHQ password is never typed on a server. See [Turn on two-factor sign-in](/account/two-factor).
+Whoever can sign in to your account can deploy to your servers, so protect it. LiveHQ offers an authenticator app, passkeys and recovery codes, and with two-factor sign-in on, risky actions ask for your second step again. You sign in to LiveHQ with Google or GitHub, never with a LiveHQ password, and a server is connected with a single-use code from the console, so your sign-in never touches a server. See [Turn on two-factor sign-in](/account/two-factor).
 
 ## What LiveHQ cannot do
 

@@ -11,6 +11,10 @@ Your servers are listed under **Servers** in the sidebar. The light beside each 
 
 The top bar then shows four views of that server: **Canvas**, **Deployments**, **Monitor** and **Health**.
 
+<Frame caption="1 opens the server. 2 switches between its four views.">
+  <img src="/images/console/servers/server-canvas.webp" alt="The Canvas of the example server prod-eu-1. In the sidebar, prod-eu-1 under Servers is marked 1. At the top, the views Canvas, Deployments, Monitor and Health are marked 2. The picture shows a LiveHQ edge card joined by an Encrypted tunnel to the server's frame, which holds the apps storefront and api, both Live, and the databases shop-db and cache, both Running. The button at the top right reads Add to prod-eu-1." />
+</Frame>
+
 ## The four views
 
 | View | What it shows | Use it to |
@@ -20,15 +24,19 @@ The top bar then shows four views of that server: **Canvas**, **Deployments**, *
 | **Monitor** | Charts of CPU, memory, network and disk, and the use of each app | [Read the Monitor charts](/servers/monitor) |
 | **Health** | Seven tabs about the server itself, listed below | Maintain, secure and update the server |
 
-<Frame caption="A server's Canvas. Visitors reach the apps only through LiveHQ's edge and the encrypted tunnel.">
-  <img src="/images/console/server-canvas.webp" alt="The Canvas of the example server prod-eu-1. On the left a card named LiveHQ edge, joined by a line labelled Encrypted tunnel to a frame for the server. Inside the frame, under Applications, four app cards each read Live with their address, and under Databases one PostgreSQL database reads Running with a backup 3 hours ago. In this capture the button at the top right reads Add a service; the console now labels it Add to prod-eu-1." />
-</Frame>
-
 On the Canvas, the **−** and **+** buttons zoom, and the percentage between them fits the picture to the view again.
 
 ## The tabs of Health
 
 The top of Health shows the server's name, its status (**Connected** or **Offline**), its system type, processor type, region and agent version, and when its last heartbeat arrived. A heartbeat is the agent's regular check-in with LiveHQ.
+
+<Frame caption="Health opens on Overview. The seven tabs are outlined.">
+  <img src="/images/console/servers/health-tabs.webp" alt="The Health view of prod-eu-1, marked Connected, with the line Linux VPS, amd64, Agent 0.3.1, Heartbeat Just now. The tabs Overview, Workloads with the count 4, Capacity, Maintenance, Security, Updates and Settings are outlined. Below them are the Live usage tiles for CPU, Memory, Network and Disk and the top of the Status card." />
+</Frame>
+
+<Frame caption="On a phone, the views and the tabs scroll sideways.">
+  <img className="phone-shot" src="/images/console/servers/phone-health.webp" alt="The Health view of prod-eu-1 on a phone. The views Canvas, Deployments, Monitor and Health run off the right edge of the screen, and so do the outlined tabs Overview, Workloads, Capacity and Maintenance. Swipe them sideways to reach the others." />
+</Frame>
 
 | Tab | What it shows |
 | --- | --- |
@@ -39,6 +47,10 @@ The top of Health shows the server's name, its status (**Connected** or **Offlin
 | **Security** | The protection checklist, **Security updates**, **What answers from the internet** and **Operating system**, with **Restart server**. See [The Security tab](/servers/security) |
 | **Updates** | The agent's version and **Update agent**, the update schedule and security advisories. See [Update the agent](/servers/update-agent) |
 | **Settings** | **Export everything**: a copy of the server's apps, settings and data that works without LiveHQ. See [Export](/help/export) |
+
+<Frame caption="The Status card on Overview, with Outage protection outlined.">
+  <img src="/images/console/servers/outage-protection.webp" alt="The Status card of prod-eu-1. Agent reads Connected, version 0.3.1. OriginLink reads Connected, Apps are reachable without inbound ports. Last heartbeat reads Just now. Clock reads Healthy, Workloads 4 of 4 healthy and Independent checks a dash. The outlined Outage protection row reads On, All 2 public apps, until Thu 08:00 AM, with the sentence that public apps keep serving for up to 3 days if LiveHQ's control plane is down." />
+</Frame>
 
 Some tabs carry a marker:
 

@@ -29,13 +29,21 @@ Both work on every plan for backups you already have. Owners, Admins and Develop
     Open the database, then **Backups**. Find the backup by its time and press **Restore** on its row.
   </Step>
   <Step title="Read the confirmation">
-    The console says which backup replaces the data, for example "Replace shop-db's data with the backup from Nov 6, 2026, 10:00 PM? Changes made after it are replaced. LiveHQ keeps the current data for 7 days so you can undo."
+    The console says which backup replaces the data, for example "Replace shop-db's data with the backup from Nov 29, 2026, 7:00 AM? Changes made after it are replaced. LiveHQ keeps the current data for 7 days so you can undo."
+
+    <Frame caption="The confirmation under a backup's row, with Restore shop-db outlined.">
+      <img src="/images/console/databases/restore-confirm.webp" alt="The list of backups of shop-db. Under the row Nov 29, a confirmation reads Replace shop-db's data with the backup from Nov 29, 2026, 7:00 AM? Changes made after it are replaced. LiveHQ keeps the current data for 7 days so you can undo. Connections pause for a moment; the address, users and passwords stay the same. The Restore shop-db button is outlined, beside Cancel." />
+    </Frame>
   </Step>
   <Step title="Confirm">
     Press **Restore shop-db**. The tab shows "Restore in progress. Connections pause for a moment when the data switches."
   </Step>
   <Step title="Check your data, then choose">
     When it finishes, a banner reads "Restored from the backup of …" with two buttons. Check your app, then press **Keep restored data** or **Undo restore**.
+
+    <Frame caption="The banner after a restore, with its two buttons outlined.">
+      <img src="/images/console/databases/restore-banner.webp" alt="The Backups section of shop-db with a banner reading Restored from the backup of Nov 29, 2026, 7:00 AM. The data from before the restore is kept until Dec 7, 2026, 9:35 AM. Undo puts it back and discards changes made since the restore. Its two buttons, Undo restore and Keep restored data, are outlined. The Restore buttons in the list below are greyed out." />
+    </Frame>
   </Step>
 </Steps>
 
@@ -64,6 +72,10 @@ From the start of the restore until you keep or undo it, your server holds two c
   </Step>
   <Step title="Create it">
     Press **Create restored database**. The console opens the new database's page.
+
+    <Frame caption="Restore into a new database, with Create restored database outlined.">
+      <img src="/images/console/databases/restore-as-new.webp" alt="Below the list of backups of shop-db, the form Restore into a new database with New database name (prefilled, shop-db-restored, shown cut off in a narrow field) and Restore on server prod-eu-1, and the note The existing database stays unchanged. The new one gets its own address and password. The Create restored database button is outlined, beside Cancel." />
+    </Frame>
   </Step>
 </Steps>
 

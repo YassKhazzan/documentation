@@ -20,6 +20,10 @@ If the disk is already full, go to [A disk is full](/help/disk-full).
 
 To see the figures, open the server, then **Health**, then **Capacity**. The **Storage** card shows the free space of each disk LiveHQ uses and one figure per category. Press **Inspect storage** to measure again. The categories can overlap, so they do not add up exactly.
 
+<Frame caption="The Storage card on the Capacity tab. Inspect storage is outlined.">
+  <img src="/images/console/servers/capacity-storage.webp" alt="The Storage card of prod-eu-1. The Agent filesystem has 42.00 GiB free of 75.00 GiB. The figures read Images 6.80 GiB, Build cache, all builders 3.10 GiB, LiveHQ build cache 2.60 GiB, Database data 1.46 GiB, Backup spool 0.00 GiB, Container writes 0.21 GiB and Container logs 0.08 GiB, then LiveHQ cache budget: 7.50 GiB. The Inspect storage button is outlined." />
+</Frame>
+
 ## What LiveHQ removes by itself
 
 On every server, whatever the setting below:
@@ -44,9 +48,17 @@ A newly connected server starts on **Automatic**. If yours reads **Dry run**, tu
 <Steps>
   <Step title="Press Enable automatic collection">
     The button is on the **Resource collection** card. Owners and admins see it.
+
+    <Frame caption="The Maintenance tab in Dry run at 72% full. The card's Enable automatic collection button is outlined.">
+      <img src="/images/console/servers/maintenance-enable.webp" alt="The Maintenance tab of prod-eu-1, its tab marked 6. A notice reads Disk 72% full, automatic collection is off, 6 retired releases are ready to collect, with its own Enable automatic collection button. Below it the Resource collection card shows Collection Dry run, Protected releases 2, Eligible releases 6 and Reclaimed 0.00 GiB, with Inspect now and the outlined Enable automatic collection button." />
+    </Frame>
   </Step>
   <Step title="Confirm">
     The dialog **Enable automatic collection?** says what will be collected. Press **Enable for this server**.
+
+    <Frame caption="The confirmation. Enable for this server is outlined.">
+      <img src="/images/console/servers/maintenance-enable-dialog.webp" alt="The dialog Enable automatic collection? It reads: LiveHQ will collect unreferenced application containers, images, networks and build files after their retirement grace period. The current release, one rollback, pending operations and database data remain protected. The Enable for this server button is outlined, beside Keep dry run." />
+    </Frame>
   </Step>
 </Steps>
 
@@ -64,11 +76,19 @@ Collection takes nothing away from rollback. A rollback goes to the app's previo
 | **Collect eligible resources** | Runs a collection pass now instead of waiting for the next one. Shown in **Automatic** mode |
 | **Pause collection** | Goes back to **Dry run** |
 
+<Frame caption="The Resource collection card in Automatic mode.">
+  <img src="/images/console/servers/maintenance-automatic.webp" alt="The Maintenance tab of prod-eu-1 in Automatic mode. The Resource collection card has the buttons Inspect now, Collect eligible resources and Pause collection, and reads Collection Automatic, Protected releases 2, Eligible releases 0, Reclaimed 2.84 GiB and 3 retired releases collected in the last pass. Retained releases lists the previous release of storefront and of api, both Protected and kept for rollback." />
+</Frame>
+
 The figures on the card: **Protected releases** are kept, **Eligible releases** can be collected, and **Reclaimed** is the space the last pass gave back. **Retained releases** below lists each retired release with the reason it is kept or eligible.
 
 ## The prompt at 70%
 
 When a disk is at least 70% full and collection is in **Dry run**, the console shows "Disk 72% full · automatic collection is off" on the **Capacity** and **Maintenance** tabs, with **Enable automatic collection**, and a line on **Overview** with **Review collection →**. The prompt goes away once collection is automatic.
+
+<Frame caption="The line on Overview. Review collection is outlined.">
+  <img src="/images/console/servers/disk-overview-notice.webp" alt="The Overview tab of prod-eu-1 with a notice under the tabs: Disk 72% full, and automatic collection is off, so every retired release is kept. Its Review collection link is outlined. The Disk tile below reads 54 GiB, 72% of 75 GiB." />
+</Frame>
 
 ## If something goes wrong
 

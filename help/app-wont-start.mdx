@@ -26,15 +26,27 @@ gunicorn app:app --bind 0.0.0.0:$PORT
 
 The reason is shown in three places: on **Home** under **Needs attention**, on the app's **Overview**, and on the failed deployment in the app's **Deployments** tab.
 
-<Frame caption="Home, with a failed deployment and its one-click fix.">
-  <img src="/images/console/home.webp" alt="Home with one item under Needs attention: docs-site, the latest deployment failed. The text says the previous release keeps serving and that the app is listening on port 3100 while LiveHQ sends traffic to port 8080. Two links follow: Redeploy on port 3100 and Open the deployment." />
+<Frame caption="What you'll see on Home: the failed deployment and its one-click fix, outlined.">
+  <img src="/images/console/apps/failed-start-home.webp" alt="Home with one item under Needs attention: storefront: the latest deployment failed. The text reads: The previous release keeps serving. Your app is listening on port 3100, but LiveHQ sends traffic to port 8080 (the PORT variable). Make it listen on PORT, or set App port to 3100. The link Redeploy on port 3100 is outlined, beside Open the deployment. Recent deployments lists storefront as Failed." />
+</Frame>
+
+<Frame caption="The same reason on the app's Overview.">
+  <img src="/images/console/apps/failed-start-overview.webp" alt="The Overview tab of storefront. An outlined red box reads: Your previous release is retained. Latest deployment: Your app is listening on port 3100, but LiveHQ sends traffic to port 8080 (the PORT variable). Make it listen on PORT, or set App port to 3100, with the links Redeploy on port 3100 and View deployment. Below, Latest deployment shows Deployment failed." />
 </Frame>
 
 For more detail, open the failed deployment and read the **Application startup & health** card. LiveHQ writes there what it saw, such as "The app is listening on port 3100, not on 8080.", followed by the app's own output. A crash and its error message are in that output.
 
+<Frame caption="The Application startup & health card of the failed deployment.">
+  <img src="/images/console/apps/failed-start-output.webp" alt="The Build output of the failed deployment of storefront. Prepare build, Build application and Verify and load image read Complete and are folded. The outlined Application startup and health card reads Failed, Attempt 1. Its output says the candidate is starting, The app has not opened a port yet, The app is listening on port 3100, not on 8080, then the readiness checks failed with the same reason, followed by the app's own lines: next start -p 3100, and Local: [url withheld]." />
+</Frame>
+
 ## Causes and fixes
 
 Where a fix is one click, the console shows a link beside the reason. The link opens the Redeploy form with the right field ready. Nothing is deployed until you press **Deploy new release**.
+
+<Frame caption="After Redeploy on port 3100: the Redeploy form with App port filled in, outlined.">
+  <img src="/images/console/apps/failed-start-fix-form.webp" alt="The Redeploy storefront form opened from the fix link. Build and health settings is open: Project directory, Build method Automatic, Dockerfile path, and the outlined App port field holding 3100, with Health check path a slash and Startup allowance (seconds) 120. The summary on the right shows the Deploy new release button." />
+</Frame>
 
 | The reason begins | What it means | What to do |
 | --- | --- | --- |

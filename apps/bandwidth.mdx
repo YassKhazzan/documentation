@@ -32,6 +32,10 @@ On Pro and Teams the spend limit starts at \$0. Until the owner raises it, apps 
 
 Open the app, then **Bandwidth**. Every member who can see the app can see this tab.
 
+<Frame caption="An app's Bandwidth tab, with its four figures outlined.">
+  <img src="/images/console/apps/bandwidth-tab.webp" alt="The Bandwidth tab of the app storefront, which counts toward the workspace's 2 TB. The outlined figures read This period 89.6 GB, 62% of the workspace's use; Sent to visitors 84.6 GB, Uploads 5.07 GB; Requests 1.4M, about 64.7 KB each; By the period's end 149 GB, at this app's current pace. Below is a daily bar chart from 12 Nov to 11 Dec, a line saying LiveHQ saved 49.1 GB, and Workspace: 145 GB of 2 TB used, with Last counted and See every app." />
+</Frame>
+
 | On the tab | What it shows |
 | --- | --- |
 | **This period** | What this app used, and its share of the workspace's use |
@@ -52,15 +56,29 @@ The limit belongs to the workspace, so these apply to all its apps together.
 | 75% of the limit | Every member sees a banner in the console: "75% of this period's 10 GB bandwidth is used." Owners and admins get a **See usage** link. |
 | 80% | Owners and admins get one email for the period. |
 | The included amount is used up (Pro and Teams) | Owners and admins get one email that says what happens next: extra bandwidth billed up to the spend limit, or a pause when the spend limit is \$0. |
-| 100% of the limit | Every app in the workspace pauses. The banner reads "Apps are paused: this period's 10 GB of bandwidth is used up. They resume on" followed by the date. Owners and admins get one email. |
+| 100% of the limit | Every app in the workspace pauses. The banner reads "Apps are paused: this period's 10 GB of bandwidth is used up. They resume on" followed by the date. On Pro and Teams it adds "or when the bandwidth spend limit is raised". Owners and admins get one email. |
 
 Because use is counted about once a minute, a workspace with heavy traffic can pass the limit by a little before its apps pause.
+
+The banner sits at the top of the console's pages, such as **Home** and **Applications**, not over an app's own page.
+
+<Frame caption="The banner at 75% of a Free workspace's 10 GB.">
+  <img src="/images/console/apps/bandwidth-banner-75.webp" alt="The Applications page of a workspace on Free. At the top, the outlined amber banner reads 75% of this period's 10 GB bandwidth is used., with a See usage link at its right." />
+</Frame>
+
+<Frame caption="What you'll see at 100%: apps are paused.">
+  <img src="/images/console/apps/bandwidth-banner-paused.webp" alt="The Applications page of a workspace on Free. The outlined red banner reads Apps are paused: this period's 10 GB of bandwidth is used up. They resume on 1 December 2026., with an Upgrade or see usage link at its right." />
+</Frame>
 
 ## What visitors see while apps are paused
 
 - In a browser: a LiveHQ page titled "This app is paused for now" with the line "It reached its monthly bandwidth limit. Try again later."
 - Scripts and API clients: status `429` with a `Retry-After` header and the text `monthly bandwidth limit reached`.
 - Open WebSocket connections are closed.
+
+<Frame caption="What a visitor sees while the workspace's apps are paused.">
+  <img src="/images/console/apps/bandwidth-visitor-paused.webp" alt="A LiveHQ page in a browser, not the console. A card headed 429 · Too Many Requests reads This app is paused for now, then It reached its monthly bandwidth limit. Try again later. At the bottom, Reference followed by an example code." />
+</Frame>
 
 The apps keep running on your server and nothing is deleted. Deployments, logs and databases work as usual. Only visitor traffic through the edge stops.
 

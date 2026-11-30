@@ -30,6 +30,10 @@ LiveHQ adds its own rules and leaves every other firewall rule on the server as 
 <Steps>
   <Step title="Open the lock choices">
     Open the server, then **Health**, then **Security**. On the **Closed to the internet** row, which reads **Open**, press **Lock this server**.
+
+    <Frame caption="The Closed to the internet row, with Lock this server outlined.">
+      <img src="/images/console/servers/lock-row.webp" alt="The Security tab of prod-eu-1 with the headline 1 step to lock down prod-eu-1 and 3 of 4 protections on. Private SSH reads On and Password logins reads Off. The Closed to the internet row reads Open and Next step, and its Lock this server button is outlined." />
+    </Frame>
   </Step>
   <Step title="Choose how SSH stays reachable">
     | Choice | What it does |
@@ -37,6 +41,10 @@ LiveHQ adds its own rules and leaves every other firewall rule on the server as 
     | **Only through LiveHQ** (Recommended) | Port 22 closes. You reach SSH with private SSH. The safest choice |
     | **From my IP addresses** | Port 22 answers only the addresses you list, such as `203.0.113.7, 2001:db8::/48` |
     | **Keep SSH open** | Everything else closes. Port 22 stays open to everyone |
+
+    <Frame caption="1 is the recommended choice. 2 starts the 5-minute test.">
+      <img src="/images/console/servers/lock-choices.webp" alt="The panel How should SSH stay reachable? under the Closed to the internet row. Three choices: Only through LiveHQ, marked Recommended and chosen, marked 1; From my IP addresses; and Keep SSH open. Under them the line Nothing is final: it rolls back by itself after 5 minutes unless you keep it, and the Lock for a 5-minute test button, marked 2." />
+    </Frame>
   </Step>
   <Step title="Lock for a 5-minute test">
     Press **Lock for a 5-minute test**. The row reads **Testing** and a ring counts down from 5:00.
@@ -48,6 +56,10 @@ LiveHQ adds its own rules and leaves every other firewall rule on the server as 
     - With the other two choices: open a new terminal and connect the way you usually do. The console cannot see that connection, so you are the judge.
 
     Open one of your apps in a browser too.
+
+    <Frame caption="The 5-minute test. 1 checks that you can get in, 2 keeps the lock.">
+      <img src="/images/console/servers/lock-testing.webp" alt="The Closed to the internet row reads Testing. The panel Testing the lock shows a ring counting down, at a little over 3 minutes left, and says Port 22 is closed. Check you can still get in through private SSH, then keep the lock. If you do nothing, it rolls back by itself at 10:03 AM. Step 1, Check you can still reach prod-eu-1, has the button Connect with private SSH, marked 1. Step 2, Keep the lock, has the buttons Keep it locked, marked 2, and Undo." />
+    </Frame>
   </Step>
   <Step title="Keep it or undo it">
     Press **Keep it locked**. The lock then stays on, after restarts too. **Undo** removes it at once.
@@ -63,6 +75,10 @@ The lock rolls back by itself when the 5 minutes end, and the panel says at what
 ## After the lock is on
 
 The row reads **Locked · SSH only through LiveHQ**, **Locked · SSH from your addresses** or **Locked · SSH still open**.
+
+<Frame caption="A kept lock. Change and Unlock are outlined.">
+  <img src="/images/console/servers/lock-locked.webp" alt="The Closed to the internet row reads Locked, SSH only through LiveHQ, with Everything is closed, port 22 included, and the line Locked out? In your provider's web console, run sudo /opt/livehq-agent/current/livehq-agent firewall unlock. The Change and Unlock buttons on the right are outlined." />
+</Frame>
 
 | Button | What it does |
 | --- | --- |

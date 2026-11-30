@@ -16,6 +16,14 @@ On the Teams plan a workspace is shared. Everyone you invite sees its servers, a
 
 Open **Settings**, then **People**. The same page is under **People** in the sidebar.
 
+On Free and Pro, that is all the page shows today:
+
+<Frame caption="People on Pro: Work together on Teams, marked Coming soon (Teams is not on sale yet).">
+  <img src="/images/console/account/people-teams-coming-soon.webp" alt="The People page of the workspace Acme Studio on the Pro plan. A single card, Work together on Teams, says Pro is for one person and lists what Teams adds: 5 members included at 5 dollars a month for each one more, up to 50; roles; invitations by email, ownership transfer and an audit log; and 10 servers, 100 apps and 100 databases, 5 TB of bandwidth and 1 TB of backup storage. Its Coming soon badge is outlined, and the card ends with Teams isn't on sale yet. Until then this workspace is yours alone." />
+</Frame>
+
+The screenshots below show a workspace on the Teams plan, so you can see where each control will be.
+
 ## What each role may do
 
 A workspace has exactly one Owner, who pays for it.
@@ -43,25 +51,49 @@ A Viewer who tries to change something reads "Viewers can look but not change an
 
 <Steps>
   <Step title="Check you have a seat">
-    The top card reads, for example, "3 of 5 seats used". Pending invitations hold a seat. If every seat is taken, the owner presses **Add seats**, which opens **Billing** with one more member ready to confirm.
+    The top card reads, for example, "4 of 5 seats used". Pending invitations hold a seat. If every seat is taken, the owner presses **Add seats**, which opens **Billing** with one more member ready to confirm.
+
+    <Frame caption="People in a workspace on the Teams plan: the seats line, outlined, and Add seats.">
+      <img src="/images/console/account/people-seats.webp" alt="The People page of Acme Studio on the Teams plan. The top card reads 4 of 5 seats used, outlined, with 5 included, up to 50, pending invitations hold a seat, a meter, and an Add seats button. Below are the Invite someone card and the start of Members." />
+    </Frame>
   </Step>
   <Step title="Send the invitation">
     In **Invite someone**, type the person's **Email**, choose a **Role** and press **Send invitation**. The owner can invite admins, developers and viewers. An admin can invite developers and viewers. Nobody can be invited as Owner.
+
+    <Frame caption="Invite someone, with an email and a role filled in and Send invitation outlined.">
+      <img src="/images/console/account/people-invite.webp" alt="The Invite someone card. Email holds jordan@example.com, Role is set to Viewer, and the Send invitation button is outlined. Under the form, the line Sees everything, changes nothing describes the Viewer role." />
+    </Frame>
   </Step>
   <Step title="They accept">
-    They get an email with a link that works for 7 days, for that address only. A person with no LiveHQ account chooses a password on the link's page. A person who has an account confirms with their password, or signs in to the console and presses **Join Acme Studio**.
+    They get an email with a link that works for 7 days, for that address only. The link opens a page titled "Join Acme Studio" with **Continue to LiveHQ**. They sign in, or create their account, with the Google or GitHub account that uses the invited address, then press **Join Acme Studio** in the console. See [Invitations to a workspace](/account/sign-in-providers#invitations-to-a-workspace).
+
+    <Frame caption="What the invited person sees once signed in: Join Acme Studio, outlined.">
+      <img src="/images/console/account/invitation-join.webp" alt="The console of dana@example.com on a Workspace invitation page titled Join Acme Studio. It says You were invited as Developer. Signed in as dana@example.com. The Join Acme Studio button is outlined, next to Not now." />
+    </Frame>
   </Step>
 </Steps>
 
 The **Invitations** card lists the ones waiting for an answer and the last 30 days of answered ones. Next to a waiting one, press **Resend** to send the email again, or **Revoke…** and then **Revoke** to cancel it. "Email not delivered. Resend it." means the email could not be sent.
 
+<Frame caption="Invitations: 1, Resend; 2, Revoke… next to a waiting invitation.">
+  <img src="/images/console/account/people-invitations.webp" alt="The Invitations card with a count of 1. The first row, sam@example.com, Viewer, reads Expires in 5 days, invited by owner@example.com, with the buttons Resend, outlined with the number 1, and Revoke…, outlined with the number 2. The second row, dana@example.com, Developer, reads Accepted." />
+</Frame>
+
 ## Change a role
 
 In **Members**, press **Change role** next to the person, pick the role and press **Save role**. With two-factor sign-in on, making someone an admin asks you to confirm it is you first. You cannot change your own role, and the Owner's role changes only by a transfer.
 
+<Frame caption="The role dialog for dana@example.com, with Viewer chosen and Save role outlined.">
+  <img src="/images/console/account/people-change-role.webp" alt="The dialog titled dana@example.com's role. Three choices: Admin, manages servers, people and settings and sees billing; Developer, deploys and manages apps, domains and databases; and Viewer, sees everything and changes nothing, which is selected. The buttons are Cancel and Save role, which is outlined." />
+</Frame>
+
 ## Remove a member
 
 Press the bin icon next to the person and read the dialog. To go ahead, press the button that reads "Remove dana@example.com"; **Keep them** cancels. With two-factor sign-in on, the console asks you to confirm it is you first.
+
+<Frame caption="The remove dialog, with Remove dana@example.com outlined.">
+  <img src="/images/console/account/people-remove-dialog.webp" alt="The dialog titled Remove dana@example.com?. It says they lose access to Acme Studio at once, lists what stops working for them and that what they created moves to the workspace owner, then a box What LiveHQ can't undo for you with four warnings. The buttons are Keep them and Remove dana@example.com, which is outlined." />
+</Frame>
 
 What LiveHQ does at once:
 
@@ -90,6 +122,10 @@ Only the Owner sees the **Transfer ownership** card. It needs [two-factor sign-i
   </Step>
   <Step title="Confirm with the workspace's name">
     Type the workspace's exact name, then press the button that reads "Make dana@example.com the owner".
+
+    <Frame caption="Transfer ownership, filled in, with Make dana@example.com the owner outlined.">
+      <img src="/images/console/account/people-transfer.webp" alt="The Transfer ownership card, open. New owner is set to dana@example.com (Developer) and the field Type Acme Studio to confirm holds Acme Studio. The red button Make dana@example.com the owner is outlined, next to Cancel." />
+    </Frame>
   </Step>
   <Step title="The new owner confirms a card">
     On **Billing**, the new owner presses **Confirm your card**.
@@ -105,7 +141,17 @@ After the transfer you are an Admin, and the new owner decides everything. Until
 
 ## Read the audit log
 
-The **Audit log** card, at the bottom of **People**, lists who did what in the workspace over the last 30 days, newest first. Filter with **Show** (**People**, **Billing**, **Security**, **Servers**, **Apps**, **Domains** or **Databases**) and with **Person**. **Load more** brings the next 50. Entries older than 30 days are not kept.
+The **Audit log** card, at the bottom of **People**, lists who did what in the workspace over the last 30 days, newest first. Filter with **Show** (**Everything**, or **People**, **Billing**, **Security**, **Servers**, **Apps**, **Domains** or **Databases**) and with **Person**. **Load more** brings the next 50. Entries older than 30 days are not kept.
+
+<Frame caption="The Audit log, with the Show and Person filters outlined.">
+  <img src="/images/console/account/people-audit-log.webp" alt="The Audit log card: Who did what in this workspace over the last 30 days. The filters Show, set to Everything, and Person, set to Everyone, are outlined. Entries below include Invited sam@example.com as viewer, Added www.example.com, dana@example.com joined as developer and Changed alex@example.com's role to admin, each with who did it and when." />
+</Frame>
+
+On a phone, each member's buttons move under the address.
+
+<Frame caption="People on a phone, in a workspace on the Teams plan: the Members list.">
+  <img className="phone-shot" src="/images/console/account/people-phone.webp" alt="The Members card on a phone. Rows for owner@example.com, marked You and Owner, then alex@example.com, Admin, and dana@example.com, Developer, each with Change role and a bin icon under the address. Removed members (1) and the Invitations card follow." />
+</Frame>
 
 ## When a Teams plan ends
 

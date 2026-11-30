@@ -8,7 +8,7 @@ Managed protections are lists and checks that LiveHQ keeps up to date, so you ha
 Find them in the app's **Firewall** tab, under **Protections**, then **Managed protections**. Owners, admins and developers can change them. Like rules, a change goes to your draft and applies after **Review and publish**.
 
 <Frame caption="Managed protections, with attack signatures set to Block.">
-  <img src="/images/console/firewall-protections.webp" alt="The Managed protections list: Attack signatures switched on with Block, Medium sensitivity and seven categories, Bot check set to Browser check, and Fake bots and Bad networks switched on." />
+  <img src="/images/console/firewall/managed-protections.webp" alt="The Managed protections part of the Protections section: Attack signatures switched on, with When one matches set to Block, Sensitivity Medium and the seven categories checked, then Bot check switched on, with When a request looks automated set to Browser check and a warning about API clients, mobile apps and webhooks." />
 </Frame>
 
 ## The protections
@@ -34,6 +34,10 @@ Attack signatures look for attack payloads in the path, the query string, cookie
 <Steps>
   <Step title="Switch it on">
     Turn on **Attack signatures** and publish. It starts in **Log only**: nothing is refused.
+
+    <Frame caption="Managed protections on a new app, with the Attack signatures switch outlined.">
+      <img src="/images/console/firewall/attack-signatures-switch.webp" alt="Managed protections with every protection off: Attack signatures, with the note Turning it on starts in Log only, so nothing is refused until you've seen what it would catch, and its switch outlined; then Bot check, Fake bots, Bad networks, Vulnerability scanners and AI crawlers." />
+    </Frame>
   </Step>
   <Step title="Watch for a few days">
     Read **Recent events**. Each event names the category and the signature, such as `sqli:union-select`. Look for your own pages among them.
@@ -43,6 +47,10 @@ Attack signatures look for attack payloads in the path, the query string, cookie
   </Step>
   <Step title="Enforce">
     Under **When one matches**, choose **Browser check** or **Block**, and publish.
+
+    <Frame caption="When one matches, outlined, set to Block.">
+      <img src="/images/console/firewall/attack-signatures-enforce.webp" alt="Attack signatures switched on. The list When one matches is outlined and set to Block, with the hints Refuses matching requests with 403, and While it blocks or checks, a request whose body doesn't arrive within 5 seconds gets 408 Request Timeout. Below are Sensitivity and Categories checked." />
+    </Frame>
   </Step>
 </Steps>
 
@@ -95,6 +103,10 @@ Protections built for browsers stop machines that are welcome: payment webhooks,
   </Step>
   <Step title="Choose Skip">
     Under **Then**, press **Skip** and tick **Bot check** and **Attack mode**. Leave **Attack signatures** and **The rules below this one** unticked unless you need them, so rate limits and signatures still apply.
+
+    <Frame caption="Skip, with what it skips outlined. Bot check and Attack mode are ticked.">
+      <img src="/images/console/firewall/rule-editor-skip.webp" alt="The rule editor with the action Skip chosen. The outlined list of what to skip shows The rules below this one, Managed lists and Attack signatures unticked, and Bot check and Attack mode ticked, with the hint Webhooks and API clients usually skip the bot check and attack mode, and keep rate limits and attack signatures. Below, New skip rules go to the top of the list." />
+    </Frame>
   </Step>
   <Step title="Publish">
     Press **Add to draft**, then **Review and publish** and **Publish**. New skip rules go to the top of the list.

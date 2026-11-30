@@ -22,15 +22,19 @@ A restart takes every app and database on the server offline for a minute or two
   </Step>
   <Step title="Press Restart server">
     The card lists the apps that will go offline and asks you to confirm.
+
+    <Frame caption="The Operating system card at the end of the Security tab. Restart server is outlined.">
+      <img src="/images/console/servers/restart-button.webp" alt="The Operating system card of prod-eu-1: Ubuntu 24.04.3 LTS, checked 40m ago. Reboot reads Needed to finish updates and Kernel reads 6.8.0-88-generic, with 6.8.0-90-generic installed. The Restart server button at the top right is outlined." />
+    </Frame>
   </Step>
   <Step title="Press Restart now">
     If two-factor sign-in is on for your account, the console may first ask you to confirm it's you.
+
+    <Frame caption="The restart confirmation. Restart now is outlined.">
+      <img src="/images/console/servers/restart-confirm.webp" alt="The Operating system card with its confirmation open: Restart prod-eu-1? Its 2 apps (storefront, api) go offline for a minute or two and start again on their own. Apps you stopped stay stopped. Visitors see a short back in a moment page, and a new kernel that fails to start falls back to the previous one. While a deployment, build or database operation is running, the server says so and doesn't restart. The Restart now button is outlined, beside Cancel." />
+    </Frame>
   </Step>
 </Steps>
-
-<Frame caption="The Operating system card with the restart confirmation open.">
-  <img src="/images/console/server-operating-system.webp" alt="The Security tab of the example server prod-eu-1. The card What answers from the internet says nothing answered from outside. Below it the Operating system card asks Restart prod-eu-1? and explains that its 4 apps go offline for a minute or two and start again on their own, with the buttons Restart now and Cancel, above facts such as Kernel, Security support and SSH login." />
-</Frame>
 
 When a restart is already planned, the **Security updates** card on the same tab has **Restart now…** as well. Both buttons do the same thing.
 
@@ -65,6 +69,10 @@ The server refuses to restart, and says why, while a deployment or a build, a da
 | "The server didn't restart. Try again." or a sentence from the server | The server refused, usually because work was running | Read the sentence, wait for that work, try again |
 | No **Restart server** button | Your role is not Owner or Admin, or the server's agent is too old | See [Update the agent](/servers/update-agent) |
 | An app reads **Unavailable** after the restart | It did not come back healthy | See [An app is unavailable](/help/app-unavailable) |
+
+<Frame caption="What you'll see when a server has not come back from a restart.">
+  <img src="/images/console/servers/restart-not-back.webp" alt="The Operating system card of prod-eu-1 with a red message: The server hasn't come back after 10 minutes. Check it in your provider's console. In the sidebar, the light beside prod-eu-1 is off." />
+</Frame>
 
 ## Limits
 

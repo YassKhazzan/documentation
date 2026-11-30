@@ -22,6 +22,10 @@ Memory is the server's working memory (RAM), not its disk. For a disk that fills
 - On **Resources**: "Memory peaked at 93% of its 512 MiB limit in the last hour. Raise the limit to avoid out-of-memory restarts."
 - Or a deployment that fails at the start: "Your app ran out of memory while starting: it used its whole 512 MiB limit and the system stopped it. Raise its memory limit." The link **Redeploy with more memory** follows. Your previous release keeps serving.
 
+<Frame caption="What you'll see: the banner and the Restarts row on the app's Overview.">
+  <img src="/images/console/apps/oom-app-banner.webp" alt="The Overview tab of storefront, whose status reads Unavailable. A red banner reads Your app ran out of memory. Out of memory: the system stopped it, at its 512 MiB limit or because the server itself ran out. LiveHQ paused restarts after 5 attempts in 10 minutes. The Raise memory limit button is outlined, beside View logs. Below, the Restarts row reads Restarted 5 times in the last 24 hours, last at 09:57 AM, it ran out of memory (its whole 512 MiB limit), with Give it more memory. The Memory tile reads 489 MiB, 96% of 512 MiB." />
+</Frame>
+
 ### What it means
 
 The app needed more memory than its limit allows. Linux stops such a process at once, with no warning to the app, so the logs often end mid-line or with the single word `Killed`. LiveHQ starts the app again. After 5 restarts in 10 minutes it stops trying, the sentence adds "LiveHQ paused restarts after 5 attempts in 10 minutes." and the app reads **Unavailable**.
@@ -34,6 +38,10 @@ The app needed more memory than its limit allows. Linux stops such a process at 
   </Step>
   <Step title="Pick a larger memory value">
     Double it if you have no better number: 512 MiB to 1 GiB.
+
+    <Frame caption="The Limits card with 1 GiB picked (1) and Review and redeploy (2).">
+      <img src="/images/console/apps/resources-limits-changed.webp" alt="The Limits card of the Resources tab. In the Memory box, Current reads 512 MiB and the 1 GiB preset is chosen and outlined with badge 1. A bar at the foot reads Unsaved changes, Memory 512 MiB to 1 GiB, and its Review and redeploy button is outlined with badge 2." />
+    </Frame>
   </Step>
   <Step title="Press Review and redeploy, then Apply and redeploy">
     The console says: "Pick a larger limit and redeploy. The new release starts with a fresh restart count." It is the same code with the new limit.
@@ -56,6 +64,10 @@ A build runs on your own server, next to everything that is already running. It 
 A build that clearly ran out of memory fails the deployment at once: LiveHQ does not build it two more times to the same end. Nothing that was running is changed.
 
 Open the app, then **Deployments**, and the failed deployment. The reason is one of three.
+
+<Frame caption="What you'll see when the server ran out of memory during a build.">
+  <img src="/images/console/apps/oom-build-failed.webp" alt="The Deployments tab of storefront with a failed deployment selected. An outlined red box reads: The server ran out of memory during the build, so LiveHQ stopped the build to keep your apps and databases running: 41 MiB of the server's 1967 MiB were free and the build had no swap left to use. Deploy again when less is running, or use a server with more memory. Existing apps and databases were not changed. The Build application card below reads Failed." />
+</Frame>
 
 | The reason starts with | What happened | What to do |
 | --- | --- | --- |

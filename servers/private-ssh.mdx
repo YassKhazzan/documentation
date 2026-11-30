@@ -18,6 +18,10 @@ It is still your own SSH: the login happens between your computer and your serve
 <Steps>
   <Step title="Turn private SSH on">
     Open the server, then **Health**, then **Security**. On the **Private SSH** row, press **Turn on**. The row reads "Private SSH is on." and the **Connect with private SSH** panel opens. Later, the **Connect** button opens the same panel.
+
+    <Frame caption="The Private SSH row, with Turn on outlined.">
+      <img src="/images/console/servers/private-ssh-turn-on.webp" alt="The Security tab of prod-eu-1. The Private SSH row reads Off and Next step, with the sentence Reach SSH through LiveHQ's encrypted tunnel, so port 22 can close. Your SSH key never leaves your computer. Its Turn on button is outlined." />
+    </Frame>
   </Step>
   <Step title="Install websocat once">
     `websocat` is a small program that carries SSH over LiveHQ's encrypted connection. On a Mac:
@@ -31,18 +35,26 @@ It is still your own SSH: the login happens between your computer and your serve
   <Step title="Create your command and run it">
     Press **Create my command**, copy the command and paste it into the terminal on your computer. The bar under it counts down: "Works once, for 60 more seconds."
 
+    <Frame caption="The Connect with private SSH panel. Create my command is outlined.">
+      <img src="/images/console/servers/private-ssh-panel.webp" alt="The Private SSH row reads On, not used yet, with the line Private SSH is on. Below it the panel Connect with private SSH shows three steps: Install websocat once, with the command brew install websocat; Run a one-time command in your terminal, with Each command works once, for 60 seconds, and the outlined Create my command button; and LiveHQ confirms you're in." />
+    </Frame>
+
+    <Frame caption="Your one-time command, with its Copy button outlined.">
+      <img src="/images/console/servers/private-ssh-command.webp" alt="The panel after Create my command. Step 2 shows a command that starts with ssh -o HostKeyAlias=prod-eu-1 -o ProxyCommand=, runs websocat with an example ticket and ends with root@prod-eu-1. Its Copy button is outlined. A bar under it counts down the seconds the command still works, about 50 here. Step 3 reads Waiting for your connection." />
+    </Frame>
+
     The command is an ordinary `ssh` command that goes through `websocat` and signs in as `root`. If you sign in to this server under another name, replace `root` before the `@` at the end of the command with that name.
 
     The first time, SSH asks whether to trust the server's key. Type `yes`.
   </Step>
   <Step title="Let LiveHQ confirm you are in">
     When your session opens, the panel's last step turns to **You're connected**, with the time and the address you came from. Press **Done**. The row now reads **On**.
+
+    <Frame caption="LiveHQ saw your session. Done is outlined.">
+      <img src="/images/console/servers/private-ssh-connected.webp" alt="The Private SSH row reads On. In the panel all three steps are ticked, and the last reads You're connected. Connected at 10:00 AM from 198.51.100.23. Private SSH works. The Done button is outlined. Under the panel, Recent sessions shows 1." />
+    </Frame>
   </Step>
 </Steps>
-
-<Frame caption="The Connect with private SSH panel on the Security tab.">
-  <img src="/images/console/server-private-ssh.webp" alt="The Private SSH row of the Security tab with the panel Connect with private SSH open. Step 1, Install websocat once, shows the command brew install websocat. Step 2, Run a one-time command in your terminal, says each command works once, for 60 seconds, above a Create my command button. Step 3 reads LiveHQ confirms you're in." />
-</Frame>
 
 <Warning>
 The command contains a one-time ticket. Do not paste it into a chat or a document. It stops working after 60 seconds or after one use, whichever comes first.
@@ -75,6 +87,10 @@ A password can be guessed. An SSH key cannot, in practice. Once you can sign in 
   </Step>
   <Step title="Turn passwords off">
     On the **Password logins** row, press **Turn off passwords** and confirm. The server first checks that `root` or a `sudo` user has a key, and undoes the change if anything looks wrong. Sessions that are open stay connected.
+
+    <Frame caption="The confirmation on the Password logins row. Its Turn off passwords button is outlined.">
+      <img src="/images/console/servers/password-logins-off.webp" alt="The Password logins row reads Allowed. Under it a confirmation reads: Only SSH keys will log in. The server first checks that root or a sudo user has a key, and undoes the change if anything looks wrong. Sessions open now stay connected. Its Turn off passwords button is outlined, beside Cancel." />
+    </Frame>
   </Step>
 </Steps>
 

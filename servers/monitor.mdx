@@ -9,8 +9,8 @@ description: "How to read a server's CPU, memory, network and disk charts in the
 
 Open the server, then press **Monitor** in the top bar. The server's **Health** page has a **Monitor** button too.
 
-<Frame caption="Monitor for one server over the last hour. The diamonds mark deployments.">
-  <img src="/images/console/server-monitor.webp" alt="The Monitor page of the example server prod-eu-1 with the 1h range selected and a Live badge. Four tiles read CPU 30.2 percent, Memory 2.23 GiB of 7.6 GiB, Network 624.5 KiB per second inbound and Disk 31.25 GiB of 75 GiB. Below them are four charts, CPU, Memory, Network and Disk, each with two diamond markers where deployments happened." />
+<Frame caption="1 opens Monitor. 2 picks the time range. The diamonds mark deployments.">
+  <img src="/images/console/servers/monitor-ranges.webp" alt="The Monitor page of the example server prod-eu-1. Monitor in the top bar is marked 1, and the range buttons 15m, 1h, 6h and 24h, with 1h chosen, are marked 2, beside a Live badge that reads updated just now. Four tiles read CPU 20.9 percent, Memory 2.78 GiB of 7.75 GiB, Network 499.3 KiB per second inbound and Disk 33 GiB of 75 GiB. Below them the CPU and Memory charts each show a diamond where storefront was deployed a few minutes ago, with a CPU spike during its build." />
 </Frame>
 
 ## What is on the page
@@ -27,6 +27,10 @@ Open the server, then press **Monitor** in the top bar. The server's **Health** 
 
 The agent sends a sample about every 15 seconds.
 
+<Frame caption="The Applications card at the bottom of Monitor.">
+  <img src="/images/console/servers/monitor-applications.webp" alt="The Applications card of Monitor. A bar named Memory in use reads 2.78 GiB of 7.75 GiB, split into api 448 MiB, storefront 212 MiB and System, databases and other 2.13 GiB, with 4.97 GiB available. Below it a table lists storefront at 6.4 percent CPU and 212 MiB of 512 MiB, and api at 3.1 percent CPU and 448 MiB of 512 MiB, its memory bar in a warning colour, with the network each app used since it started." />
+</Frame>
+
 ## Pick a time range
 
 The buttons **15m**, **1h**, **6h** and **24h** set how far back the charts go. Longer ranges average more samples into each point:
@@ -40,12 +44,20 @@ The buttons **15m**, **1h**, **6h** and **24h** set how far back the charts go. 
 
 An average can hide a short spike. On **6h** and **24h** the CPU chart therefore adds a dashed **Peak** line where the peak differs from the average.
 
+<Frame caption="On a phone, the range buttons sit under the title and the tiles form two columns.">
+  <img className="phone-shot" src="/images/console/servers/phone-monitor.webp" alt="The Monitor page on a phone. Under the title, the Live badge and the outlined range buttons 15m, 1h, 6h and 24h. The CPU, Memory, Network and Disk tiles form two columns, and the CPU chart starts below them." />
+</Frame>
+
 ## Read a chart
 
 - **Move the pointer over a chart.** A line follows it on all four charts at once, and each chart shows its value at that moment. This is how you tell whether a CPU spike came with more network traffic or more memory.
 - **Diamonds mark deployments on this server.** Each app's latest deployment is marked: when it went live, when it failed, or when it started if it is still running. Compare the charts before and after a diamond to see what a release changed.
 - **A gap in a line** means no samples arrived then: the server was offline, restarting, or its agent was being updated.
 - **Server CPU and app CPU use different scales.** Server CPU is the share of all cores, so it tops out at 100%. In the **Applications** table, one core counts as 100%, so an app on a 4-core server can show up to 400%.
+
+<Frame caption="The 6h range with the pointer at 07:00: every chart shows its value at that moment.">
+  <img src="/images/console/servers/monitor-hover.webp" alt="The four Monitor charts on the 6h range. A vertical line at 07:00 AM crosses the CPU, Memory, Network and Disk charts, and each chart's legend shows its value at that time, such as Average 11 percent and Peak 17 percent for CPU and Used 2.4 GiB for Memory. The CPU chart also has a dashed Peak line above the average, and diamonds mark deployments." />
+</Frame>
 
 ## What the numbers mean for you
 

@@ -8,6 +8,12 @@ You talk to a server by typing into a window called a terminal. Your computer al
 
 You need a computer for this step and the next: a phone has no terminal that can open a server. On a Chromebook, use another computer, or your hosting company's own terminal in the browser (see the last question on this page).
 
+If you open the guide on a phone, it says so at the top of this step. Sign in to the console on your computer, open Home, press **Guide me, step by step**, then **I already have a server**.
+
+<Frame caption="On a phone, the guide's step 2 says it needs a computer.">
+  <img className="phone-shot" src="/images/console/start/phone-guide-needs-computer.webp" alt="The guide's page Open your server. on a phone. A note, outlined, says This step and the next need a computer. On it, open LiveHQ, sign in, press Guide me, step by step, then I already have a server. Below it, part 1, Open a terminal on your computer, with the choices Mac, Windows and Linux." />
+</Frame>
+
 ## Before you start
 
 Have these at hand from [step 1](/start/rent-a-server):
@@ -15,6 +21,8 @@ Have these at hand from [step 1](/start/rent-a-server):
 - the server's **IP address**, like `203.0.113.10`;
 - the **sign-in name** (`root`, or `ubuntu` at OVHcloud);
 - the server's **password**.
+
+In the console's guide this step is the page **Open your server.** You reach it by pressing **Continue** at the end of step 1, or **I already have a server** on the guide's first page. If you came straight here, type the address under **Your server's IP address** and the name under **Sign-in name** in its part 2.
 
 ## Steps
 
@@ -31,15 +39,21 @@ Have these at hand from [step 1](/start/rent-a-server):
         Open the **Terminal** app. On most systems <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd> opens it.
       </Tab>
     </Tabs>
+
+    The guide picks your computer for you; press **Mac**, **Windows** or **Linux** in its part 1 if it guessed wrong. Its keys and words then match that computer.
   </Step>
   <Step title="Paste the line that opens the server">
-    Type `ssh`, a space, your sign-in name, `@` and your server's IP address, then press Enter (Return on a Mac). With the sign-in name `root` and the address `203.0.113.10` the line would be:
+    In the guide, press **Copy the line**, click in the terminal window, paste and press Enter (Return on a Mac). The line is `ssh`, a space, your sign-in name, `@` and your server's IP address. With the sign-in name `root` and the address `203.0.113.10` it would be:
 
     ```bash
     ssh root@203.0.113.10
     ```
 
-    Do not paste this example: `203.0.113.10` is not your server. The line means "open the server at this address as `root`". The guide in the console writes it with your own values, so that you can copy it with one button.
+    Do not paste this example: `203.0.113.10` is not your server. The line means "open the server at this address as `root`". The guide writes it with your own values. Wrong address or sign-in name? Press **Change the address or the sign-in name** under the line.
+
+    <Frame caption="The guide's parts 1 and 2: your computer, then the line with its Copy the line button.">
+      <img src="/images/console/start/guide-open-line.webp" alt="The guide's page Open your server. Part 1, Open a terminal on your computer, has the choices Mac, Windows and Linux, marked 1, with Mac chosen, and says to press Command and Space, type Terminal and press Return. Part 2, Paste this line, then press Return, shows the line ssh root@203.0.113.10 with a Copy the line button, marked 2." />
+    </Frame>
 
     To paste into a terminal: <kbd>⌘</kbd> + <kbd>V</kbd> on a Mac; a right-click or <kbd>Ctrl</kbd> + <kbd>V</kbd> in PowerShell; <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> on Linux.
   </Step>
@@ -54,6 +68,19 @@ Have these at hand from [step 1](/start/rent-a-server):
     | `root@my-server:~#` | You are in. The server is listening to what you type. |
 
     A few lines of welcome text scroll by before that last line, and the name after `@` is your server's own, not `my-server`. You are connected when the last line starts with your sign-in name and `@`, and ends in `#` or `$`. If it starts with your own computer's name instead (or with `PS C:\` on Windows), you are not connected: paste the line again.
+
+    The guide's part 3, **Answer its questions**, shows the same lines in a box named **What you'll see**, with what to do under each.
+
+    <Frame caption="Part 3 of the guide: what the terminal prints, and what to do at each line.">
+      <img src="/images/console/start/guide-open-what-you-see.webp" alt="The guide's box What you'll see, drawn like a terminal. The line Are you sure you want to continue connecting (yes/no/[fingerprint])? is outlined, with the advice Type yes and press Return. Below come Warning: Permanently added 203.0.113.10 to the list of known hosts, then root@203.0.113.10's password: with the advice that nothing appears while you type or paste, then root@my-server:~# with the advice on how to tell you are in." />
+    </Frame>
+  </Step>
+  <Step title="Tell the guide you're in">
+    When the terminal's last line starts with your sign-in name and `@`, go back to the guide and press **I'm in** at the bottom of the page. Leave the terminal open: the next step pastes one more line into it.
+
+    <Frame caption="The bottom of the guide's step 2, with I'm in outlined.">
+      <img src="/images/console/start/guide-open-im-in.webp" alt="The bottom of the guide's page Open your server. The questions It asks me to change the password, Connection timed out, Permission denied, REMOTE HOST IDENTIFICATION HAS CHANGED and I'd rather not use a terminal on my computer are closed. Below them, Back and the outlined I'm in button." />
+    </Frame>
   </Step>
 </Steps>
 

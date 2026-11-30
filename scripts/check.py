@@ -389,6 +389,13 @@ def check_page(name: str, path: Path, pages: dict[str, Path], redirects: set[str
         if opened != closed:
             error(where, f"<{tag}> is opened {opened} times and closed {closed} times")
 
+    # A closing component tag with text after it on the same line: MDX refuses the page
+    # ("Expected the closing tag"), and only Mintlify's own build says so.
+    for number, line in enumerate(lines, start=first_line):
+        for match in re.finditer(r"</([A-Z][A-Za-z]*)>\s*(\S.*)?$", line):
+            if match.group(1) in COMPONENTS and match.group(2):
+                error(f"{where}:{number}", f"text after </{match.group(1)}> on the same line: start it on a new line")
+
     # Prose that MDX would read as code.
     for number, line in enumerate(lines, start=first_line):
         for match in re.finditer(r"<(/?)([A-Za-z][A-Za-z0-9.]*)?", line):

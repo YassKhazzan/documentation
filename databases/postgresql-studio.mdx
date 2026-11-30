@@ -16,13 +16,17 @@ Open the database, then **Studio**. Or press **Open Studio** on the database's O
 - **Owner**, **Admin** and **Developer** see the tab. Viewers do not.
 - The full-screen button at the top right of Studio gives it the whole window. Press Esc to leave.
 
-<Frame caption="PostgreSQL Studio on the Data tab, in read-only mode.">
-  <img src="/images/console/database-studio.webp" alt="PostgreSQL Studio for the database shop-db. On the left, the Explorer lists eight tables in the public schema, with orders selected, and Saved queries below. On the right, the tabs Data, SQL editor, Structure and History; the Data tab shows 50 rows of the orders table with the columns id, number, customer_email, status and created_at, the buttons Filters, Insert row, Import CSV, Columns, CSV and JSON, and paging with Previous and Next. The top bar reads Connected and Read only, and the status bar reads 15s statement timeout." />
+<Frame caption="PostgreSQL Studio on the Data tab, in read-only mode, with the Studio tab outlined.">
+  <img src="/images/console/databases/studio-postgresql.webp" alt="The Studio tab of the database shop-db, outlined in the row of tabs. On the left, the Explorer lists eight tables in the public schema, with orders selected, and Saved queries below. On the right, the tabs Data, SQL editor, Structure and History; the Data tab shows the orders table, 50 rows and 6 columns, with id, number, customer_email and status visible, the buttons Filters, Insert row, Import CSV, Columns, CSV and JSON, and the paging line 1 to 50, approximately 18,420 total, with Rows 50, Previous and Next. The top bar reads Connected and Read only, and the status bar reads Read only and 15s statement timeout." />
 </Frame>
 
 ## Browse tables
 
 The **Explorer** on the left lists tables and views by schema. Type in **Find a table…** to narrow the list, and press **Load more tables** if the database has more than 200. On a phone, the Explorer opens from the menu button at the top left.
+
+<Frame caption="On a phone, the menu button opens the Explorer.">
+  <img className="phone-shot" src="/images/console/databases/phone-studio.webp" alt="PostgreSQL Studio for shop-db on a phone. The Explorer is hidden, and the menu button at the top left of Studio, beside the name shop-db, is outlined. Below are the tabs Data, SQL editor, Structure and History and the first rows of the coupons table." />
+</Frame>
 
 Click a table to open it on the **Data** tab.
 
@@ -39,7 +43,12 @@ Click a table to open it on the **Data** tab.
 
 Studio opens **Read only**: it connects with a database role that cannot write, and SQL runs in a read-only transaction.
 
-To change data, press **Read only** at the top, then **Enable for 10 minutes**. The button then counts down ("Editing · 9 min left"). Editing applies to this browser tab only and turns itself off after 10 minutes. Press the button again to return to read only sooner.
+To change data, press **Read only** at the top, then **Enable for 10 minutes**. The button then counts down ("Editing · 9 min left").
+
+<Frame caption="The Enable editing dialog, with Enable for 10 minutes outlined.">
+  <img src="/images/console/databases/studio-enable-editing.webp" alt="The Enable editing dialog over Studio. It reads Make changes to shop-db. Editing stays on in this Studio tab for 10 minutes, then it returns to read only on its own. It lists Insert, edit and delete rows; Run SQL that changes data or schema; Review every change before it runs. The Enable for 10 minutes button is outlined, beside Keep read only." />
+</Frame>
+ Editing applies to this browser tab only and turns itself off after 10 minutes. Press the button again to return to read only sooner.
 
 With editing on, Studio still shows you each change and waits for your confirmation before it runs. If your account has two-factor sign-in on, changes need a second factor from the last 15 minutes, and the console asks for it. See [Two-factor sign-in](/account/two-factor).
 
@@ -70,6 +79,10 @@ Rows can be edited only in tables that have a primary key. Views are read-only i
 ## The SQL editor
 
 Open the **SQL editor** tab.
+
+<Frame caption="The SQL editor in full screen, with Run outlined.">
+  <img src="/images/console/databases/studio-sql-editor.webp" alt="PostgreSQL Studio in full screen on the SQL editor tab. A query tab named Orders by status, opened from Saved queries, holds a SELECT of status, count and sum of total from orders for the last 30 days, grouped by status. The Run button is outlined, beside Explain and Save query, with Limit 100 at the right. The result below reads 4 rows, 3 columns, 42 ms: paid 3184, shipped 2871, pending 214, refunded 57, with their revenue." />
+</Frame>
 
 - **Run** runs the statement (⌘ or Ctrl + Enter). Select part of the text to run only the selection.
 - **Explain** shows PostgreSQL's estimated query plan. The statement is not executed.

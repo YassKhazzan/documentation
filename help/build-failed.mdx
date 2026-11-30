@@ -21,6 +21,10 @@ A deployment that fails while it builds changes nothing for visitors: the previo
     - **Build application**: one of your install or build commands failed.
 
     The cause is usually in the last lines. A line that begins with `ERROR:` names the command that failed and its exit code.
+
+    <Frame caption="What you'll see: the reason (1) and the card that failed (2).">
+      <img src="/images/console/apps/failed-build-deployment.webp" alt="The Deployments tab of storefront with the failed deployment 1a2b3c4 selected. The steps read Queued, Accepted by agent and Deployment failed. A red box, outlined with badge 1, reads: Application image build failed with a 1536 MiB local build ceiling (failed to solve: process /bin/sh -c npm run build did not complete successfully: exit code: 1). Under Build output, the Build application card reads Failed, Attempt 1, and is outlined with badge 2; its output ends with a type error and an ERROR line." />
+    </Frame>
   </Step>
 </Steps>
 
@@ -28,7 +32,13 @@ Build output is kept for 24 hours.
 
 ### While it is still retrying
 
-LiveHQ tries a failed step again, up to three attempts. During that time a notice reads, for example, "Attempt 1 failed: … LiveHQ is retrying; attempt 2 of 3 is running." A new attempt replaces the card's earlier output. A build that ran out of memory is not tried again, and neither is a start that fails for a reason a new attempt cannot fix: see [An app builds but won't start](/help/app-wont-start).
+LiveHQ tries a failed step again, up to three attempts. During that time a notice reads, for example, "Attempt 1 failed: … LiveHQ is retrying; attempt 2 of 3 is running." A new attempt replaces the card's earlier output.
+
+<Frame caption="What you'll see while LiveHQ retries: the notice above the build output.">
+  <img src="/images/console/apps/failed-build-retrying.webp" alt="A deployment of storefront in progress, headed Building application, with Stop deployment. Under Build output an outlined notice reads: Attempt 1 failed: Application image build failed with a 1536 MiB local build ceiling (failed to solve: process /bin/sh -c npm ci did not complete successfully: exit code: 1). Inspect the retained build log; existing app and database limits were unchanged. LiveHQ is retrying; attempt 2 of 3 is running." />
+</Frame>
+
+A build that ran out of memory is not tried again, and neither is a start that fails for a reason a new attempt cannot fix: see [An app builds but won't start](/help/app-wont-start).
 
 ## Common causes
 

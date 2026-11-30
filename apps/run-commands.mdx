@@ -21,6 +21,10 @@ It works for web apps and for background services.
   </Step>
   <Step title="Type the command">
     **Enter** runs it. **Shift+Enter** adds a line. **↑** and **↓** recall the commands you ran since you opened the console. With an empty box, **Try one** lists examples to click, such as `env | sort` or `ls -la`.
+
+    <Frame caption="The Run tab: the command box (1) and Run (2), with Try one below.">
+      <img src="/images/console/apps/run-empty.webp" alt="The Run tab of the app storefront. The card Run a command says Runs inside storefront's container on prod-eu-1, as its own user. The empty command box, starting with a dollar prompt, is outlined with the badge 1. Below it are Timeout set to 60 s, the Run without a shell switch, and the Run button outlined with the badge 2. Under them, Try one lists examples such as Node.js version, Environment (values masked) and Files in the working directory." />
+    </Frame>
   </Step>
   <Step title="Choose a timeout">
     **Timeout** is 30 s, 60 s, 5 min, 15 min or 30 min. It starts at 60 s. A command still running at its timeout is stopped.
@@ -30,6 +34,10 @@ It works for web apps and for background services.
   </Step>
   <Step title="Press Run and read the output">
     The output appears live and follows the end; scroll up to stop following, and press **Follow the end** to resume. The status line counts the seconds, then gives the result.
+
+    <Frame caption="A finished run: the status line outlined, the output, and Recent runs.">
+      <img src="/images/console/apps/run-finished.webp" alt="The output card of a finished run. The outlined status line reads Exited 0 in 3.8 s, with You, Just now and timeout 60 s below it, and Copy output and Copy command at the right. The output of npm run migrate ends with 2 migrations applied. Below, the Recent runs card lists the new run, an earlier npm run migrate by You and env | sort by another admin, each with Exit 0 and its duration." />
+    </Frame>
   </Step>
 </Steps>
 
@@ -86,6 +94,10 @@ Below the command box, **Recent runs** lists the latest 20 commands run in this 
 - **Not a place for long jobs.** Nothing runs longer than 30 minutes, and LiveHQ has no cron jobs. For work that should keep running, deploy a [background service](/apps/background-services).
 
 ## If something goes wrong
+
+<Frame caption="What a developer or viewer sees on the Run tab.">
+  <img src="/images/console/apps/run-developer.webp" alt="The Run tab of storefront for a member whose role is Developer. In the Run a command card, the outlined notice reads Only workspace owners and admins can run commands: a command can read everything the app can, its variables included. Ask one of them to run it, or for the admin role. There is no command box." />
+</Frame>
 
 | What you see | What it means | What to do |
 | --- | --- | --- |
